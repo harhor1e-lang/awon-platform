@@ -140,9 +140,9 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 /* تحسين السلاسة وأختام المحافظات */
 .province-card{min-height:142px;gap:6px;transition:transform .18s ease,border-color .2s,box-shadow .2s;}
 .province-card:before{animation-duration:16s;opacity:.55}
-.province-emblem{width:49px;height:49px;display:grid;place-items:center;border-radius:50%;font-size:25px;line-height:1;background:radial-gradient(circle at 30% 24%,#ffffffd9,#ffffff35 34%,#07172b66 75%);border:1px solid #fff9;box-shadow:inset 0 2px 8px #fff8,0 5px 18px #0005,0 0 18px var(--glow);transform:translateZ(25px);text-shadow:0 2px 7px #0007}
+.province-emblem{width:70px;height:70px;display:grid;place-items:center;border-radius:19px;background:radial-gradient(circle at 30% 20%,#ffffff35,#ffffff08 48%,#06152c88 100%);border:1px solid #ffffff70;box-shadow:inset 0 2px 10px #ffffff35,0 8px 22px #0007,0 0 22px var(--glow);transform:translateZ(25px);overflow:hidden}.province-emblem svg{width:100%;height:100%;display:block;filter:drop-shadow(0 5px 5px #0007)}.province-emblem .lit{fill:#fff0bd;stroke:#fff8d9}.province-emblem .base{fill:#09213d;stroke:#9cecf0}.province-emblem .accent{fill:#eec66b;stroke:#fff0bd}.province-emblem .line{fill:none;stroke:#d9f7ff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .province-card strong{font-size:14px}
-@media(max-width:700px){.province-card{min-height:126px}.province-emblem{width:43px;height:43px;font-size:22px}.province-card:before{animation:none}.province-card:hover,.province-card.active{transform:translateY(-2px) scale(1.01)}}
+@media(max-width:700px){.province-card{min-height:126px}.province-emblem{width:62px;height:62px}.province-card:before{animation:none}.province-card:hover,.province-card.active{transform:translateY(-2px) scale(1.01)}}
 @media(prefers-reduced-motion:reduce){.province-card:before{animation:none}}
 </style></head>
 <body>
@@ -403,30 +403,32 @@ document.getElementById('clearChecks').addEventListener('click',()=>{checks=[];s
 // دليل المحافظات والمؤسسات العراقية
 (()=>{
  const provinces=[
-  ["بغداد","#e9b94f","#80521b","https://www.baghdad.gov.iq/","🏛"],
-  ["نينوى","#43b7d4","#13517b","https://ninava.gov.iq/","🪽"],
-  ["البصرة","#42c9a2","#075d56","https://basra.gov.iq/","🌴"],
-  ["أربيل","#8b8af0","#393b91","https://www.erbil.gov.krd/","🏰"],
-  ["السليمانية","#c17ce9","#67358b","https://slemani.gov.krd/ar/pageDetail.php?secID=86","⛰"],
-  ["دهوك","#65b9a2","#185b53","https://duhok.gov.krd/ar","🏔"],
-  ["كركوك","#df9a5c","#7b4325","","⚙"],
-  ["صلاح الدين","#d5b95b","#70551c","https://www.salahaldeen.gov.iq/sd/?lang=ar","🛡"],
-  ["ديالى","#78c97c","#28613b","https://diyala.gov.iq/","🍊"],
-  ["الأنبار","#7ca9d9","#294c80","","🏜"],
-  ["بابل","#d9799b","#813b5b","","🦁"],
-  ["كربلاء","#e7a45c","#87491e","https://karbala.gov.iq/","🕌"],
-  ["النجف","#c6b36a","#6b5925","https://najaf.gov.iq/","☾"],
-  ["القادسية","#67b9bd","#205d66","","🌾"],
-  ["المثنى","#a7bd70","#53672b","https://muthana.gov.iq/","🏺"],
-  ["ذي قار","#dc8a64","#7d3d2b","https://thiqar.gov.iq/","🛶"],
-  ["ميسان","#6daed1","#285b82","","🌊"],
-  ["واسط","#b38be0","#573b82","https://wasit.gov.iq/","🌉"]
+  ["بغداد","#e9b94f","#80521b","https://www.baghdad.gov.iq/","baghdad"],
+  ["نينوى","#43b7d4","#13517b","https://ninava.gov.iq/","nineveh"],
+  ["البصرة","#42c9a2","#075d56","https://basra.gov.iq/","basra"],
+  ["أربيل","#8b8af0","#393b91","https://www.erbil.gov.krd/","erbil"],
+  ["السليمانية","#c17ce9","#67358b","https://slemani.gov.krd/ar/pageDetail.php?secID=86","sulaymaniyah"],
+  ["دهوك","#65b9a2","#185b53","https://duhok.gov.krd/ar","duhok"],
+  ["كركوك","#df9a5c","#7b4325","","kirkuk"],
+  ["صلاح الدين","#d5b95b","#70551c","https://www.salahaldeen.gov.iq/sd/?lang=ar","salahaddin"],
+  ["ديالى","#78c97c","#28613b","https://diyala.gov.iq/","diyala"],
+  ["الأنبار","#7ca9d9","#294c80","","anbar"],
+  ["بابل","#d9799b","#813b5b","","babil"],
+  ["كربلاء","#e7a45c","#87491e","https://karbala.gov.iq/","karbala"],
+  ["النجف","#c6b36a","#6b5925","https://najaf.gov.iq/","najaf"],
+  ["القادسية","#67b9bd","#205d66","","qadisiyah"],
+  ["المثنى","#a7bd70","#53672b","https://muthana.gov.iq/","muthanna"],
+  ["ذي قار","#dc8a64","#7d3d2b","https://thiqar.gov.iq/","dhiqar"],
+  ["ميسان","#6daed1","#285b82","","maysan"],
+  ["واسط","#b38be0","#573b82","https://wasit.gov.iq/","wasit"]
  ];
+ const landmarkArt={"baghdad":"<path class=\"base\" d=\"M9 53h46v5H9z\"/><path class=\"accent\" d=\"M15 53V31h34v22z\"/><path class=\"lit\" d=\"M20 31V21h24v10z\"/><path class=\"accent\" d=\"M24 21q8-17 16 0z\"/><path class=\"line\" d=\"M12 31h40M27 53V38h10v15M18 39h4m20 0h4\"/>","nineveh":"<path class=\"base\" d=\"M8 54h48v5H8z\"/><path class=\"accent\" d=\"M13 54V30l10-8 10 8v24z\"/><path class=\"lit\" d=\"M33 54V25l9-8 9 8v29z\"/><path class=\"line\" d=\"M19 37h8m-8 7h8m10-9h10m-10 7h10M39 17v-5m-4 5h8\"/>","basra":"<path class=\"base\" d=\"M8 54h48v5H8z\"/><path class=\"accent\" d=\"M30 53V25m0 8Q12 28 15 13q14 1 15 20m0-3Q48 27 49 12 34 12 30 30\"/><path class=\"lit\" d=\"M30 29Q19 18 20 8q11 3 10 21m0 0Q40 15 43 7 31 8 30 29\"/><path class=\"line\" d=\"M12 49q7-5 14 0t14 0 14 0\"/>","erbil":"<path class=\"base\" d=\"M8 54h48v5H8z\"/><path class=\"accent\" d=\"M13 53V29l8-7 8 7v24z\"/><path class=\"lit\" d=\"M27 53V18l9-9 9 9v35z\"/><path class=\"accent\" d=\"M45 53V29l6-5 5 5v24z\"/><path class=\"line\" d=\"M19 34h4m8-5h10m-10 7h10m-10 7h10\"/>","sulaymaniyah":"<path class=\"base\" d=\"M7 54h50v5H7z\"/><path class=\"accent\" d=\"M8 52 24 22l8 15 8-25 17 40z\"/><path class=\"lit\" d=\"m17 52 7-15 8 15m2 0 6-23 10 23\"/><path class=\"line\" d=\"m24 22 5 10m11-20 4 10\"/>","duhok":"<path class=\"base\" d=\"M7 54h50v5H7z\"/><path class=\"accent\" d=\"m8 53 17-30 8 13 8-22 15 39z\"/><path class=\"lit\" d=\"m17 53 8-15 8 15m8 0 8-20 7 20\"/><path class=\"line\" d=\"M40 14q7 7 0 14\"/>","kirkuk":"<path class=\"base\" d=\"M8 54h48v5H8z\"/><path class=\"accent\" d=\"M13 53V32l9-7 9 7v21z\"/><path class=\"lit\" d=\"M31 53V22l9-8 9 8v31z\"/><path class=\"line\" d=\"M37 30h7m-7 7h7M17 38h9m-9 6h9M40 14V8\"/>","salahaddin":"<path class=\"base\" d=\"M8 54h48v5H8z\"/><path class=\"accent\" d=\"M13 53V29l19-17 19 17v24z\"/><path class=\"lit\" d=\"M19 29h26v24H19z\"/><path class=\"line\" d=\"M32 14v34M22 31h20M25 39h14\"/>","diyala":"<path class=\"base\" d=\"M8 54h48v5H8z\"/><path class=\"accent\" d=\"M14 53V29h36v24z\"/><path class=\"lit\" d=\"M32 29V13m0 8Q15 22 16 8q14-1 16 13m0-2Q48 20 48 7 34 7 32 19\"/><path class=\"line\" d=\"M19 38q6-5 13 0t13 0\"/>","anbar":"<path class=\"base\" d=\"M7 54h50v5H7z\"/><path class=\"accent\" d=\"M8 53 22 32l8 9 10-22 16 34z\"/><path class=\"lit\" d=\"M30 41 40 19l8 34H30z\"/><path class=\"line\" d=\"M12 48h40M18 43h8\"/>","babil":"<path class=\"base\" d=\"M8 54h48v5H8z\"/><path class=\"accent\" d=\"M13 53V25h38v28z\"/><path class=\"lit\" d=\"M18 25V17h28v8z\"/><path class=\"line\" d=\"M20 31h24m-24 7h24m-24 7h24M24 17v-6h16v6\"/>","karbala":"<path class=\"base\" d=\"M8 54h48v5H8z\"/><path class=\"accent\" d=\"M15 53V29h34v24z\"/><path class=\"lit\" d=\"M19 29q13-22 26 0z\"/><path class=\"accent\" d=\"M29 19V10h6v9\"/><path class=\"line\" d=\"M32 10V5M22 36h20m-20 7h20\"/>","najaf":"<path class=\"base\" d=\"M8 54h48v5H8z\"/><path class=\"accent\" d=\"M14 53V30h36v23z\"/><path class=\"lit\" d=\"M18 30q14-25 28 0z\"/><path class=\"accent\" d=\"M29 17V8h6v9\"/><path class=\"line\" d=\"M32 8V4M20 38h24m-24 7h24\"/>","qadisiyah":"<path class=\"base\" d=\"M8 54h48v5H8z\"/><path class=\"accent\" d=\"M13 53q4-18 9-22 7 10 6 22m0 0q4-18 10-22 7 10 6 22\"/><path class=\"lit\" d=\"M15 31q-1-11 7-17 7 8 0 17m9 0q0-11 8-17 7 8 0 17\"/><path class=\"line\" d=\"M9 45q8-4 15 0t15 0 15 0\"/>","muthanna":"<path class=\"base\" d=\"M8 54h48v5H8z\"/><path class=\"accent\" d=\"M11 53 22 24h20l11 29z\"/><path class=\"lit\" d=\"M22 24q10-17 20 0z\"/><path class=\"line\" d=\"M18 42h28M22 34h20M32 17v-6\"/>","dhiqar":"<path class=\"base\" d=\"M8 54h48v5H8z\"/><path class=\"accent\" d=\"M13 53V33l19-19 19 19v20z\"/><path class=\"lit\" d=\"M22 53V33h20v20z\"/><path class=\"line\" d=\"M18 33h28M25 39h14M32 14V7M10 48q8-4 15 0t15 0 14 0\"/>","maysan":"<path class=\"base\" d=\"M8 54h48v5H8z\"/><path class=\"accent\" d=\"M12 53q3-23 13-23t13 23\"/><path class=\"lit\" d=\"M24 53q4-33 17-33t11 33z\"/><path class=\"line\" d=\"M10 44q7-5 14 0t14 0 14 0M10 49q7-5 14 0t14 0 14 0\"/>","wasit":"<path class=\"base\" d=\"M8 54h48v5H8z\"/><path class=\"accent\" d=\"M11 53V37h42v16z\"/><path class=\"lit\" d=\"M16 37 32 17l16 20z\"/><path class=\"line\" d=\"M16 37v16m8-16v16m16-16v16m8-16v16M10 45h44M32 17V9\"/>"};
+ const landmarkSvg=k=>{const paths=landmarkArt[k];return '<svg viewBox="0 0 64 64" role="img" aria-label="مجسّم معلم '+k+'"><defs><linearGradient id="goldLandmark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4c8"/><stop offset=".48" stop-color="#eec66b"/><stop offset="1" stop-color="#9b6828"/></linearGradient><linearGradient id="blueLandmark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f7ff"/><stop offset="1" stop-color="#277f9e"/></linearGradient></defs><g stroke-width="1.5" stroke-linejoin="round">'+paths.replaceAll('class="accent"','fill="url(#goldLandmark)" stroke="#fff0bd"').replaceAll('class="lit"','fill="url(#blueLandmark)" stroke="#fff8dc"').replaceAll('class="base"','fill="#09213d" stroke="#9cecf0"').replaceAll('class="line"','fill="none" stroke="#e5faff" stroke-width="2.2" stroke-linecap="round"')+'</g></svg>'};
  const stage=document.getElementById('provinceStage'),info=document.getElementById('provinceInfo');
  provinces.forEach((p,i)=>{
   const b=document.createElement('button');b.type='button';b.className='province-card';b.style.setProperty('--p1',p[1]);b.style.setProperty('--p2',p[2]);b.style.setProperty('--glow',p[1]+'88');
   b.innerHTML='<span class="province-number">IRAQ • '+String(i+1).padStart(2,'0')+'</span><span class="province-emblem" aria-hidden="true"></span><strong></strong>';
-  b.querySelector('.province-emblem').textContent=p[4];
+  b.querySelector('.province-emblem').innerHTML=landmarkSvg(p[4]);
   b.querySelector('strong').textContent=p[0];
   b.addEventListener('click',()=>{
    stage.querySelectorAll('.province-card').forEach(x=>x.classList.remove('active'));b.classList.add('active');
