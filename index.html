@@ -616,8 +616,10 @@ document.getElementById('clearChecks').addEventListener('click',()=>{checks=[];s
   {n:"وزارة السياحة والآثار",c:"السياحة والآثار",g:"tourism",u:"https://tourism.gov.iq/ar/",d:"الموقع الرسمي للوزارة للتعريف بالوجهات السياحية والأخبار والفعاليات وخدمات القطاع السياحي."},
   {n:"بوابة خدمات وزارة السياحة والآثار",c:"خدمات سياحية إلكترونية",g:"tourism",u:"https://tourism.gov.iq/services",d:"بوابة الخدمات الإلكترونية لإدارة الطلبات السياحية ومتابعتها وإدارة الوفود وحجز المواعيد."},
   {n:"الشركة العامة للبريد والتوفير – البريد العراقي",c:"البريد والخدمات البريدية",g:"postal",u:"https://post.iq/",d:"الخدمات البريدية المحلية والدولية، الاستعلامات الإلكترونية، حجز الصناديق البريدية وحاسبة الأسعار."},
+  {n:"الجهاز المركزي للتقييس والسيطرة النوعية",c:"المواصفات والجودة وحماية المستهلك",g:"technology",u:"https://www.cosqc.gov.iq/service/all",d:"بوابة الخدمات الرسمية للمواصفات القياسية وبراءات الاختراع والنماذج الصناعية والمعايرة وشهادات الجودة والاستفسارات."},
+  {n:"المركز الوطني للتحول الرقمي",c:"التحول الرقمي الحكومي",g:"portals",u:"https://ndtc.gov.iq/",d:"معلومات ومبادرات التحول الرقمي الحكومي، وبوابة أور والخدمات الإلكترونية والتحقق الرقمي من الوثائق."},
  ];
- const grid=document.getElementById('directoryGrid'),count=document.getElementById('directoryCount'),search=document.getElementById('directorySearch');
+const grid=document.getElementById('directoryGrid'),count=document.getElementById('directoryCount'),search=document.getElementById('directorySearch');
  let filter='all';
  function render(){
   const q=search.value.trim().toLocaleLowerCase('ar');
