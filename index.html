@@ -136,11 +136,19 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 @media(max-width:380px){.province-stage{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.province-card:before{animation:none}.province-card,.institution-card{transition:none}}
 
+
+/* تحسين السلاسة وأختام المحافظات */
+.province-card{min-height:142px;gap:6px;transition:transform .18s ease,border-color .2s,box-shadow .2s;}
+.province-card:before{animation-duration:16s;opacity:.55}
+.province-emblem{width:49px;height:49px;display:grid;place-items:center;border-radius:50%;font-size:25px;line-height:1;background:radial-gradient(circle at 30% 24%,#ffffffd9,#ffffff35 34%,#07172b66 75%);border:1px solid #fff9;box-shadow:inset 0 2px 8px #fff8,0 5px 18px #0005,0 0 18px var(--glow);transform:translateZ(25px);text-shadow:0 2px 7px #0007}
+.province-card strong{font-size:14px}
+@media(max-width:700px){.province-card{min-height:126px}.province-emblem{width:43px;height:43px;font-size:22px}.province-card:before{animation:none}.province-card:hover,.province-card.active{transform:translateY(-2px) scale(1.01)}}
+@media(prefers-reduced-motion:reduce){.province-card:before{animation:none}}
 </style></head>
 <body>
 <canvas id="awonScene" aria-hidden="true"></canvas>
 <header class="topbar"><div class="wrap nav">
-<a class="brand" href="#home"><span class="brand-mark">ع</span><span><span class="brand-name">عَون</span><small>برعاية علي السوداني</small></span></a>
+<a class="brand" href="#home"><span class="brand-mark">ع</span><span><span class="brand-name">عَون</span><small>بإبداع علي مصطفى</small></span></a>
 <nav id="menu"><a class="active" href="#home">الرئيسية</a><a href="#ai">المساعد الذكي</a><a href="#education">التعليم</a><a href="#citizen">دليل المواطن</a><a href="#work">العمل</a><a href="#tools">الأدوات</a><a href="#community">المجتمع</a><a href="#institutions" id="institutionsNav">المؤسسات</a></nav>
 <div class="account"><a href="#account">تسجيل الدخول</a><a class="join" href="#account">إنشاء حساب</a></div><button class="menu" id="menuBtn" aria-label="القائمة">☰</button>
 </div></header>
@@ -351,58 +359,35 @@ document.getElementById('checkInput').addEventListener('keydown',e=>{if(e.key===
 document.getElementById('clearChecks').addEventListener('click',()=>{checks=[];saveChecks();renderChecks()});renderChecks();
 
 
-// مشهد عَون ثلاثي الأبعاد: جسيمات عمق خفيفة بدون مكتبات ثقيلة
+// خلفية جسيمات خفيفة: معدل إطارات أقل وإيقاف تلقائي عند مغادرة الصفحة
 (()=>{
  const canvas=document.getElementById('awonScene');if(!canvas)return;
  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const mobile=window.matchMedia('(max-width:700px)').matches;
- let w=0,h=0,dpr=1,raf=0,points=[];
- const pointer={x:0,y:0,tx:0,ty:0};
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const mobile=matchMedia('(max-width:700px)').matches;
+ let w=0,h=0,dpr=1,raf=0,points=[],lastFrame=0,paused=document.hidden;
  function resize(){
-  dpr=Math.min(window.devicePixelRatio||1,mobile?1.25:1.6);w=innerWidth;h=innerHeight;
+  dpr=Math.min(devicePixelRatio||1,mobile?1:1.25);w=innerWidth;h=innerHeight;
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=mobile?26:58;points=Array.from({length:count},()=>({x:Math.random()*w-w/2,y:Math.random()*h-h/2,z:Math.random()*900+100,size:Math.random()*1.6+.45,phase:Math.random()*6.28,speed:.08+Math.random()*.22}));
+  const count=mobile?10:32;points=Array.from({length:count},()=>({x:Math.random()*w-w/2,y:Math.random()*h-h/2,z:Math.random()*900+100,size:Math.random()*1.25+.4,phase:Math.random()*6.28,speed:.07+Math.random()*.12}));
  }
- function draw(){
+ function draw(now){
+  raf=0;if(paused)return;
+  if(now-lastFrame<42){raf=requestAnimationFrame(draw);return}lastFrame=now;
   ctx.clearRect(0,0,w,h);
-  pointer.x+=(pointer.tx-pointer.x)*.025;pointer.y+=(pointer.ty-pointer.y)*.025;
-  const cx=w/2+pointer.x*16,cy=h/2+pointer.y*12;
-  for(const p of points){
-   p.z-=p.speed;if(p.z<90){p.z=1000;p.x=Math.random()*w-w/2;p.y=Math.random()*h-h/2}
-   const scale=360/p.z,x=cx+p.x*scale,y=cy+p.y*scale;
-   if(x<0||x>w||y<0||y>h)continue;
-   const alpha=Math.min(.52,(1-p.z/1100)*.62);
-   ctx.beginPath();ctx.arc(x,y,p.size*scale*1.4,0,Math.PI*2);
+  for(const p of points){p.z-=p.speed;if(p.z<90){p.z=1000;p.x=Math.random()*w-w/2;p.y=Math.random()*h-h/2}
+   const scale=330/p.z,x=w/2+p.x*scale,y=h/2+p.y*scale;if(x<0||x>w||y<0||y>h)continue;
+   const alpha=Math.min(.42,(1-p.z/1100)*.5);ctx.beginPath();ctx.arc(x,y,p.size*scale*1.25,0,Math.PI*2);
    ctx.fillStyle=p.phase>3?'rgba(238,198,107,'+alpha+')':'rgba(105,230,239,'+alpha+')';ctx.fill();
   }
   if(!reduce)raf=requestAnimationFrame(draw);
  }
- window.addEventListener('resize',resize,{passive:true});
- if(!mobile)window.addEventListener('pointermove',e=>{pointer.tx=(e.clientX/w-.5)*2;pointer.ty=(e.clientY/h-.5)*2},{passive:true});
- resize();draw();
- window.addEventListener('pagehide',()=>cancelAnimationFrame(raf),{once:true});
+ function resume(){paused=document.hidden;if(!paused&&!reduce&&!raf)raf=requestAnimationFrame(draw);if(paused&&raf){cancelAnimationFrame(raf);raf=0}}
+ window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',resume);
+ resize();if(reduce){paused=false;draw(100)}else resume();
+ window.addEventListener('pagehide',()=>{paused=true;if(raf)cancelAnimationFrame(raf)},{once:true});
 })();
- 
-// إضاءة وانحناء ثلاثي الأبعاد للبطاقات عند تحريك المؤشر
-(()=>{
- if(matchMedia('(max-width:700px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const targets=()=>document.querySelectorAll('.service,.tool-box,.subservice,.float-chip');
- function attach(el){
-  if(el.dataset.depthReady)return;el.dataset.depthReady='1';
-  el.addEventListener('pointermove',e=>{
-   const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-   el.style.setProperty('--ry',((x-.5)*9).toFixed(2)+'deg');
-   el.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');
-   el.style.setProperty('--tz','5px');
-   el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');
-  });
-  el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');el.style.setProperty('--tz','0px')});
- }
- const scan=()=>targets().forEach(attach);scan();
- new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
-})();
- 
+
 // ظهور العناصر بسلاسة عند الوصول إلها
 (()=>{
  if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -418,29 +403,30 @@ document.getElementById('clearChecks').addEventListener('click',()=>{checks=[];s
 // دليل المحافظات والمؤسسات العراقية
 (()=>{
  const provinces=[
-  ["بغداد","#e9b94f","#80521b","https://www.baghdad.gov.iq/"],
-  ["نينوى","#43b7d4","#13517b","https://ninava.gov.iq/"],
-  ["البصرة","#42c9a2","#075d56","https://basra.gov.iq/"],
-  ["أربيل","#8b8af0","#393b91","https://www.erbil.gov.krd/"],
-  ["السليمانية","#c17ce9","#67358b","https://slemani.gov.krd/ar/pageDetail.php?secID=86"],
-  ["دهوك","#65b9a2","#185b53","https://duhok.gov.krd/ar"],
-  ["كركوك","#df9a5c","#7b4325",""],
-  ["صلاح الدين","#d5b95b","#70551c","https://www.salahaldeen.gov.iq/sd/?lang=ar"],
-  ["ديالى","#78c97c","#28613b","https://diyala.gov.iq/"],
-  ["الأنبار","#7ca9d9","#294c80",""],
-  ["بابل","#d9799b","#813b5b",""],
-  ["كربلاء","#e7a45c","#87491e","https://karbala.gov.iq/"],
-  ["النجف","#c6b36a","#6b5925","https://najaf.gov.iq/"],
-  ["القادسية","#67b9bd","#205d66",""],
-  ["المثنى","#a7bd70","#53672b","https://muthana.gov.iq/"],
-  ["ذي قار","#dc8a64","#7d3d2b","https://thiqar.gov.iq/"],
-  ["ميسان","#6daed1","#285b82",""],
-  ["واسط","#b38be0","#573b82","https://wasit.gov.iq/"]
+  ["بغداد","#e9b94f","#80521b","https://www.baghdad.gov.iq/","🏛"],
+  ["نينوى","#43b7d4","#13517b","https://ninava.gov.iq/","🪽"],
+  ["البصرة","#42c9a2","#075d56","https://basra.gov.iq/","🌴"],
+  ["أربيل","#8b8af0","#393b91","https://www.erbil.gov.krd/","🏰"],
+  ["السليمانية","#c17ce9","#67358b","https://slemani.gov.krd/ar/pageDetail.php?secID=86","⛰"],
+  ["دهوك","#65b9a2","#185b53","https://duhok.gov.krd/ar","🏔"],
+  ["كركوك","#df9a5c","#7b4325","","⚙"],
+  ["صلاح الدين","#d5b95b","#70551c","https://www.salahaldeen.gov.iq/sd/?lang=ar","🛡"],
+  ["ديالى","#78c97c","#28613b","https://diyala.gov.iq/","🍊"],
+  ["الأنبار","#7ca9d9","#294c80","","🏜"],
+  ["بابل","#d9799b","#813b5b","","🦁"],
+  ["كربلاء","#e7a45c","#87491e","https://karbala.gov.iq/","🕌"],
+  ["النجف","#c6b36a","#6b5925","https://najaf.gov.iq/","☾"],
+  ["القادسية","#67b9bd","#205d66","","🌾"],
+  ["المثنى","#a7bd70","#53672b","https://muthana.gov.iq/","🏺"],
+  ["ذي قار","#dc8a64","#7d3d2b","https://thiqar.gov.iq/","🛶"],
+  ["ميسان","#6daed1","#285b82","","🌊"],
+  ["واسط","#b38be0","#573b82","https://wasit.gov.iq/","🌉"]
  ];
  const stage=document.getElementById('provinceStage'),info=document.getElementById('provinceInfo');
  provinces.forEach((p,i)=>{
   const b=document.createElement('button');b.type='button';b.className='province-card';b.style.setProperty('--p1',p[1]);b.style.setProperty('--p2',p[2]);b.style.setProperty('--glow',p[1]+'88');
-  b.innerHTML='<span class="province-number">IRAQ • '+String(i+1).padStart(2,'0')+'</span><span class="province-orb"></span><strong></strong>';
+  b.innerHTML='<span class="province-number">IRAQ • '+String(i+1).padStart(2,'0')+'</span><span class="province-emblem" aria-hidden="true"></span><strong></strong>';
+  b.querySelector('.province-emblem').textContent=p[4];
   b.querySelector('strong').textContent=p[0];
   b.addEventListener('click',()=>{
    stage.querySelectorAll('.province-card').forEach(x=>x.classList.remove('active'));b.classList.add('active');
