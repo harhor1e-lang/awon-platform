@@ -433,7 +433,7 @@ document.getElementById('clearChecks').addEventListener('click',()=>{checks=[];s
  provinces.forEach((p,i)=>{
   const b=document.createElement('button');b.type='button';b.className='province-card';b.style.setProperty('--p1',p[1]);b.style.setProperty('--p2',p[2]);b.style.setProperty('--glow',p[1]+'88');
   b.innerHTML='<span class="province-number">IRAQ • '+String(i+1).padStart(2,'0')+'</span><span class="province-photo"><img loading="lazy" decoding="async" alt=""></span><span class="province-landmark"></span><strong></strong>';
-  const photo=b.querySelector('.province-photo img');photo.src=p[5];photo.alt=p[0]+' - '+p[4];photo.onerror=()=>{photo.parentElement.classList.add('photo-unavailable');photo.remove()};
+  const photo=b.querySelector('.province-photo img');photo.alt=p[0]+' - '+p[4];photo.referrerPolicy='no-referrer';photo.dataset.fallback='0';photo.src=p[5];photo.onerror=()=>{if(photo.dataset.fallback==='0'){photo.dataset.fallback='1';const filePage=p[6]||'';const fileTitle=filePage.includes('/wiki/File:')?filePage.split('/wiki/File:')[1]:'';if(fileTitle){photo.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+fileTitle+'?width=900';return;}}photo.parentElement.classList.add('photo-unavailable');photo.remove()};
   b.querySelector('.province-landmark').textContent=p[4];
   b.querySelector('strong').textContent=p[0];
   b.addEventListener('click',()=>{
