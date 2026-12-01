@@ -305,8 +305,8 @@ function openCategory(key){
     const button=document.createElement('button');button.type='button';button.className='tool-btn';button.textContent=buttonText;button.addEventListener('click',onClick);
     card.append(h,p,button);categoryContent.append(card);
    };
-   makeCard('دليل المؤسسات العراقية','تصفّح الجهات والبوابات العراقية المدرجة، وابحث بالاسم أو صنّف النتائج حسب نوع المؤسسة.','افتح دليل المؤسسات',()=>navigateAwon({type:'directory'}));
-   makeCard('دليل محافظات العراق','استكشف المحافظات الثماني عشرة وشاهد المعلومات والروابط المتاحة لكل محافظة.','استكشف المحافظات',()=>navigateAwon({type:'provinces'}));
+   makeCard('دليل المؤسسات العراقية','تصفّح الجهات والبوابات العراقية المدرجة، وابحث بالاسم أو صنّف النتائج حسب نوع المؤسسة.','افتح دليل المؤسسات',()=>window.navigateAwon&&window.navigateAwon({type:'directory'}));
+   makeCard('دليل محافظات العراق','استكشف المحافظات الثماني عشرة وشاهد المعلومات والروابط المتاحة لكل محافظة.','استكشف المحافظات',()=>window.navigateAwon&&window.navigateAwon({type:'provinces'}));
    const guide=document.createElement('article');guide.className='subservice';
    const title=document.createElement('h3');title.textContent='خطوات قبل مراجعة أي دائرة';
    const desc=document.createElement('p');desc.textContent='إرشادات عامة تساعدك على الاستعداد. المتطلبات والرسوم والمواعيد تختلف حسب الجهة ونوع المعاملة.';
@@ -319,10 +319,10 @@ function openCategory(key){
    d[2].forEach(name=>{const card=document.createElement('article');card.className='subservice';const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent='نعمل على تجهيز هذه الخدمة والتحقق من معلوماتها قبل إطلاقها للزوار.';const state=document.createElement('span');state.className='state';state.textContent='قيد التجهيز';card.append(h,p,state);categoryContent.append(card)});
   }
  }
- navigateAwon({type:'category',key});
+ window.navigateAwon&&window.navigateAwon({type:'category',key});
 }
 document.querySelectorAll('.service[data-category]').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();openCategory(card.dataset.category)}));
-document.getElementById('backHome').addEventListener('click',goBackAwon);
+document.getElementById('backHome').addEventListener('click',()=>window.goBackAwon&&window.goBackAwon());
 
 
 const textInput=document.getElementById('textInput');
@@ -659,6 +659,8 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
  }
  function navigateAwon(view){history.pushState({awonApp:true,view},"");renderAwonView(view);}
  function goBackAwon(){if(history.state&&history.state.awonApp)history.back();else renderAwonView({type:"home"});}
+ window.navigateAwon=navigateAwon;
+ window.goBackAwon=goBackAwon;
  history.replaceState({awonApp:true,view:{type:"home"}},"",location.href);
  window.addEventListener("popstate",e=>renderAwonView(e.state&&e.state.awonApp?e.state.view:{type:"home"}));
  document.getElementById("institutionsNav").addEventListener("click",e=>{e.preventDefault();navigateAwon({type:"directory"});});
