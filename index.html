@@ -49,6 +49,11 @@ footer{border-top:1px solid #ffffff20;padding:22px 0;color:#b7c5d7;font-size:10p
 .tool-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tool-stats span{background:#ffffff10;border:1px solid #ffffff20;padding:7px 10px;border-radius:10px;font-size:10px;color:#d8e8f8}
 .tool-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tool-note{font-size:10px;color:#9eb4ca;margin-top:9px}
 @media(max-width:700px){.tool-grid{grid-template-columns:1fr}.tool-box{padding:16px}.tool-lab{padding:38px 0}}
+
+.cv-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.cv-fields .wide{grid-column:1/-1}
+.image-preview{display:block;max-width:100%;max-height:220px;margin:12px auto 0;border-radius:12px}
+.tool-box select{width:100%;background:#06152a;color:#f5f8ff;border:1px solid #ffffff30;border-radius:12px;padding:12px;font:13px "Tajawal",sans-serif}
+@media(max-width:480px){.cv-fields{grid-template-columns:1fr}.cv-fields .wide{grid-column:auto}}
 </style></head>
 <body>
 <header class="topbar"><div class="wrap nav">
@@ -69,7 +74,7 @@ footer{border-top:1px solid #ffffff20;padding:22px 0;color:#b7c5d7;font-size:10p
 <a class="service s-edu" id="education" data-words="التعليم المعرفة تعلم كتب دورات" href="#about"><div class="symbol">▱</div><h3>التعليم والمعرفة</h3><p>تعلّم، اكتشف، وطور معلوماتك خطوة بخطوة.</p><span class="go">←</span></a>
 <a class="service s-citizen" id="citizen" data-words="خدمات المواطن دليل المؤسسات معاملات معلومات" href="#about"><div class="symbol">⌂</div><h3>خدمات المواطن</h3><p>معلومات وإرشادات تدلّك وين تراجع وشلون تبدي.</p><span class="go">←</span></a>
 <a class="service s-work" id="work" data-words="العمل الفرص وظائف تدريب مهارات" href="#about"><div class="symbol">▣</div><h3>العمل والفرص</h3><p>اكتشف فرص التدريب والعمل وطوّر مهاراتك.</p><span class="go">←</span></a>
-<a class="service s-tools" id="tools" data-words="أدوات ذكية انتاجية ملفات pdf تحويل" href="#about"><div class="symbol">⚙</div><h3>أدوات ذكية وإنتاجية</h3><p>أنجز شغلك الرقمي بوقت أقل وخطوات أوضح.</p><span class="go">←</span></a>
+<a class="service s-tools" id="tools" data-words="أدوات ذكية انتاجية ملفات pdf تحويل" href="#working-tools"><div class="symbol">⚙</div><h3>أدوات ذكية وإنتاجية</h3><p>أنجز شغلك الرقمي بوقت أقل وخطوات أوضح.</p><span class="go">←</span></a>
 <a class="service s-community" id="community" data-words="المجتمع التعاون مبادرات تطوع شارك" href="#about"><div class="symbol">♧</div><h3>المجتمع والتعاون</h3><p>شارك، تواصل، وساهم بمبادرات تفيد الناس.</p><span class="go">←</span></a>
 <a class="service s-health" id="wellbeing" data-words="الصحة التوعية السلامة صحة عامة مصادر موثوقة" href="#about"><div class="symbol">✚</div><h3>الصحة والتوعية</h3><p>معلومات توعوية وروابط الجهات الصحية الرسمية.</p><span class="go">←</span></a>
 <a class="service s-finance" id="money" data-words="المال والاقتصاد ميزانية ادخار مشاريع صغيرة" href="#about"><div class="symbol">◈</div><h3>المال والاقتصاد</h3><p>ثقافة مالية مبسطة وأدوات لتنظيم المصروف والمشاريع.</p><span class="go">←</span></a>
@@ -87,6 +92,22 @@ footer{border-top:1px solid #ffffff20;padding:22px 0;color:#b7c5d7;font-size:10p
 <div class="tool-box"><h3>عداد النصوص والكلمات</h3><p>اكتب أو الصق النص، وشوف عدد الكلمات والحروف والأسطر مباشرة.</p><textarea id="textInput" placeholder="اكتب النص هنا..."></textarea><div class="tool-stats"><span id="wordCount">0 كلمة</span><span id="charCount">0 حرف</span><span id="lineCount">0 سطر</span></div><div class="tool-actions"><button class="tool-btn secondary" id="clearText">مسح النص</button><button class="tool-btn" id="copyText">نسخ النص</button></div></div>
 <div class="tool-box"><h3>حاسبة النسبة المئوية</h3><p>احسب نسبة رقم من رقم، أو استخرج قيمة الخصم/الزيادة.</p><div class="tool-row"><input id="percentValue" type="number" inputmode="decimal" placeholder="القيمة"><input id="percentTotal" type="number" inputmode="decimal" placeholder="من أصل"></div><div class="tool-actions"><button class="tool-btn" id="calcPercent">احسب النسبة</button></div><div class="tool-result" id="percentResult" aria-live="polite">النتيجة تظهر هنا.</div></div>
 <div class="tool-box"><h3>مفكرة سريعة</h3><p>دوّن أفكارك واحفظها على نفس الجهاز والمتصفح. لا تُرفع إلى خادم.</p><textarea id="quickNote" placeholder="اكتب ملاحظتك..."></textarea><div class="tool-actions"><button class="tool-btn" id="saveNote">حفظ الملاحظة</button><button class="tool-btn secondary" id="clearNote">مسح المحفوظ</button></div><div class="tool-result" id="noteStatus" aria-live="polite">ملاحظتك تبقى على هذا الجهاز فقط.</div></div>
+
+<div class="tool-box"><h3>منشئ السيرة الذاتية</h3><p>اكتب معلوماتك وأنشئ سيرة ذاتية عربية مرتبة للطباعة أو الحفظ بصيغة PDF من جهازك.</p>
+<div class="cv-fields">
+<input id="cvName" placeholder="الاسم الكامل"><input id="cvTitle" placeholder="المجال أو التخصص">
+<input id="cvEmail" type="email" placeholder="البريد الإلكتروني"><input id="cvPhone" placeholder="رقم الهاتف">
+<textarea id="cvEducation" class="wide" placeholder="التعليم والمؤهلات"></textarea>
+<textarea id="cvExperience" class="wide" placeholder="الخبرات أو المشاريع"></textarea>
+<textarea id="cvSkills" class="wide" placeholder="المهارات (افصل بينها بفواصل)"></textarea>
+</div><div class="tool-actions"><button class="tool-btn" id="makeCV">معاينة وطباعة السيرة</button></div>
+<div class="tool-note">استخدم معلومات مناسبة للمشاركة، ولا تضف بيانات حساسة غير ضرورية. المعلومات تبقى في جهازك ولا تُرسل للموقع.</div></div>
+<div class="tool-box"><h3>ضغط الصور وتحويلها</h3><p>اختر صورة من جهازك، قلّل أبعادها أو حجمها، ثم نزّل النسخة الجديدة. المعالجة تتم داخل المتصفح.</p>
+<input id="imageFile" type="file" accept="image/*">
+<div class="tool-row" style="margin-top:9px"><input id="imageWidth" type="number" min="100" max="6000" value="1200" placeholder="العرض الأقصى"><select id="imageFormat"><option value="image/webp">WebP — حجم أقل</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select></div>
+<div style="margin-top:9px"><label for="imageQuality" style="font-size:11px;color:#c6d5e8">جودة الصورة: <span id="qualityValue">82%</span></label><input id="imageQuality" type="range" min="30" max="100" value="82" style="padding:0;margin-top:7px"></div>
+<div class="tool-actions"><button class="tool-btn" id="convertImage">معالجة الصورة</button><a class="tool-btn secondary" id="downloadImage" hidden download="awon-image.webp">تنزيل الصورة</a></div><img id="imagePreview" class="image-preview" alt="معاينة الصورة بعد المعالجة" hidden><div class="tool-result" id="imageStatus" aria-live="polite">لم يتم اختيار صورة بعد.</div>
+<div class="tool-note">الصور الكبيرة جداً قد تحتاج وقتاً أطول حسب إمكانيات جهازك. لا ترفع الصورة إلى أي خادم.</div></div>
 <div class="tool-box"><h3>قائمة إنجازاتي</h3><p>رتّب مهامك اليومية وعلّم على اللي تكمله. القائمة محفوظة محلياً بهذا المتصفح.</p><div class="tool-row"><input id="taskInput" placeholder="اكتب مهمة جديدة"><button class="tool-btn" id="addTask">إضافة مهمة</button></div><div id="taskList" class="tool-result" aria-live="polite">ماكو مهام بعد. أضف أول مهمة.</div><div class="tool-note">تنبيه: بيانات هذه الأدوات محلية، وقد تختفي عند مسح بيانات المتصفح.</div></div>
 </div></div></section><section class="wrap trust" id="about"><div class="trust-item"><strong>من العراق… وللجميع</strong><p>فكرة عراقية بطموح واسع، تجمع المعرفة والخدمات بمكان واحد.</p></div><div class="trust-center">عَون .. خطوة نحو عراق أرقى</div><div class="trust-item"><strong>طموح يتطور باستمرار</strong><p>نضيف الخدمات تدريجياً ونتأكد من عملها قبل إعلانها للناس.</p></div></section>
 </main>
@@ -110,6 +131,35 @@ function renderTasks(){const host=document.getElementById('taskList');host.textC
 function storeTasks(){try{localStorage.setItem(taskKey,JSON.stringify(tasks))}catch{}}
 document.getElementById('addTask').addEventListener('click',()=>{const input=document.getElementById('taskInput'),v=input.value.trim();if(!v)return;tasks.push({text:v,done:false});input.value='';storeTasks();renderTasks()});
 document.getElementById('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('addTask').click()});renderTasks();
+
+
+function cvValue(id){return document.getElementById(id).value.trim()}
+document.getElementById('makeCV').addEventListener('click',()=>{
+ const name=cvValue('cvName'),title=cvValue('cvTitle'),email=cvValue('cvEmail'),phone=cvValue('cvPhone'),education=cvValue('cvEducation'),experience=cvValue('cvExperience'),skills=cvValue('cvSkills');
+ if(!name){alert('اكتب الاسم حتى ننشئ السيرة الذاتية.');return}
+ const esc=s=>s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const section=(heading,value)=>value?'<section><h2>'+heading+'</h2><p>'+esc(value).replace(/\\n/g,'<br>')+'</p></section>':'';
+ const skillList=skills?'<section><h2>المهارات</h2><p>'+esc(skills).split(',').map(x=>x.trim()).filter(Boolean).join(' · ')+'</p></section>':'';
+ const html='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>السيرة الذاتية - '+esc(name)+'</title><style>body{font-family:Arial,sans-serif;color:#182438;margin:0;padding:38px;line-height:1.9}header{border-bottom:3px solid #b68a35;padding-bottom:15px}h1{margin:0;color:#122c4d;font-size:30px}header p{margin:4px 0;color:#65748a}h2{font-size:16px;color:#8c6827;border-bottom:1px solid #ddd;padding-bottom:5px}section{margin-top:22px}p{white-space:normal}@media print{body{padding:18mm}}</style><body><header><h1>'+esc(name)+'</h1><p>'+esc(title)+'</p><p>'+[email,phone].filter(Boolean).map(esc).join(' | ')+'</p></header>'+section('التعليم والمؤهلات',education)+section('الخبرات والمشاريع',experience)+skillList+'</body></html>';
+ const w=window.open('','_blank');if(!w){alert('اسمح بفتح النافذة المنبثقة حتى تطبع السيرة أو تحفظها PDF.');return}w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),350);
+});
+const imageInput=document.getElementById('imageFile'),quality=document.getElementById('imageQuality');
+quality.addEventListener('input',()=>document.getElementById('qualityValue').textContent=quality.value+'%');
+let outputUrl=null;
+document.getElementById('convertImage').addEventListener('click',()=>{
+ const file=imageInput.files&&imageInput.files[0],status=document.getElementById('imageStatus'),preview=document.getElementById('imagePreview'),download=document.getElementById('downloadImage');
+ if(!file){status.textContent='اختار صورة أولاً.';return}if(!file.type.startsWith('image/')){status.textContent='الملف المختار مو صورة مدعومة.';return}
+ const maxWidth=Math.max(100,Math.min(6000,Number(document.getElementById('imageWidth').value)||1200)),format=document.getElementById('imageFormat').value;
+ const img=new Image(),reader=new FileReader();reader.onerror=()=>status.textContent='تعذرت قراءة الصورة.';reader.onload=()=>{img.onerror=()=>status.textContent='تعذر فتح الصورة.';img.onload=()=>{
+  const scale=Math.min(1,maxWidth/img.naturalWidth),w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale)),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+  const ctx=canvas.getContext('2d');if(!ctx){status.textContent='المتصفح لا يدعم معالجة الصور.';return}
+  if(format==='image/jpeg'){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h)}ctx.drawImage(img,0,0,w,h);
+  canvas.toBlob(blob=>{if(!blob){status.textContent='فشلت المعالجة؛ جرّب صيغة ثانية.';return}
+   if(outputUrl)URL.revokeObjectURL(outputUrl);outputUrl=URL.createObjectURL(blob);preview.src=outputUrl;preview.hidden=false;download.href=outputUrl;download.download='awon-image.'+(format==='image/jpeg'?'jpg':format==='image/png'?'png':'webp');download.hidden=false;
+   status.textContent='تمت المعالجة: '+w+' × '+h+' بكسل — الحجم الجديد '+(blob.size/1024).toFixed(1)+' كيلوبايت.';
+  },format,Number(quality.value)/100);
+ };img.src=reader.result};reader.readAsDataURL(file);
+});
 
 document.getElementById('year').textContent=new Date().getFullYear();
 </script></body></html>
