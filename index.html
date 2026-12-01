@@ -151,6 +151,16 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 @media(max-width:700px){.province-card{min-height:190px;padding:8px 7px 10px}.province-card .province-photo{height:108px}.province-card .province-landmark{font-size:9px}.province-card:hover,.province-card.active{transform:translateY(-2px) scale(1.01)}.province-card .province-photo img{transition:none}}
 @media(max-width:380px){.province-card .province-photo{height:96px}}
 @media(prefers-reduced-motion:reduce){.province-card .province-photo img{transition:none}.province-card:before{animation:none}}
+
+/* Mobile performance tuning: keep the visual identity while reducing continuous GPU work */
+@media(max-width:700px){
+ .topbar,.float-chip,.searchbar,.tool-box,.subservice,.trust{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .orbit,.logo-core,.province-card:before{animation:none!important}
+ .province-card,.service,.institution-card,.tool-box,.subservice{box-shadow:0 7px 16px #0004!important;transform:none!important;transition:none!important}
+ .province-card .province-photo img{transition:none!important}
+ .reveal-ready{filter:none!important;transition:opacity .25s ease!important}
+}
+@media(prefers-reduced-motion:reduce){.orbit,.logo-core,.province-card:before{animation:none!important}}
 </style></head>
 <body>
 <canvas id="awonScene" aria-hidden="true"></canvas>
@@ -412,7 +422,7 @@ document.getElementById('clearChecks').addEventListener('click',()=>{checks=[];s
  const provinces=[
   ["بغداد","#e9b94f","#80521b","https://www.baghdad.gov.iq/","قوس طاق كسرى","https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Taq%20Kasra.jpg/900px-Taq%20Kasra.jpg","https://commons.wikimedia.org/wiki/File:Taq_Kasra.jpg"],
   ["نينوى","#43b7d4","#13517b","https://ninava.gov.iq/","جامع النوري ومنارة الحدباء","https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Great%20Mosque%20of%20al-Nuri%20Feb%202025%202.jpg/900px-Great%20Mosque%20of%20al-Nuri%20Feb%202025%202.jpg","https://commons.wikimedia.org/wiki/File:Great_Mosque_of_al-Nuri_Feb_2025_2.jpg"],
-  ["البصرة","#42c9a2","#075d56","https://basra.gov.iq/","شط العرب","https://commons.wikimedia.org/wiki/Special:FilePath/Shatt_Al-Arab-Basra.jpg?width=900","https://commons.wikimedia.org/wiki/File:Shatt_Al-Arab-Basra.jpg"],
+  ["البصرة","#42c9a2","#075d56","https://basra.gov.iq/","شط العرب","https://upload.wikimedia.org/wikipedia/commons/9/98/Shatt_Al_Arab-Basra.jpg","https://commons.wikimedia.org/wiki/File:Shatt_Al_Arab-Basra.jpg"],
   ["أربيل","#8b8af0","#393b91","https://www.erbil.gov.krd/","قلعة أربيل","https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Erbil%20Citadel-Erbil.jpg/900px-Erbil%20Citadel-Erbil.jpg","https://commons.wikimedia.org/wiki/File:Erbil_Citadel-Erbil.jpg"],
   ["السليمانية","#c17ce9","#67358b","https://slemani.gov.krd/ar/pageDetail.php?secID=86","بحيرة دوكان","https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Dukan%20Lake%20-%20Sulymania%20Iraq.jpg/900px-Dukan%20Lake%20-%20Sulymania%20Iraq.jpg","https://commons.wikimedia.org/wiki/File:Dukan_Lake_-_Sulymania_Iraq.jpg"],
   ["دهوك","#65b9a2","#185b53","https://duhok.gov.krd/ar","جسر دلال في زاخو","https://gov.krd/media/8220/dalal-1.jpeg","https://gov.krd/momt/activities/news-and-press-releases/2021/october/%D9%88%DB%95%D8%B2%DB%8C%D8%B1%DB%8C-%D8%B4%D8%A7%D8%B1%DB%95%D9%88%D8%A7%D9%86%DB%8C-%D9%88-%DA%AF%DB%95%D8%B4%D8%AA%D9%88%DA%AF%D9%88%D8%B2%D8%A7%D8%B1-%D8%B3%DB%95%D8%B1%D8%AF%D8%A7%D9%86%DB%8C-%D9%BE%D8%B1%D8%AF%DB%8C-%D8%AF%DB%95%D9%84%D8%A7%D9%84%DB%8C-%D9%83%D8%B1%D8%AF/"],
