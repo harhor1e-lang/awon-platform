@@ -322,6 +322,12 @@ function openCategory(key){
  window.navigateAwon&&window.navigateAwon({type:'category',key});
 }
 document.querySelectorAll('.service[data-category]').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();openCategory(card.dataset.category)}));
+ menu.querySelectorAll('a[href^="#"]').forEach(link=>{
+  const target=document.querySelector(link.getAttribute('href'));
+  if(target&&target.matches('.service[data-category]')){
+   link.addEventListener('click',e=>{e.preventDefault();openCategory(target.dataset.category);});
+  }
+ });
 document.getElementById('backHome').addEventListener('click',()=>window.goBackAwon&&window.goBackAwon());
 
 
