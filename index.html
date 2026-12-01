@@ -421,21 +421,21 @@ document.getElementById('clearChecks').addEventListener('click',()=>{checks=[];s
   ["بغداد","#e9b94f","#80521b","https://www.baghdad.gov.iq/"],
   ["نينوى","#43b7d4","#13517b","https://ninava.gov.iq/"],
   ["البصرة","#42c9a2","#075d56","https://basra.gov.iq/"],
-  ["أربيل","#8b8af0","#393b91",""],
-  ["السليمانية","#c17ce9","#67358b",""],
-  ["دهوك","#65b9a2","#185b53",""],
+  ["أربيل","#8b8af0","#393b91","https://www.erbil.gov.krd/"],
+  ["السليمانية","#c17ce9","#67358b","https://slemani.gov.krd/ar/pageDetail.php?secID=86"],
+  ["دهوك","#65b9a2","#185b53","https://duhok.gov.krd/ar"],
   ["كركوك","#df9a5c","#7b4325",""],
-  ["صلاح الدين","#d5b95b","#70551c",""],
-  ["ديالى","#78c97c","#28613b",""],
+  ["صلاح الدين","#d5b95b","#70551c","https://www.salahaldeen.gov.iq/sd/?lang=ar"],
+  ["ديالى","#78c97c","#28613b","https://diyala.gov.iq/"],
   ["الأنبار","#7ca9d9","#294c80",""],
   ["بابل","#d9799b","#813b5b",""],
-  ["كربلاء","#e7a45c","#87491e",""],
-  ["النجف","#c6b36a","#6b5925",""],
+  ["كربلاء","#e7a45c","#87491e","https://karbala.gov.iq/"],
+  ["النجف","#c6b36a","#6b5925","https://najaf.gov.iq/"],
   ["القادسية","#67b9bd","#205d66",""],
-  ["المثنى","#a7bd70","#53672b",""],
-  ["ذي قار","#dc8a64","#7d3d2b",""],
+  ["المثنى","#a7bd70","#53672b","https://muthana.gov.iq/"],
+  ["ذي قار","#dc8a64","#7d3d2b","https://thiqar.gov.iq/"],
   ["ميسان","#6daed1","#285b82",""],
-  ["واسط","#b38be0","#573b82",""]
+  ["واسط","#b38be0","#573b82","https://wasit.gov.iq/"]
  ];
  const stage=document.getElementById('provinceStage'),info=document.getElementById('provinceInfo');
  provinces.forEach((p,i)=>{
@@ -489,6 +489,18 @@ document.getElementById('clearChecks').addEventListener('click',()=>{checks=[];s
   {n:"ديوان محافظة بغداد",c:"محافظة",g:"governorates",u:"https://www.baghdad.gov.iq/",d:"الموقع الرسمي لمحافظة بغداد."},
   {n:"ديوان محافظة نينوى",c:"محافظة",g:"governorates",u:"https://ninava.gov.iq/",d:"الموقع الرسمي لمحافظة نينوى."},
   {n:"ديوان محافظة البصرة",c:"محافظة",g:"governorates",u:"https://basra.gov.iq/",d:"الموقع الرسمي لمحافظة البصرة."},
+  {n:"ديوان محافظة أربيل",c:"محافظة",g:"governorates",u:"https://www.erbil.gov.krd/",d:"الموقع الرسمي لمحافظة أربيل."},
+  {n:"ديوان محافظة السليمانية",c:"محافظة",g:"governorates",u:"https://slemani.gov.krd/ar/pageDetail.php?secID=86",d:"الموقع الرسمي لمحافظة السليمانية."},
+  {n:"ديوان محافظة دهوك",c:"محافظة",g:"governorates",u:"https://duhok.gov.krd/ar",d:"الموقع الرسمي لمحافظة دهوك."},
+  {n:"ديوان محافظة ديالى",c:"محافظة",g:"governorates",u:"https://diyala.gov.iq/",d:"الموقع الرسمي لديوان محافظة ديالى."},
+  {n:"ديوان محافظة ذي قار",c:"محافظة",g:"governorates",u:"https://thiqar.gov.iq/",d:"الموقع الرسمي لديوان محافظة ذي قار."},
+  {n:"ديوان محافظة صلاح الدين",c:"محافظة",g:"governorates",u:"https://www.salahaldeen.gov.iq/sd/?lang=ar",d:"الموقع الرسمي لديوان محافظة صلاح الدين."},
+  {n:"ديوان محافظة المثنى",c:"محافظة",g:"governorates",u:"https://muthana.gov.iq/",d:"الموقع الرسمي لديوان محافظة المثنى."},
+  {n:"ديوان محافظة النجف الأشرف",c:"محافظة",g:"governorates",u:"https://najaf.gov.iq/",d:"الموقع الرسمي لديوان محافظة النجف."},
+  {n:"ديوان محافظة واسط",c:"محافظة",g:"governorates",u:"https://wasit.gov.iq/",d:"الموقع الرسمي لديوان محافظة واسط."},
+  {n:"ديوان محافظة كربلاء المقدسة",c:"محافظة",g:"governorates",u:"https://karbala.gov.iq/",d:"الموقع الرسمي لديوان محافظة كربلاء."},
+  {n:"بوابة حكومة إقليم كوردستان",c:"بوابة حكومية",g:"portals",u:"https://gov.krd/arabic/",d:"البوابة الرسمية لحكومة إقليم كوردستان ووزاراتها ودوائرها."},
+  {n:"بوابة خدمات حكومة إقليم كوردستان",c:"بوابة خدمات",g:"portals",u:"https://services.gov.krd/ar/ministries",d:"دليل الوزارات والخدمات الحكومية في إقليم كوردستان."},
   {n:"بوابة العراق الجغرافية",c:"بوابة حكومية",g:"portals",u:"https://igp.ur.gov.iq/",d:"بوابة جغرافية حكومية تعرض الجهات والخدمات على الخريطة."}
  ];
  const grid=document.getElementById('directoryGrid'),count=document.getElementById('directoryCount'),search=document.getElementById('directorySearch');
