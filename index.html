@@ -54,7 +54,7 @@ footer{border-top:1px solid #ffffff20;padding:22px 0;color:#b7c5d7;font-size:10p
 .image-preview{display:block;max-width:100%;max-height:220px;margin:12px auto 0;border-radius:12px}
 .tool-box select{width:100%;background:#06152a;color:#f5f8ff;border:1px solid #ffffff30;border-radius:12px;padding:12px;font:13px "Tajawal",sans-serif}
 @media(max-width:480px){.cv-fields{grid-template-columns:1fr}.cv-fields .wide{grid-column:auto}}
-.category-view{padding:38px 0 55px;min-height:55vh}.category-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.category-kicker{font-size:11px;color:#a9bfd6}.category-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.subservice{background:linear-gradient(145deg,#102b4c,#091a32);border:1px solid #ffffff25;border-radius:18px;padding:20px;min-height:145px}.subservice h3{margin:0 0 8px;color:var(--gold);font-size:15px}.subservice p{margin:0;color:#c5d4e6;font-size:11px;line-height:1.9}.subservice .state{display:inline-block;margin-top:12px;padding:6px 10px;border:1px solid #ffffff24;border-radius:20px;color:#c7d9eb;font-size:10px}.category-view .tool-lab{width:100%;padding:20px 0 0;background:none;border:0}.category-view .tool-lab .section-head{display:none}.category-view .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:700px){.category-content{grid-template-columns:1fr}.category-top{align-items:flex-start}.category-view{padding-top:24px}.category-view .tool-grid{grid-template-columns:1fr}}
+.category-view{padding:38px 0 55px;min-height:55vh}.category-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.category-kicker{font-size:11px;color:#a9bfd6}.category-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.citizen-steps{margin:15px 0 0;padding:14px 28px 14px 12px;border:1px solid #ffffff20;border-radius:14px;background:#06182b88;color:#d9e8f5;font-size:12px;line-height:2.1}.citizen-steps li{padding:3px 0}.citizen-steps[hidden]{display:none}.subservice{background:linear-gradient(145deg,#102b4c,#091a32);border:1px solid #ffffff25;border-radius:18px;padding:20px;min-height:145px}.subservice h3{margin:0 0 8px;color:var(--gold);font-size:15px}.subservice p{margin:0;color:#c5d4e6;font-size:11px;line-height:1.9}.subservice .state{display:inline-block;margin-top:12px;padding:6px 10px;border:1px solid #ffffff24;border-radius:20px;color:#c7d9eb;font-size:10px}.category-view .tool-lab{width:100%;padding:20px 0 0;background:none;border:0}.category-view .tool-lab .section-head{display:none}.category-view .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:700px){.category-content{grid-template-columns:1fr}.category-top{align-items:flex-start}.category-view{padding-top:24px}.category-view .tool-grid{grid-template-columns:1fr}}
 /* AWON FUTURE REALISM LAYER */
 :root{--navy:#030b1b;--navy2:#081b36;--gold:#eec66b;--gold2:#fff0bd;--cyan:#69e6ef;--white:#f4f7ff;--muted:#aebfd4;--line:#d9e9ff24;--violet:#9d8cff;--mint:#7de2c2}
 html{background:#030b1b}
@@ -296,7 +296,30 @@ function openCategory(key){
  if(key==='tools'){toolLab.hidden=false;categoryContent.append(toolLab)}
  else{
   if(toolLab.parentElement===categoryContent){document.querySelector('main').insertBefore(toolLab,trust);toolLab.hidden=true;}
-  d[2].forEach(name=>{const card=document.createElement('article');card.className='subservice';const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent='نعمل على تجهيز هذه الخدمة والتحقق من معلوماتها قبل إطلاقها للزوار.';const s=document.createElement('span');s.className='state';s.textContent='قيد التجهيز';card.append(h,p,s);categoryContent.append(card)});
+  if(key==='citizen'){
+   const makeCard=(title,desc,buttonText,onClick)=>{
+    const card=document.createElement('article');card.className='subservice';
+    const h=document.createElement('h3');h.textContent=title;
+    const p=document.createElement('p');p.textContent=desc;
+    const button=document.createElement('button');button.type='button';button.className='tool-btn';button.textContent=buttonText;button.addEventListener('click',onClick);
+    card.append(h,p,button);categoryContent.append(card);
+   };
+   makeCard('دليل المؤسسات العراقية','تصفّح الجهات والبوابات العراقية المدرجة، وابحث بالاسم أو صنّف النتائج حسب نوع المؤسسة.','افتح دليل المؤسسات',()=>document.getElementById('institutionsNav').click());
+   makeCard('دليل محافظات العراق','استكشف المحافظات الثماني عشرة وشاهد المعلومات والروابط المتاحة لكل محافظة.','استكشف المحافظات',()=>{
+    document.getElementById('backHome').click();
+    window.setTimeout(()=>document.getElementById('iraqProvinces').scrollIntoView({behavior:'smooth',block:'start'}),420);
+   });
+   const guide=document.createElement('article');guide.className='subservice';
+   const title=document.createElement('h3');title.textContent='خطوات قبل مراجعة أي دائرة';
+   const desc=document.createElement('p');desc.textContent='إرشادات عامة تساعدك على الاستعداد. المتطلبات والرسوم والمواعيد تختلف حسب الجهة ونوع المعاملة.';
+   const list=document.createElement('ol');list.className='citizen-steps';
+   ['تأكد من اسم الدائرة واختصاصها من موقعها الرسمي.','راجع قائمة المستمسكات المطلوبة للمعاملة نفسها.','تحقق من الرسوم ومواعيد الدوام والحجز إن وُجد.','احتفظ بنسخ من المستندات وإيصالات التقديم.','لا ترسل بياناتك أو مستمسكاتك إلى روابط غير موثوقة.'].forEach(item=>{const li=document.createElement('li');li.textContent=item;list.append(li)});
+   const toggle=document.createElement('button');toggle.type='button';toggle.className='tool-btn secondary';toggle.textContent='عرض الإرشادات';
+   list.hidden=true;toggle.addEventListener('click',()=>{list.hidden=!list.hidden;toggle.textContent=list.hidden?'عرض الإرشادات':'إخفاء الإرشادات'});
+   guide.append(title,desc,toggle,list);categoryContent.append(guide);
+  }else{
+   d[2].forEach(name=>{const card=document.createElement('article');card.className='subservice';const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent='نعمل على تجهيز هذه الخدمة والتحقق من معلوماتها قبل إطلاقها للزوار.';const state=document.createElement('span');state.className='state';state.textContent='قيد التجهيز';card.append(h,p,state);categoryContent.append(card)});
+  }
  }
  categoryView.scrollIntoView({behavior:'smooth',block:'start'});
 }
