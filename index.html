@@ -109,6 +109,23 @@ footer{border-top:1px solid #ffffff20;padding:22px 0;color:#b7c5d7;font-size:10p
 <div class="tool-actions"><button class="tool-btn" id="convertImage">معالجة الصورة</button><a class="tool-btn secondary" id="downloadImage" hidden download="awon-image.webp">تنزيل الصورة</a></div><img id="imagePreview" class="image-preview" alt="معاينة الصورة بعد المعالجة" hidden><div class="tool-result" id="imageStatus" aria-live="polite">لم يتم اختيار صورة بعد.</div>
 <div class="tool-note">الصور الكبيرة جداً قد تحتاج وقتاً أطول حسب إمكانيات جهازك. لا ترفع الصورة إلى أي خادم.</div></div>
 <div class="tool-box"><h3>قائمة إنجازاتي</h3><p>رتّب مهامك اليومية وعلّم على اللي تكمله. القائمة محفوظة محلياً بهذا المتصفح.</p><div class="tool-row"><input id="taskInput" placeholder="اكتب مهمة جديدة"><button class="tool-btn" id="addTask">إضافة مهمة</button></div><div id="taskList" class="tool-result" aria-live="polite">ماكو مهام بعد. أضف أول مهمة.</div><div class="tool-note">تنبيه: بيانات هذه الأدوات محلية، وقد تختفي عند مسح بيانات المتصفح.</div></div>
+
+<div class="tool-box"><h3>منظّم الميزانية الشهرية</h3><p>رتّب دخلك ومصاريفك واعرف شكد يبقى عندك. الحساب يتم على جهازك فقط.</p>
+<div class="cv-fields">
+<input id="budgetIncome" type="number" min="0" inputmode="decimal" placeholder="الدخل الشهري">
+<input id="budgetFixed" type="number" min="0" inputmode="decimal" placeholder="المصاريف الثابتة">
+<input id="budgetVariable" type="number" min="0" inputmode="decimal" placeholder="المصاريف المتغيرة">
+<input id="budgetSaving" type="number" min="0" inputmode="decimal" placeholder="مبلغ تريد تدّخره">
+</div><div class="tool-actions"><button class="tool-btn" id="calcBudget">احسب ميزانيتي</button></div>
+<div class="tool-result" id="budgetResult" aria-live="polite">دخل الأرقام حتى تشوف ملخص ميزانيتك.</div></div>
+<div class="tool-box"><h3>كاتب الطلبات والرسائل الرسمية</h3><p>جهّز مسودة طلب أو استفسار بصياغة مرتبة، وبعدها عدّلها حسب الجهة ومتطلباتها.</p>
+<div class="cv-fields"><input id="letterTo" class="wide" placeholder="إلى: اسم الدائرة أو الجهة"><input id="letterName" placeholder="الاسم"><input id="letterPhone" placeholder="رقم للتواصل (اختياري)"><input id="letterSubject" class="wide" placeholder="موضوع الطلب"><textarea id="letterDetails" class="wide" placeholder="اشرح طلبك باختصار..."></textarea></div>
+<div class="tool-actions"><button class="tool-btn" id="makeLetter">إنشاء المسودة</button><button class="tool-btn secondary" id="copyLetter">نسخ المسودة</button></div>
+<div class="tool-result" id="letterResult" aria-live="polite">المسودة راح تظهر هنا، وهي نموذج عام مو بديل عن تعليمات الدائرة.</div></div>
+<div class="tool-box"><h3>قائمة تجهيز ومراجعة</h3><p>اكتب الأشياء اللي تحتاج تجهزها قبل موعد أو مراجعة أو سفر، وعلّم على اللي تكمله.</p>
+<div class="tool-row"><input id="checkInput" placeholder="مثلاً: أجهز نسخة من المستمسكات"><button class="tool-btn" id="addCheck">إضافة</button></div>
+<div class="tool-actions"><button class="tool-btn secondary" id="clearChecks">مسح القائمة</button></div>
+<div class="tool-result" id="checkList" aria-live="polite">قائمتك فارغة حالياً.</div><div class="tool-note">القائمة تنحفظ محلياً بهذا المتصفح فقط.</div></div>
 </div></div></section><section class="wrap trust" id="about"><div class="trust-item"><strong>من العراق… وللجميع</strong><p>فكرة عراقية بطموح واسع، تجمع المعرفة والخدمات بمكان واحد.</p></div><div class="trust-center">عَون .. خطوة نحو عراق أرقى</div><div class="trust-item"><strong>طموح يتطور باستمرار</strong><p>نضيف الخدمات تدريجياً ونتأكد من عملها قبل إعلانها للناس.</p></div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> منصة عَون — جميع الحقوق محفوظة</span><span>من العراق .. لكل الناس</span></div></footer>
@@ -160,6 +177,45 @@ document.getElementById('convertImage').addEventListener('click',()=>{
   },format,Number(quality.value)/100);
  };img.src=reader.result};reader.readAsDataURL(file);
 });
+
+
+const moneyFmt=n=>Number(n).toLocaleString('ar-IQ',{maximumFractionDigits:2});
+document.getElementById('calcBudget').addEventListener('click',()=>{
+ const read=id=>{const el=document.getElementById(id);return el.value===''?NaN:Number(el.value)};
+ const income=read('budgetIncome'),fixed=read('budgetFixed'),variable=read('budgetVariable'),saving=read('budgetSaving'),out=document.getElementById('budgetResult');
+ if([income,fixed,variable,saving].some(n=>!Number.isFinite(n)||n<0)){out.textContent='تأكد من إدخال أرقام صحيحة غير سالبة بكل الحقول.';return}
+ const expenses=fixed+variable,remaining=income-expenses-saving;
+ out.textContent='الدخل: '+moneyFmt(income)+' د.ع — المصاريف: '+moneyFmt(expenses)+' د.ع — الادخار المخطط: '+moneyFmt(saving)+' د.ع — '+(remaining>=0?'المتبقي بعد الادخار: ':'العجز بعد المصاريف والادخار: ')+moneyFmt(Math.abs(remaining))+' د.ع.';
+});
+let letterDraft='';
+document.getElementById('makeLetter').addEventListener('click',()=>{
+ const val=id=>document.getElementById(id).value.trim();
+ const to=val('letterTo'),name=val('letterName'),subject=val('letterSubject'),details=val('letterDetails'),phone=val('letterPhone');
+ const out=document.getElementById('letterResult');
+ if(!to||!name||!subject||!details){out.textContent='املأ الجهة والاسم والموضوع وتفاصيل الطلب حتى ننشئ المسودة.';return}
+ letterDraft='إلى / '+to+' المحترمين\\nالموضوع / '+subject+'\\n\\nتحية طيبة...\\nأرجو التفضل بالنظر في طلبي المتضمن: '+details+'\\n\\nمع التقدير والاحترام.\\nالاسم: '+name+(phone?'\\nرقم التواصل: '+phone:'');
+ out.textContent=letterDraft;
+});
+document.getElementById('copyLetter').addEventListener('click',async()=>{
+ const out=document.getElementById('letterResult');if(!letterDraft){out.textContent='أنشئ المسودة أولاً.';return}
+ try{await navigator.clipboard.writeText(letterDraft);out.textContent='تم نسخ المسودة.\\n\\n'+letterDraft}catch{out.textContent='تعذر النسخ التلقائي؛ اضغط مطولاً على النص لنسخه.\\n\\n'+letterDraft}
+});
+const checkKey='awon_checklist_v1';let checks=[];try{checks=JSON.parse(localStorage.getItem(checkKey)||'[]');if(!Array.isArray(checks))checks=[]}catch{checks=[]}
+function saveChecks(){try{localStorage.setItem(checkKey,JSON.stringify(checks))}catch{}}
+function renderChecks(){
+ const host=document.getElementById('checkList');host.textContent='';
+ if(!checks.length){host.textContent='قائمتك فارغة حالياً.';return}
+ checks.forEach((item,i)=>{
+  const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #ffffff18';
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!item.done;cb.style.width='auto';cb.addEventListener('change',()=>{checks[i].done=cb.checked;saveChecks();renderChecks()});
+  const label=document.createElement('span');label.textContent=item.text;label.style.cssText='flex:1;'+(item.done?'text-decoration:line-through;opacity:.55':'');
+  const del=document.createElement('button');del.type='button';del.className='tool-btn secondary';del.textContent='حذف';del.addEventListener('click',()=>{checks.splice(i,1);saveChecks();renderChecks()});
+  row.append(cb,label,del);host.append(row);
+ });
+}
+document.getElementById('addCheck').addEventListener('click',()=>{const input=document.getElementById('checkInput'),v=input.value.trim();if(!v)return;checks.push({text:v,done:false});input.value='';saveChecks();renderChecks()});
+document.getElementById('checkInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('addCheck').click()});
+document.getElementById('clearChecks').addEventListener('click',()=>{checks=[];saveChecks();renderChecks()});renderChecks();
 
 document.getElementById('year').textContent=new Date().getFullYear();
 </script></body></html>
