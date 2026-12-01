@@ -292,7 +292,7 @@ environment:['البيئة والاستدامة','معلومات ومبادرا�
 const homeView=document.getElementById('services'),categoryView=document.getElementById('category-view'),categoryContent=document.getElementById('categoryContent'),toolLab=document.getElementById('working-tools'),trust=document.getElementById('about');
 function openCategory(key){
  const d=categoryInfo[key];if(!d)return;
- 
+ if(toolLab.parentElement===categoryContent){document.querySelector('main').insertBefore(toolLab,trust);toolLab.hidden=true;}
  document.getElementById('categoryTitle').textContent=d[0];document.getElementById('categoryDescription').textContent=d[1];categoryContent.textContent='';
  if(key==='tools'){toolLab.hidden=false;categoryContent.append(toolLab)}
  else{
@@ -319,7 +319,7 @@ function openCategory(key){
    d[2].forEach(name=>{const card=document.createElement('article');card.className='subservice';const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent='نعمل على تجهيز هذه الخدمة والتحقق من معلوماتها قبل إطلاقها للزوار.';const state=document.createElement('span');state.className='state';state.textContent='قيد التجهيز';card.append(h,p,state);categoryContent.append(card)});
   }
  }
- categoryView.scrollIntoView({behavior:'smooth',block:'start'});
+ navigateAwon({type:'category',key});
 }
 document.querySelectorAll('.service[data-category]').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();openCategory(card.dataset.category)}));
 document.getElementById('backHome').addEventListener('click',goBackAwon);
