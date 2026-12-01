@@ -54,7 +54,7 @@ footer{border-top:1px solid #ffffff20;padding:22px 0;color:#b7c5d7;font-size:10p
 .image-preview{display:block;max-width:100%;max-height:220px;margin:12px auto 0;border-radius:12px}
 .tool-box select{width:100%;background:#06152a;color:#f5f8ff;border:1px solid #ffffff30;border-radius:12px;padding:12px;font:13px "Tajawal",sans-serif}
 @media(max-width:480px){.cv-fields{grid-template-columns:1fr}.cv-fields .wide{grid-column:auto}}
-</style></head>
+.category-view{padding:38px 0 55px;min-height:55vh}.category-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.category-kicker{font-size:11px;color:#a9bfd6}.category-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.subservice{background:linear-gradient(145deg,#102b4c,#091a32);border:1px solid #ffffff25;border-radius:18px;padding:20px;min-height:145px}.subservice h3{margin:0 0 8px;color:var(--gold);font-size:15px}.subservice p{margin:0;color:#c5d4e6;font-size:11px;line-height:1.9}.subservice .state{display:inline-block;margin-top:12px;padding:6px 10px;border:1px solid #ffffff24;border-radius:20px;color:#c7d9eb;font-size:10px}.category-view .tool-lab{width:100%;padding:20px 0 0;background:none;border:0}.category-view .tool-lab .section-head{display:none}.category-view .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:700px){.category-content{grid-template-columns:1fr}.category-top{align-items:flex-start}.category-view{padding-top:24px}.category-view .tool-grid{grid-template-columns:1fr}}</style></head>
 <body>
 <header class="topbar"><div class="wrap nav">
 <a class="brand" href="#home"><span class="brand-mark">ع</span><span><span class="brand-name">عَون</span><small>برعاية علي السوداني</small></span></a>
@@ -70,22 +70,26 @@ footer{border-top:1px solid #ffffff20;padding:22px 0;color:#b7c5d7;font-size:10p
 <section class="section wrap" id="services"><div class="section-head"><div class="eyebrow">بوابتك إلى مجالات الحياة</div><h2>كل مجال إله مكانه بعَون</h2><p>من الدراسة والمعاملات إلى المشاريع والثقافة… اختار اللي يفيدك، وإحنا نرتّبلك الطريق.</p></div>
 <div class="searchbar">⌕ <input id="search" type="search" placeholder="ابحث عن مجال أو خدمة..." aria-label="ابحث عن مجال أو خدمة"></div>
 <div class="cards" id="cards">
-<a class="service s-ai" id="ai" data-words="المساعد الذكي اسأل سؤال جواب مساعد" href="#about"><div class="symbol">✧</div><h3>المساعد الذكي</h3><p>اسأل، افهم، وخلي المساعد يعينك توصل للمعلومة.</p><span class="go">←</span></a>
-<a class="service s-edu" id="education" data-words="التعليم المعرفة تعلم كتب دورات" href="#about"><div class="symbol">▱</div><h3>التعليم والمعرفة</h3><p>تعلّم، اكتشف، وطور معلوماتك خطوة بخطوة.</p><span class="go">←</span></a>
-<a class="service s-citizen" id="citizen" data-words="خدمات المواطن دليل المؤسسات معاملات معلومات" href="#about"><div class="symbol">⌂</div><h3>خدمات المواطن</h3><p>معلومات وإرشادات تدلّك وين تراجع وشلون تبدي.</p><span class="go">←</span></a>
-<a class="service s-work" id="work" data-words="العمل الفرص وظائف تدريب مهارات" href="#about"><div class="symbol">▣</div><h3>العمل والفرص</h3><p>اكتشف فرص التدريب والعمل وطوّر مهاراتك.</p><span class="go">←</span></a>
-<a class="service s-tools" id="tools" data-words="أدوات ذكية انتاجية ملفات pdf تحويل" href="#working-tools"><div class="symbol">⚙</div><h3>أدوات ذكية وإنتاجية</h3><p>أنجز شغلك الرقمي بوقت أقل وخطوات أوضح.</p><span class="go">←</span></a>
-<a class="service s-community" id="community" data-words="المجتمع التعاون مبادرات تطوع شارك" href="#about"><div class="symbol">♧</div><h3>المجتمع والتعاون</h3><p>شارك، تواصل، وساهم بمبادرات تفيد الناس.</p><span class="go">←</span></a>
-<a class="service s-health" id="wellbeing" data-words="الصحة التوعية السلامة صحة عامة مصادر موثوقة" href="#about"><div class="symbol">✚</div><h3>الصحة والتوعية</h3><p>معلومات توعوية وروابط الجهات الصحية الرسمية.</p><span class="go">←</span></a>
-<a class="service s-finance" id="money" data-words="المال والاقتصاد ميزانية ادخار مشاريع صغيرة" href="#about"><div class="symbol">◈</div><h3>المال والاقتصاد</h3><p>ثقافة مالية مبسطة وأدوات لتنظيم المصروف والمشاريع.</p><span class="go">←</span></a>
-<a class="service s-tech" id="technology" data-words="التقنية والابتكار برمجة ذكاء اصطناعي تعلم رقمي" href="#about"><div class="symbol">⌘</div><h3>التقنية والابتكار</h3><p>تعرف على التقنية والبرمجة وأفكار المستقبل.</p><span class="go">←</span></a>
-<a class="service s-culture" id="culture" data-words="الثقافة والاعلام كتب قراءة فن تاريخ عراق" href="#about"><div class="symbol">❖</div><h3>الثقافة والإعلام</h3><p>مساحة للقراءة والفنون والهوية والتراث العراقي.</p><span class="go">←</span></a>
-<a class="service s-home" id="family" data-words="الحياة اليومية الأسرة تنظيم نصائح خدمات" href="#about"><div class="symbol">⌂</div><h3>الحياة اليومية</h3><p>أدلة عملية لتنظيم شؤون البيت والحياة اليومية.</p><span class="go">←</span></a>
-<a class="service s-travel" id="places" data-words="السياحة والتنقل اماكن دليل مدن مواصلات" href="#about"><div class="symbol">⌖</div><h3>السياحة والتنقّل</h3><p>اكتشف أماكن العراق وأدلة التنقل والمرافق.</p><span class="go">←</span></a>
-<a class="service s-work" id="business" data-words="المشاريع وريادة الاعمال تجارة اصحاب مشاريع تسويق" href="#about"><div class="symbol">▤</div><h3>المشاريع وريادة الأعمال</h3><p>أفكار وأدلة تساعدك تخطط لمشروعك وتطوره.</p><span class="go">←</span></a>
-<a class="service s-tools" id="environment" data-words="البيئة والاستدامة تدوير ماء طاقة زراعة" href="#about"><div class="symbol">♧</div><h3>البيئة والاستدامة</h3><p>مبادرات ومعلومات عن البيئة والطاقة والزراعة.</p><span class="go">←</span></a>
+<a class="service s-ai" data-category="ai" id="ai" data-words="المساعد الذكي اسأل سؤال جواب مساعد" href="#category-view"><div class="symbol">✧</div><h3>المساعد الذكي</h3><p>اسأل، افهم، وخلي المساعد يعينك توصل للمعلومة.</p><span class="go">←</span></a>
+<a class="service s-edu" data-category="education" id="education" data-words="التعليم المعرفة تعلم كتب دورات" href="#category-view"><div class="symbol">▱</div><h3>التعليم والمعرفة</h3><p>تعلّم، اكتشف، وطور معلوماتك خطوة بخطوة.</p><span class="go">←</span></a>
+<a class="service s-citizen" data-category="citizen" id="citizen" data-words="خدمات المواطن دليل المؤسسات معاملات معلومات" href="#category-view"><div class="symbol">⌂</div><h3>خدمات المواطن</h3><p>معلومات وإرشادات تدلّك وين تراجع وشلون تبدي.</p><span class="go">←</span></a>
+<a class="service s-work" data-category="work" id="work" data-words="العمل الفرص وظائف تدريب مهارات" href="#category-view"><div class="symbol">▣</div><h3>العمل والفرص</h3><p>اكتشف فرص التدريب والعمل وطوّر مهاراتك.</p><span class="go">←</span></a>
+<a class="service s-tools" data-category="tools" id="tools" data-words="أدوات ذكية انتاجية ملفات pdf تحويل" href="#category-view"><div class="symbol">⚙</div><h3>أدوات ذكية وإنتاجية</h3><p>أنجز شغلك الرقمي بوقت أقل وخطوات أوضح.</p><span class="go">←</span></a>
+<a class="service s-community" data-category="community" id="community" data-words="المجتمع التعاون مبادرات تطوع شارك" href="#category-view"><div class="symbol">♧</div><h3>المجتمع والتعاون</h3><p>شارك، تواصل، وساهم بمبادرات تفيد الناس.</p><span class="go">←</span></a>
+<a class="service s-health" data-category="health" id="wellbeing" data-words="الصحة التوعية السلامة صحة عامة مصادر موثوقة" href="#category-view"><div class="symbol">✚</div><h3>الصحة والتوعية</h3><p>معلومات توعوية وروابط الجهات الصحية الرسمية.</p><span class="go">←</span></a>
+<a class="service s-finance" data-category="finance" id="money" data-words="المال والاقتصاد ميزانية ادخار مشاريع صغيرة" href="#category-view"><div class="symbol">◈</div><h3>المال والاقتصاد</h3><p>ثقافة مالية مبسطة وأدوات لتنظيم المصروف والمشاريع.</p><span class="go">←</span></a>
+<a class="service s-tech" data-category="technology" id="technology" data-words="التقنية والابتكار برمجة ذكاء اصطناعي تعلم رقمي" href="#category-view"><div class="symbol">⌘</div><h3>التقنية والابتكار</h3><p>تعرف على التقنية والبرمجة وأفكار المستقبل.</p><span class="go">←</span></a>
+<a class="service s-culture" data-category="culture" id="culture" data-words="الثقافة والاعلام كتب قراءة فن تاريخ عراق" href="#category-view"><div class="symbol">❖</div><h3>الثقافة والإعلام</h3><p>مساحة للقراءة والفنون والهوية والتراث العراقي.</p><span class="go">←</span></a>
+<a class="service s-home" data-category="daily" id="family" data-words="الحياة اليومية الأسرة تنظيم نصائح خدمات" href="#category-view"><div class="symbol">⌂</div><h3>الحياة اليومية</h3><p>أدلة عملية لتنظيم شؤون البيت والحياة اليومية.</p><span class="go">←</span></a>
+<a class="service s-travel" data-category="travel" id="places" data-words="السياحة والتنقل اماكن دليل مدن مواصلات" href="#category-view"><div class="symbol">⌖</div><h3>السياحة والتنقّل</h3><p>اكتشف أماكن العراق وأدلة التنقل والمرافق.</p><span class="go">←</span></a>
+<a class="service s-work" data-category="business" id="business" data-words="المشاريع وريادة الاعمال تجارة اصحاب مشاريع تسويق" href="#category-view"><div class="symbol">▤</div><h3>المشاريع وريادة الأعمال</h3><p>أفكار وأدلة تساعدك تخطط لمشروعك وتطوره.</p><span class="go">←</span></a>
+<a class="service s-tools" data-category="environment" id="environment" data-words="البيئة والاستدامة تدوير ماء طاقة زراعة" href="#category-view"><div class="symbol">♧</div><h3>البيئة والاستدامة</h3><p>مبادرات ومعلومات عن البيئة والطاقة والزراعة.</p><span class="go">←</span></a>
 </div></section>
 
+<section id="category-view" class="category-view wrap" hidden>
+<div class="category-top"><button class="tool-btn secondary" id="backHome">← رجوع للرئيسية</button><span class="category-kicker">مساحة مستقلة من عَون</span></div>
+<div class="section-head"><div class="eyebrow">خدمات عَون</div><h2 id="categoryTitle">الخدمات</h2><p id="categoryDescription"></p></div>
+<div id="categoryContent" class="category-content"></div></section>
 <section class="tool-lab" id="working-tools"><div class="wrap">
 <div class="section-head"><div class="eyebrow">أدوات جاهزة للاستخدام</div><h2>أنجزها هسه… من عَون</h2><p>أدوات بسيطة تشتغل داخل جهازك مباشرة، بدون تسجيل دخول أو رفع ملفات.</p></div>
 <div class="tool-grid">
@@ -133,6 +137,37 @@ footer{border-top:1px solid #ffffff20;padding:22px 0;color:#b7c5d7;font-size:10p
 const menu=document.getElementById('menu'),menuBtn=document.getElementById('menuBtn');menuBtn.addEventListener('click',()=>menu.classList.toggle('open'));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
 const search=document.getElementById('search'),cards=[...document.querySelectorAll('.service')];function filterCards(){const q=search.value.trim().toLowerCase();cards.forEach(c=>c.hidden=!(c.innerText+' '+c.dataset.words).toLowerCase().includes(q))}search.addEventListener('input',filterCards);
 document.getElementById('heroSearch').addEventListener('submit',e=>{e.preventDefault();search.value=document.getElementById('heroQuery').value;filterCards();document.getElementById('services').scrollIntoView({behavior:'smooth'})});
+const categoryInfo={
+ai:['المساعد الذكي','اسأل عَون، اطلب شرحاً أو مساعدة في ترتيب أفكارك. هذه الخدمات يجري تجهيزها وربطها قبل إتاحتها.',['اسأل عَون','شرح وتبسيط','كتابة وصياغة']],
+education:['التعليم والمعرفة','مساحة للتعلم والمهارات والمصادر التعليمية.',['مكتبة تعليمية','اختبارات تفاعلية','تعلم المهارات']],
+citizen:['دليل المواطن العراقي','أدلة المعاملات والمؤسسات مع اعتماد المصادر الرسمية عند النشر.',['دليل الدوائر والمؤسسات','دليل المعاملات','النماذج والطلبات']],
+work:['العمل والفرص','فرص العمل والتدريب وتطوير المهارات بعد التحقق من المصدر.',['فرص العمل','التدريب والتطوير','السيرة الذاتية']],
+tools:['الأدوات الذكية والإنتاجية','أدوات عملية تشتغل داخل جهازك. اختار الأداة اللي تحتاجها. ',[]],
+community:['المجتمع والتعاون','مساحة للمبادرات والتطوع والمشاركة المجتمعية.',['فرص التطوع','المبادرات المحلية','شارك بفكرة']],
+health:['الصحة والتوعية','معلومات توعوية عامة ومصادر صحية موثوقة، وليست بديلاً عن الطبيب.',['التوعية الصحية','دليل المؤسسات الصحية','الإسعافات الأولية']],
+finance:['المال والاقتصاد','أدوات ومعلومات تساعد على فهم المصروف والتخطيط المالي.',['تنظيم الميزانية','الثقافة المالية','حاسبة النسب']],
+technology:['التقنية والابتكار','تعلم التقنية بأمان واكتشف الأدوات الرقمية.',['تعلم البرمجة','الأمان الرقمي','أدوات المطور']],
+culture:['الثقافة والإعلام','نافذة على المعرفة والثقافة والهوية العراقية.',['الثقافة العراقية','القراءة والمعرفة','الإعلام والتحقق']],
+daily:['الحياة اليومية','أدلة وأدوات بسيطة لتنظيم شؤونك اليومية.',['قائمة المهام','قائمة المراجعة','تنظيم الملاحظات']],
+travel:['السياحة والتنقّل','اكتشف المدن والأماكن والمرافق العراقية.',['دليل المحافظات','الأماكن السياحية','إرشادات التنقل']],
+business:['المشاريع وريادة الأعمال','موارد عملية للتخطيط للمشاريع الصغيرة.',['حاسبة المشروع','خطة مشروع مبسطة','التسويق للمشاريع']],
+environment:['البيئة والاستدامة','معلومات ومبادرات تخص البيئة والطاقة والزراعة.',['ترشيد الاستهلاك','الزراعة المنزلية','المبادرات البيئية']]
+};
+const homeView=document.getElementById('services'),categoryView=document.getElementById('category-view'),categoryContent=document.getElementById('categoryContent'),toolLab=document.getElementById('working-tools'),trust=document.getElementById('about');
+function openCategory(key){
+ const d=categoryInfo[key];if(!d)return;
+ homeView.hidden=true;trust.hidden=true;categoryView.hidden=false;
+ document.getElementById('categoryTitle').textContent=d[0];document.getElementById('categoryDescription').textContent=d[1];categoryContent.textContent='';
+ if(key==='tools'){categoryContent.append(toolLab)}
+ else{
+  if(toolLab.parentElement===categoryContent)document.querySelector('main').insertBefore(toolLab,trust);
+  d[2].forEach(name=>{const card=document.createElement('article');card.className='subservice';const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent='نعمل على تجهيز هذه الخدمة والتحقق من معلوماتها قبل إطلاقها للزوار.';const s=document.createElement('span');s.className='state';s.textContent='قيد التجهيز';card.append(h,p,s);categoryContent.append(card)});
+ }
+ categoryView.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.service[data-category]').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();openCategory(card.dataset.category)}));
+document.getElementById('backHome').addEventListener('click',()=>{if(toolLab.parentElement===categoryContent)document.querySelector('main').insertBefore(toolLab,trust);categoryView.hidden=true;homeView.hidden=false;trust.hidden=false;document.getElementById('home').scrollIntoView({behavior:'smooth'})});
+
 
 const textInput=document.getElementById('textInput');
 function updateTextStats(){const t=textInput.value;const words=t.trim()?t.trim().split(/\\s+/u).length:0;document.getElementById('wordCount').textContent=words+' كلمة';document.getElementById('charCount').textContent=t.length+' حرف';document.getElementById('lineCount').textContent=(t? t.split(/\\n/).length:0)+' سطر'}
