@@ -90,7 +90,7 @@ footer{border-top:1px solid #ffffff20;padding:22px 0;color:#b7c5d7;font-size:10p
 <div class="category-top"><button class="tool-btn secondary" id="backHome">← رجوع للرئيسية</button><span class="category-kicker">مساحة مستقلة من عَون</span></div>
 <div class="section-head"><div class="eyebrow">خدمات عَون</div><h2 id="categoryTitle">الخدمات</h2><p id="categoryDescription"></p></div>
 <div id="categoryContent" class="category-content"></div></section>
-<section class="tool-lab" id="working-tools"><div class="wrap">
+<section class="tool-lab" id="working-tools" hidden><div class="wrap">
 <div class="section-head"><div class="eyebrow">أدوات جاهزة للاستخدام</div><h2>أنجزها هسه… من عَون</h2><p>أدوات بسيطة تشتغل داخل جهازك مباشرة، بدون تسجيل دخول أو رفع ملفات.</p></div>
 <div class="tool-grid">
 <div class="tool-box"><h3>عداد النصوص والكلمات</h3><p>اكتب أو الصق النص، وشوف عدد الكلمات والحروف والأسطر مباشرة.</p><textarea id="textInput" placeholder="اكتب النص هنا..."></textarea><div class="tool-stats"><span id="wordCount">0 كلمة</span><span id="charCount">0 حرف</span><span id="lineCount">0 سطر</span></div><div class="tool-actions"><button class="tool-btn secondary" id="clearText">مسح النص</button><button class="tool-btn" id="copyText">نسخ النص</button></div></div>
@@ -158,15 +158,15 @@ function openCategory(key){
  const d=categoryInfo[key];if(!d)return;
  homeView.hidden=true;trust.hidden=true;categoryView.hidden=false;
  document.getElementById('categoryTitle').textContent=d[0];document.getElementById('categoryDescription').textContent=d[1];categoryContent.textContent='';
- if(key==='tools'){categoryContent.append(toolLab)}
+ if(key==='tools'){toolLab.hidden=false;categoryContent.append(toolLab)}
  else{
-  if(toolLab.parentElement===categoryContent)document.querySelector('main').insertBefore(toolLab,trust);
+  if(toolLab.parentElement===categoryContent){document.querySelector('main').insertBefore(toolLab,trust);toolLab.hidden=true;}
   d[2].forEach(name=>{const card=document.createElement('article');card.className='subservice';const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent='نعمل على تجهيز هذه الخدمة والتحقق من معلوماتها قبل إطلاقها للزوار.';const s=document.createElement('span');s.className='state';s.textContent='قيد التجهيز';card.append(h,p,s);categoryContent.append(card)});
  }
  categoryView.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.querySelectorAll('.service[data-category]').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();openCategory(card.dataset.category)}));
-document.getElementById('backHome').addEventListener('click',()=>{if(toolLab.parentElement===categoryContent)document.querySelector('main').insertBefore(toolLab,trust);categoryView.hidden=true;homeView.hidden=false;trust.hidden=false;document.getElementById('home').scrollIntoView({behavior:'smooth'})});
+document.getElementById('backHome').addEventListener('click',()=>{if(toolLab.parentElement===categoryContent){document.querySelector('main').insertBefore(toolLab,trust);toolLab.hidden=true;}categoryView.hidden=true;homeView.hidden=false;trust.hidden=false;document.getElementById('home').scrollIntoView({behavior:'smooth'})});
 
 
 const textInput=document.getElementById('textInput');
