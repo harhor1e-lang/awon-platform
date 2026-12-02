@@ -989,6 +989,7 @@ function addIraqiTitlePhoto(card,title,category,description=''){
  img.onerror=()=>{wrap.classList.add('photo-fallback');img.style.display='none';img.alt='';};wrap.append(img);card.prepend(wrap);
 }
 function openCategory(key){
+ if(key==="ai"){window.navigateAwon&&window.navigateAwon({type:"assistant"});return;}
  const d=categoryInfo[key];if(!d)return;
  if(toolLab.parentElement===categoryContent){document.querySelector('main').insertBefore(toolLab,trust);toolLab.hidden=true;}
  document.getElementById('categoryTitle').textContent=d[0];document.getElementById('categoryDescription').textContent=d[1];categoryContent.textContent='';
@@ -1139,6 +1140,7 @@ document.querySelectorAll('.service[data-category]').forEach(card=>card.addEvent
 document.getElementById('backHome').addEventListener('click',()=>window.goBackAwon&&window.goBackAwon());
 
 
+document.getElementById("assistantBack").addEventListener("click",()=>window.goBackAwon&&window.goBackAwon());
 /* Tool widgets remain compact and independent; title imagery is applied only to topic cards. */
 const textInput=document.getElementById('textInput');
 function updateTextStats(){const t=textInput.value;const words=t.trim()?t.trim().split(/\\s+/u).length:0;document.getElementById('wordCount').textContent=words+' كلمة';document.getElementById('charCount').textContent=t.length+' حرف';document.getElementById('lineCount').textContent=(t? t.split(/\\n/).length:0)+' سطر'}
@@ -1475,11 +1477,13 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
  const hero=document.querySelector(".hero"),provinceSection=document.getElementById("iraqProvinces"),directory=document.getElementById("directoryView"),provinceDetail=document.getElementById("provinceDetailView"),provinceInfo=document.getElementById("provinceInfo");
  const servicesSection=document.getElementById("services");
  const developerView=document.getElementById("developerView");
- const landing=[hero,provinceSection,servicesSection,homeView,categoryView,toolLab,trust,directory,provinceDetail,developerView];
+ const assistantView=document.getElementById("assistantView");
+ const landing=[hero,provinceSection,servicesSection,homeView,categoryView,toolLab,trust,directory,provinceDetail,developerView,assistantView];
  function renderAwonView(view){
   view=view&&typeof view==="object"?view:{type:"home"};
   /* Each selected service is a true full-screen page; keep the landing page behind it. */
   document.body.classList.toggle("awon-page-open",view.type==="category");
+  document.body.classList.toggle("awon-assistant-open",view.type==="assistant");
   landing.forEach(el=>{if(el)el.hidden=true;});
   if(toolLab&&toolLab.parentElement===categoryContent&&view.type!=="category"){
    const main=document.querySelector("main");
@@ -1492,6 +1496,7 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
   }else if(view.type==="category"){
    if(categoryView)categoryView.hidden=false;
    if(view.key==="tools"&&toolLab&&categoryContent){toolLab.hidden=false;if(toolLab.parentElement!==categoryContent)categoryContent.append(toolLab);}
+  }else if(view.type==="assistant"){if(assistantView)assistantView.hidden=false;
   }else if(view.type==="directory"){if(directory)directory.hidden=false;
   }else if(view.type==="provinces"){
    if(provinceSection)provinceSection.hidden=false;
@@ -1505,7 +1510,7 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
   }
   if(typeof setMenuOpen==="function")setMenuOpen(false);
   document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("active",view.type==="directory"?a.id==="institutionsNav":view.type==="home"?a.getAttribute("href")==="#home":a.getAttribute("href")==="#"+view.key));
-  const target=view.type==="home"?document.getElementById("home"):view.type==="category"?categoryView:view.type==="directory"?directory:view.type==="developer"?developerView:view.type==="province"?provinceDetail:provinceSection;
+  const target=view.type==="home"?document.getElementById("home"):view.type==="category"?categoryView:view.type==="assistant"?assistantView:view.type==="directory"?directory:view.type==="developer"?developerView:view.type==="province"?provinceDetail:provinceSection;
   if(view.type==="category"&&categoryView){categoryView.scrollTop=0;}
   else if(target&&target.scrollIntoView)target.scrollIntoView({behavior:"auto",block:"start"});
  }
@@ -1780,4 +1785,30 @@ nodes.forEach((el,i)=>{if(el.closest('[hidden]')||el.dataset.premiumMotion)retur
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -3% 0px'});
 nodes.forEach(el=>{if(el.classList.contains('awon-premium-reveal')&&!el.closest('[hidden]'))observer.observe(el)});
 })();
-</script></body></html>
+</script><script id="awon-assistant-functional-v1">
+(()=>{const root=document.getElementById('assistantView');if(!root)return;
+ const chat=document.getElementById('assistantChat'),welcome=document.getElementById('assistantWelcome'),input=document.getElementById('assistantInput'),send=document.getElementById('assistantSend'),status=document.getElementById('assistantStatus');
+ let messages=[];try{messages=JSON.parse(localStorage.getItem('awon-assistant-chat-v1')||'[]');if(!Array.isArray(messages))messages=[];}catch(e){messages=[];}
+ const persist=()=>{try{localStorage.setItem('awon-assistant-chat-v1',JSON.stringify(messages.slice(-80)));status.textContent='محادثاتك محفوظة على هذا الجهاز فقط';}catch(e){status.textContent='المحادثة الحالية مفتوحة؛ التخزين غير متاح بهذا المتصفح';}};
+ function bubble(role,text){const row=document.createElement('div');row.className='assistant-message '+(role==='user'?'user':'');const av=document.createElement('div');av.className='assistant-avatar';av.textContent=role==='user'?'أ':'ع';const b=document.createElement('div');b.className='assistant-bubble';b.textContent=text;row.append(av,b);chat.append(row);row.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ function draw(){chat.textContent='';messages.forEach(m=>bubble(m.role,m.content));welcome.hidden=messages.length>0;}
+ function localReply(query){const q=query.toLowerCase();const categories=[...document.querySelectorAll('.service[data-category]')];const words=q.split(/\s+/).filter(w=>w.length>2);const matched=categories.filter(el=>words.some(w=>(el.innerText+' '+(el.dataset.words||'')).toLowerCase().includes(w))).slice(0,3);
+  if(/خدمة|قسم|مجال|وين|دليل|موقع|محافظ|تعليم|دراسة|عمل|أداة/.test(q)&&matched.length)return 'لقيتلك أقسام ممكن تفيدك داخل عَون: '+matched.map(el=>el.querySelector('h3')?.textContent||'قسم').join('، ')+'. ارجع للرئيسية وافتح القسم المطلوب، أو استخدم بحث المنصة.';
+  return 'مساعد عَون داخل الموقع فعّال حالياً بميزات المحادثة، حفظ سجلّك محلياً، الإملاء الصوتي، والبحث عن أقسام المنصة. الإجابات التوليدية تحتاج ربط نموذج ذكاء اصطناعي بخادم آمن؛ ما راح أدّعي أن النموذج متصل قبل تفعيله.';}
+ function add(role,text){messages.push({role,content:text,at:Date.now()});bubble(role,text);persist();}
+ async function submit(text){text=(text||input.value).trim();if(!text)return;input.value='';input.style.height='auto';add('user',text);send.disabled=true;status.textContent='أفحص اتصال المساعد…';
+  try{const endpoint=window.AWON_ASSISTANT_ENDPOINT||'/api/assistant';const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:messages.slice(-20).map(m=>({role:m.role,content:m.content})),message:text})});if(!response.ok)throw new Error('endpoint unavailable');const data=await response.json();const answer=data.reply||data.message||data.output;if(typeof answer!=='string'||!answer.trim())throw new Error('empty response');add('assistant',answer.trim());}
+  catch(e){add('assistant',localReply(text));status.textContent='المساعد المحلي فعّال؛ اتصال النموذج الذكي بالخادم لم يُفعّل بعد.';}
+  finally{send.disabled=false;input.focus();}
+ }
+ send.addEventListener('click',()=>submit());input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit();}});
+ input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,160)+'px';});
+ root.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>submit(b.dataset.prompt)));
+ document.getElementById('assistantNew').addEventListener('click',()=>{messages=[];chat.textContent='';welcome.hidden=false;try{localStorage.removeItem('awon-assistant-chat-v1');}catch(e){}input.value='';status.textContent='بدأت محادثة جديدة؛ محفوظة محلياً على جهازك.';});
+ const voice=document.getElementById('assistantVoice'),Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){voice.title='الإملاء الصوتي غير مدعوم';voice.addEventListener('click',()=>status.textContent='الإملاء الصوتي غير متوفر؛ جرّب لوحة المفاتيح الصوتية للهاتف.');}
+ else{voice.addEventListener('click',()=>{const rec=new Speech();rec.lang='ar-IQ';rec.interimResults=false;rec.maxAlternatives=1;status.textContent='أسمعك… تكلم الآن';rec.onresult=e=>{input.value+=(input.value?' ':'')+e.results[0][0].transcript;input.dispatchEvent(new Event('input'));status.textContent='تم تحويل كلامك إلى نص؛ اضغط إرسال.';};rec.onerror=()=>status.textContent='تعذّر التقاط الصوت؛ جرّب لوحة المفاتيح الصوتية.';rec.onend=()=>{if(status.textContent==='أسمعك… تكلم الآن')status.textContent='اكتب سؤالك أو استخدم الإملاء الصوتي.';};try{rec.start();}catch(e){status.textContent='الميكروفون مشغول أو لم تمنح الإذن.';}});}
+ draw();
+})();
+</script>
+</body></html>
