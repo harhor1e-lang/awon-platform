@@ -437,6 +437,16 @@ footer{border-top-color:#75f0e01d;background:linear-gradient(180deg,transparent,
 @media(max-width:380px){.service{min-height:164px}.service .symbol{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.chip-a,.chip-b,.chip-c,.orbit{animation:none!important}}
 </style>
+<style id="awon-ambient-illustrations">
+/* Abstract vector-like orbital artwork, drawn with CSS only */
+.hero-center:before{content:"";position:absolute;inset:8% 4%;border-radius:50%;background:radial-gradient(circle at 50% 50%,transparent 0 34%,#75f0e009 34.5% 35%,transparent 35.5% 49%,#9d8cff22 49.5% 50%,transparent 50.5% 64%,#75f0e019 64.5% 65%,transparent 65.5%),conic-gradient(from 25deg at 50% 50%,transparent 0 13%,#75f0e016 13.2% 13.6%,transparent 14% 39%,#ffd68a18 39.2% 39.6%,transparent 40% 70%,#9d8cff20 70.2% 70.5%,transparent 71%);filter:drop-shadow(0 0 25px #75f0e00b);pointer-events:none}
+.hero-center:after{content:"";position:absolute;inset:12% 9%;background:radial-gradient(circle at 12% 24%,#d8fff3 0 1px,transparent 2px),radial-gradient(circle at 82% 18%,#a5baff 0 1.5px,transparent 3px),radial-gradient(circle at 88% 70%,#ffd68a 0 1px,transparent 2.5px),radial-gradient(circle at 19% 77%,#75f0e0 0 1.5px,transparent 3px);opacity:.65;animation:awon-twinkle 5s ease-in-out infinite alternate;pointer-events:none}
+.citizen-hub .citizen-card,.citizen-hub .hub-card,.citizen-hub a{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.citizen-hub a:focus-visible,.service:focus-visible,.subservice a:focus-visible{outline:2px solid #75f0e0;outline-offset:4px}
+@keyframes awon-twinkle{from{opacity:.3;transform:scale(.98)}to{opacity:.8;transform:scale(1.02)}}
+@media(max-width:700px){body{background-attachment:scroll}.hero-center:before{inset:7% 0}.hero-center:after{inset:9% 3%}}
+@media(prefers-reduced-motion:reduce){.hero-center:after{animation:none}}
+</style>
 </head>
 <body>
 <div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
