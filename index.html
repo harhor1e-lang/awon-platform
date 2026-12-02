@@ -284,6 +284,13 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 .site-search-result{background-image:linear-gradient(145deg,#0d2948f2,#08172df2),url("https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Ziggurat%20of%20Ur.jpg/600px-Ziggurat%20of%20Ur.jpg");background-size:cover;background-position:center}
 @media(max-width:700px){.service .symbol{width:44px;height:40px;border-radius:11px}.hero{background-position:center,center,center 48%}}
 
+
+/* Subject-matched service photos, safely inside the document stylesheet. */
+.subservice-photo{height:116px;width:100%;margin:0 0 11px;border-radius:13px;overflow:hidden;position:relative;background:linear-gradient(135deg,#173b61,#07172c);border:1px solid #ffffff30}
+.subservice-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.96}
+.subservice-photo.photo-fallback{background:linear-gradient(135deg,#173b61,#07172c)}
+.subservice-photo.photo-fallback:after{content:"صورة القسم";position:absolute;inset:0;display:grid;place-items:center;color:#f4c65e;font:600 13px "Tajawal",sans-serif}
+@media(max-width:700px){.subservice-photo{height:100px}.subservice:hover .subservice-photo img{transform:none}}
 </style><style>
 .site-search-results{max-width:850px;margin:-8px auto 28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .site-search-results[hidden]{display:none}.search-result-summary{grid-column:1/-1;color:#f5d88c;font-size:12px;padding:8px 3px}
@@ -635,21 +642,21 @@ environment:[
 
 function addIraqiTitlePhoto(card,title,category){
  const t=String(title||'').toLowerCase();
- let src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Taq%20Kasra.jpg/900px-Taq%20Kasra.jpg';
- if(/دينار|ميزاني|مال|اقتصاد|مصروف|نسبة/.test(t))src='https://cdn.erembusiness.com/media/5005c008-aa74-4b4a-8333-f5891c60c5d9.webp';
- else if(/مدرس|تعليم|جامعة|دراسة|كتاب|تعلم|دورة/.test(t))src='https://media.shafaq.com/media/arcella/1776849286299.webp';
- else if(/صحة|مستشفى|طب|علاج|سلامة/.test(t))src='https://exposure.accelerator.net/production/photos/060haqnpwvxa2vhwfiyko92mc2np18e8ltci/original.jpg%3Bresize%281200%2C_%29.jpeg?auto=webp';
- else if(/عمل|وظيف|مهارة|تدريب|مشروع|ريادة|فرصة|مهنة/.test(t))src='https://baghdad.gov.iq/thumbnail.php?file=2025-04-26%2FIMG_0169_1745660419.jpeg&size=article_large';
- else if(/مؤسسة|دائرة|وزارة|مراجعة|مواطن|محافظ|بوابة|حكوم/.test(t))src='https://www.rudawarabia.net/_next/image?q=75&url=https%3A%2F%2Fimages.rudaw.net%2Fimages%2Fasset%2Fnews%2F20260828215220_%D9%88%D8%B2%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9%20%281%29.jpg&w=1200';
- else if(/بيئ|زراع|ماء|طاقة|نخيل/.test(t))src='https://www.aa.com.tr/uploads/userFiles/a54ea27f-6036-4f79-88c6-6bc9ba19a35d/08_Nisan%2F09%20mart%2F03%2FAA-31176005.jpg';
- else if(/ثقاف|إعلام|فن|تراث|مكتبة|قراءة/.test(t))src='https://m.al-sharq.com/get/maximage/20250107_1736235789-871.jpg?t=1736235790';
- else if(/بيت|أسرة|عائلة|يومي|منزل/.test(t))src='https://pbs.twimg.com/media/HEGyqNiXkAAn1vu.jpg';
- else if(/سياح|سفر|تنقل|مكان|عراق|أثر|تاريخ/.test(t))src='https://cdn.shopify.com/s/files/1/0179/4388/7926/files/gdoc-image-vqnp7GuP.png?format=auto&height=800&v=1771201977&width=1200';
- else if(/تقني|حاسب|برمج|ذكاء|أداة|رقمي|إنترنت/.test(t)||category==='ai'||category==='technology'||category==='tools')src='https://aliraqia.edu.iq/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-08-at-5.46.03-PM-1080x675.jpeg';
- else if(/مجتمع|تعاون|تطوع|مبادرة/.test(t))src='https://upload.wikimedia.org/wikipedia/commons/9/98/Shatt_Al_Arab-Basra.jpg';
+ let src='https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80';
+ if(/دينار|ميزاني|مال|اقتصاد|مصروف|نسبة|مصرف/.test(t))src='https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80';
+ else if(/مدرس|تعليم|جامعة|دراسة|كتاب|تعلم|دورة/.test(t))src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80';
+ else if(/صحة|مستشفى|طب|علاج|سلامة/.test(t))src='https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80';
+ else if(/عمل|وظيف|مهارة|تدريب|مشروع|ريادة|فرصة|مهنة/.test(t))src='https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80';
+ else if(/مؤسسة|دائرة|وزارة|مراجعة|مواطن|محافظ|بوابة|حكوم/.test(t))src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80';
+ else if(/بيئ|زراع|ماء|طاقة|نخيل/.test(t))src='https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80';
+ else if(/ثقاف|إعلام|فن|تراث|مكتبة|قراءة/.test(t))src='https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80';
+ else if(/بيت|أسرة|عائلة|يومي|منزل/.test(t))src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80';
+ else if(/سياح|سفر|تنقل|مكان|عراق|أثر|تاريخ/.test(t))src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80';
+ else if(/تقني|حاسب|برمج|ذكاء|أداة|رقمي|إنترنت/.test(t)||category==='ai'||category==='technology'||category==='tools')src='https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80';
+ else if(/مجتمع|تعاون|تطوع|مبادرة/.test(t))src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80';
  const wrap=document.createElement('div');wrap.className='subservice-photo';
- const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.width=640;img.height=220;img.alt='صورة عراقية مرتبطة بعنوان '+title;img.src=src;
- img.onerror=()=>{img.remove();wrap.classList.add('photo-fallback');};wrap.append(img);card.prepend(wrap);return wrap;
+ const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.width=640;img.height=220;img.alt='صورة توضيحية لـ '+title;img.src=src;
+ img.onerror=()=>{img.remove();wrap.classList.add('photo-fallback');};wrap.append(img);card.prepend(wrap);
 }
 function openCategory(key){
  const d=categoryInfo[key];if(!d)return;
@@ -1132,50 +1139,3 @@ document.getElementById('year').textContent=new Date().getFullYear();
  }
 })();
 </script></body></html>
-/* Iraqi imagery: each main heading now uses a subject-matched Iraqi photograph. */
-.hero{background-image:linear-gradient(90deg,#031126ed 0%,#06172bd8 28%,#06172ba8 53%,#031126df 100%),linear-gradient(0deg,#041126 0%,transparent 48%,#04112622 100%),url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Taq%20Kasra.jpg/1280px-Taq%20Kasra.jpg")!important}
-.s-ai{background-image:url("https://aliraqia.edu.iq/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-08-at-5.46.03-PM-1080x675.jpeg")!important}
-.s-edu{background-image:url("https://media.shafaq.com/media/arcella/1776849286299.webp")!important}
-.s-citizen{background-image:url("https://www.rudawarabia.net/_next/image?q=75&url=https%3A%2F%2Fimages.rudaw.net%2Fimages%2Fasset%2Fnews%2F20260828215220_%D9%88%D8%B2%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9%20%281%29.jpg&w=1200")!important}
-.s-work{background-image:url("https://baghdad.gov.iq/thumbnail.php?file=2025-04-26%2FIMG_0169_1745660419.jpeg&size=article_large")!important}
-.s-tools{background-image:url("https://aliraqia.edu.iq/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-08-at-5.46.03-PM-1080x675.jpeg")!important}
-.s-community{background-image:url("https://upload.wikimedia.org/wikipedia/commons/9/98/Shatt_Al_Arab-Basra.jpg")!important}
-.s-health{background-image:url("https://exposure.accelerator.net/production/photos/060haqnpwvxa2vhwfiyko92mc2np18e8ltci/original.jpg%3Bresize%281200%2C_%29.jpeg?auto=webp")!important}
-.s-finance{background-image:url("https://cdn.erembusiness.com/media/5005c008-aa74-4b4a-8333-f5891c60c5d9.webp")!important}
-.s-tech{background-image:url("https://aliraqia.edu.iq/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-08-at-5.46.03-PM-1080x675.jpeg")!important}
-.s-culture{background-image:url("https://m.al-sharq.com/get/maximage/20250107_1736235789-871.jpg?t=1736235790")!important}
-.s-home{background-image:url("https://pbs.twimg.com/media/HEGyqNiXkAAn1vu.jpg")!important}
-.s-travel{background-image:url("https://cdn.shopify.com/s/files/1/0179/4388/7926/files/gdoc-image-vqnp7GuP.png?format=auto&height=800&v=1771201977&width=1200")!important}
-.s-work[data-category="business"]{background-image:url("https://files.nahalgasht.com/images/tours/erbil-d-112151.jpg?imgp_f=webp")!important}
-.s-tools[data-category="environment"]{background-image:url("https://www.aa.com.tr/uploads/userFiles/a54ea27f-6036-4f79-88c6-6bc9ba19a35d/08_Nisan%2F09%20mart%2F03%2FAA-31176005.jpg")!important}
-/* Match the small photo icon to the actual service subject too. */
-.s-ai .symbol,.s-tools .symbol,.s-tech .symbol{background-image:url("https://aliraqia.edu.iq/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-08-at-5.46.03-PM-1080x675.jpeg")!important}
-.s-edu .symbol{background-image:url("https://media.shafaq.com/media/arcella/1776849286299.webp")!important}
-.s-citizen .symbol{background-image:url("https://www.rudawarabia.net/_next/image?q=75&url=https%3A%2F%2Fimages.rudaw.net%2Fimages%2Fasset%2Fnews%2F20260828215220_%D9%88%D8%B2%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9%20%281%29.jpg&w=1200")!important}
-.s-work .symbol{background-image:url("https://baghdad.gov.iq/thumbnail.php?file=2025-04-26%2FIMG_0169_1745660419.jpeg&size=article_large")!important}
-.s-health .symbol{background-image:url("https://exposure.accelerator.net/production/photos/060haqnpwvxa2vhwfiyko92mc2np18e8ltci/original.jpg%3Bresize%281200%2C_%29.jpeg?auto=webp")!important}
-.s-finance .symbol{background-image:url("https://cdn.erembusiness.com/media/5005c008-aa74-4b4a-8333-f5891c60c5d9.webp")!important}
-.s-community .symbol{background-image:url("https://upload.wikimedia.org/wikipedia/commons/9/98/Shatt_Al_Arab-Basra.jpg")!important}
-.s-culture .symbol{background-image:url("https://m.al-sharq.com/get/maximage/20250107_1736235789-871.jpg?t=1736235790")!important}
-.s-home .symbol{background-image:url("https://pbs.twimg.com/media/HEGyqNiXkAAn1vu.jpg")!important}
-.s-travel .symbol{background-image:url("https://cdn.shopify.com/s/files/1/0179/4388/7926/files/gdoc-image-vqnp7GuP.png?format=auto&height=800&v=1771201977&width=1200")!important}
-.s-work[data-category="business"] .symbol{background-image:url("https://files.nahalgasht.com/images/tours/erbil-d-112151.jpg?imgp_f=webp")!important}
-.s-tools[data-category="environment"] .symbol{background-image:url("https://www.aa.com.tr/uploads/userFiles/a54ea27f-6036-4f79-88c6-6bc9ba19a35d/08_Nisan%2F09%20mart%2F03%2FAA-31176005.jpg")!important}
-/* Iraqi-themed local textures replace leftover generic stock photos in inner panels. */
-.subservice{background-image:linear-gradient(135deg,#07172be8,#081a31df),url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Taq%20Kasra.jpg/900px-Taq%20Kasra.jpg")!important}
-.institution-card{background-image:linear-gradient(145deg,#07172be8,#08172df0),url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Taq%20Kasra.jpg/900px-Taq%20Kasra.jpg")!important}
-.tool-box{background-image:linear-gradient(145deg,#0a1c32e8,#06152be8),url("https://aliraqia.edu.iq/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-08-at-5.46.03-PM-1080x675.jpeg")!important}
-.trust{background-image:linear-gradient(100deg,#07172be8,#07172be3 55%,#0d2948d9),url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Taq%20Kasra.jpg/900px-Taq%20Kasra.jpg")!important}
-.developer-profile{background-image:linear-gradient(160deg,#07172be5,#08172df0),url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Taq%20Kasra.jpg/900px-Taq%20Kasra.jpg")!important}
-/* When both province photo hosts fail, retain a visible Iraq-toned photo tile instead of an empty hole. */
-.province-card .province-photo.photo-unavailable{background:radial-gradient(circle at 50% 28%,#245c7d,#0b2542 58%,#06152b);display:grid;place-items:center}
-.province-card .province-photo.photo-unavailable:before{content:"عراق";font:700 28px "Aref Ruqaa",serif;color:#f4c65e;text-shadow:0 0 18px #f4c65e55;opacity:.85}
-.province-card .province-photo.photo-unavailable:after{inset:auto 0 0;height:4px;background:linear-gradient(90deg,#ce2939 0 33.3%,#f7f4ed 33.3% 66.6%,#16864b 66.6% 100%)}
-
-/* Real, topic-matched Iraqi photo header on every dynamically listed subservice/tool. */
-.subservice-photo{height:112px;width:100%;overflow:hidden;border:1px solid #e4c36b55;border-radius:13px;margin:0 0 15px;background:linear-gradient(135deg,#174667,#07172d);box-shadow:0 7px 18px #0005}
-.subservice-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(1.08);transition:transform .3s ease}
-.subservice:hover .subservice-photo img{transform:scale(1.04)}
-.subservice-photo.photo-fallback{background:radial-gradient(circle at 50% 30%,#245c7d,#0b2542 60%,#06152b);position:relative}
-.subservice-photo.photo-fallback:after{content:"عراق";position:absolute;inset:0;display:grid;place-items:center;color:#f4c65e;font:700 26px "Aref Ruqaa",serif}
-@media(max-width:700px){.subservice-photo{height:96px}.subservice:hover .subservice-photo img{transform:none}}
