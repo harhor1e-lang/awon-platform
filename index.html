@@ -501,6 +501,37 @@ footer{border-top-color:#75f0e01d;background:linear-gradient(180deg,transparent,
 </style><style id="awon-account-notice-style">
 .awon-account-notice{position:fixed;z-index:9999;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,12px);width:min(92vw,480px);padding:14px 17px;border:1px solid #75f0e077;border-radius:15px;background:#071a30;color:#e9f8ff;box-shadow:0 12px 36px #0008;font:600 13px/1.9 "Tajawal",sans-serif;text-align:center;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s}.awon-account-notice.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}@media(prefers-reduced-motion:reduce){.awon-account-notice{transition:none}}
 </style>
+<style id="awon-category-fullscreen-v47">
+/* Independent service pages: no content leaks beneath the landing screen */
+#category-view.category-view{
+ position:fixed!important;inset:0!important;z-index:8000!important;
+ width:100%!important;max-width:none!important;height:100vh;height:100dvh!important;
+ min-height:0!important;margin:0!important;padding:
+ calc(18px + env(safe-area-inset-top)) clamp(16px,4vw,52px)
+ calc(34px + env(safe-area-inset-bottom))!important;
+ box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;
+ overscroll-behavior:contain;background:
+ radial-gradient(ellipse at 85% 0%,#123c5a 0,transparent 38%),
+ linear-gradient(155deg,#06172d 0%,#030b1b 70%,#07182c 100%)!important;
+ isolation:isolate;scrollbar-gutter:stable;
+}
+#category-view.category-view[hidden]{display:none!important}
+body.awon-page-open{overflow:hidden!important;overscroll-behavior:none}
+#category-view .category-top{position:sticky;top:0;z-index:4;margin:0 0 24px;padding:10px 0 15px;
+ background:linear-gradient(180deg,#06172df5 70%,#06172d00);backdrop-filter:none}
+#category-view #backHome{min-height:44px;padding:10px 18px;border-color:#73e5ee66;
+ box-shadow:0 0 20px #4cd9e51a}
+#category-view .section-head{max-width:1000px;margin:0 auto 25px;text-align:center}
+#category-view #categoryTitle{font-size:clamp(28px,5vw,48px);margin:8px 0 12px}
+#category-view #categoryDescription{max-width:760px;margin:0 auto;line-height:2}
+#category-view .category-content{max-width:1240px;margin:0 auto 30px}
+@media(max-width:700px){
+ #category-view.category-view{padding:calc(10px + env(safe-area-inset-top)) 15px calc(24px + env(safe-area-inset-bottom))!important}
+ #category-view .category-top{margin-bottom:17px;padding:7px 0 12px}
+ #category-view .section-head{margin-bottom:19px}
+}
+@media(prefers-reduced-motion:reduce){#category-view *{scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
@@ -1408,6 +1439,8 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
  const landing=[hero,provinceSection,servicesSection,homeView,categoryView,toolLab,trust,directory,provinceDetail,developerView];
  function renderAwonView(view){
   view=view&&typeof view==="object"?view:{type:"home"};
+  /* Each selected service is a true full-screen page; keep the landing page behind it. */
+  document.body.classList.toggle("awon-page-open",view.type==="category");
   landing.forEach(el=>{if(el)el.hidden=true;});
   if(toolLab&&toolLab.parentElement===categoryContent&&view.type!=="category"){
    const main=document.querySelector("main");
