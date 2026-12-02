@@ -1,5 +1,5 @@
 /* Awon progressive web app service worker */
-const CACHE_NAME = 'awon-shell-v11';
+const CACHE_NAME = 'awon-shell-v12';
 const APP_SHELL = [
   './',
   './index.html',
