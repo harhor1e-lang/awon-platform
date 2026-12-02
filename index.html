@@ -648,7 +648,7 @@ function addIraqiTitlePhoto(card,title,category){
  else if(/تقني|حاسب|برمج|ذكاء|أداة|رقمي|إنترنت/.test(t)||category==='ai'||category==='technology'||category==='tools')src='https://aliraqia.edu.iq/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-08-at-5.46.03-PM-1080x675.jpeg';
  else if(/مجتمع|تعاون|تطوع|مبادرة/.test(t))src='https://upload.wikimedia.org/wikipedia/commons/9/98/Shatt_Al_Arab-Basra.jpg';
  const wrap=document.createElement('div');wrap.className='subservice-photo';
- const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='صورة عراقية مرتبطة بعنوان '+title;img.src=src;
+ const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.width=640;img.height=220;img.alt='صورة عراقية مرتبطة بعنوان '+title;img.src=src;
  img.onerror=()=>{img.remove();wrap.classList.add('photo-fallback');};wrap.append(img);card.prepend(wrap);return wrap;
 }
 function openCategory(key){
@@ -664,7 +664,7 @@ function openCategory(key){
     const h=document.createElement('h3');h.textContent=title;
     const p=document.createElement('p');p.textContent=desc;
     const button=document.createElement('button');button.type='button';button.className='tool-btn';button.textContent=buttonText;button.addEventListener('click',onClick);
-    card.append(h,p,button);addIraqiTitlePhoto(card,title,'citizen');categoryContent.append(card);
+    card.append(h,p,button);try{addIraqiTitlePhoto(card,title,'citizen')}catch(imageError){/* keep citizen directory usable without imagery */}categoryContent.append(card);
    };
    makeCard('دليل المؤسسات العراقية','تصفّح الجهات والبوابات العراقية المدرجة، وابحث بالاسم أو صنّف النتائج حسب نوع المؤسسة.','افتح دليل المؤسسات',()=>window.navigateAwon&&window.navigateAwon({type:'directory'}));
    makeCard('دليل محافظات العراق','استكشف المحافظات الثماني عشرة وشاهد المعلومات والروابط المتاحة لكل محافظة.','استكشف المحافظات',()=>window.navigateAwon&&window.navigateAwon({type:'provinces'}));
@@ -675,7 +675,7 @@ function openCategory(key){
    ['تأكد من اسم الدائرة واختصاصها من موقعها الرسمي.','راجع قائمة المستمسكات المطلوبة للمعاملة نفسها.','تحقق من الرسوم ومواعيد الدوام والحجز إن وُجد.','احتفظ بنسخ من المستندات وإيصالات التقديم.','لا ترسل بياناتك أو مستمسكاتك إلى روابط غير موثوقة.'].forEach(item=>{const li=document.createElement('li');li.textContent=item;list.append(li)});
    const toggle=document.createElement('button');toggle.type='button';toggle.className='tool-btn secondary';toggle.textContent='عرض الإرشادات';
    list.hidden=true;toggle.addEventListener('click',()=>{list.hidden=!list.hidden;toggle.textContent=list.hidden?'عرض الإرشادات':'إخفاء الإرشادات'});
-   guide.append(title,desc,toggle,list);addIraqiTitlePhoto(guide,title,'citizen');categoryContent.append(guide);
+   guide.append(title,desc,toggle,list);try{addIraqiTitlePhoto(guide,title,'citizen')}catch(imageError){/* image is optional */}categoryContent.append(guide);
   }else{
    const services=activeCategoryServices[key]||[];
    services.forEach(item=>{
@@ -689,7 +689,7 @@ function openCategory(key){
     else if(item.action==='tools'){button.addEventListener('click',()=>{openCategory('tools');const tool=document.getElementById(item.target);const box=tool&&tool.closest('.tool-box');if(box){box.scrollIntoView({behavior:'smooth',block:'center'});tool.focus({preventScroll:true});}});}
     else if(item.action==='citizen'){button.addEventListener('click',()=>openCategory('citizen'));}
     else if(item.action==='info'){button.addEventListener('click',()=>{p.textContent='المساعد المباشر داخل موقع عَون غير مربوط حالياً بخادم محادثة. هذا الزر لا يدّعي وجود اتصال أو معالجة داخل الموقع.';button.hidden=true;});}
-    card.append(h,p,button);addIraqiTitlePhoto(card,item.title,key);categoryContent.append(card);
+    card.append(h,p,button);try{addIraqiTitlePhoto(card,item.title,key)}catch(imageError){/* image failure must never interrupt section navigation */}categoryContent.append(card);
    });
   }
  }
@@ -705,7 +705,7 @@ document.querySelectorAll('.service[data-category]').forEach(card=>card.addEvent
 document.getElementById('backHome').addEventListener('click',()=>window.goBackAwon&&window.goBackAwon());
 
 
-document.querySelectorAll('.tool-box').forEach(box=>{const heading=box.querySelector('h3');if(heading&&!box.querySelector('.subservice-photo'))addIraqiTitlePhoto(box,heading.textContent,'tools');});
+/* Tool widgets remain compact and independent; title imagery is applied only to topic cards. */
 const textInput=document.getElementById('textInput');
 function updateTextStats(){const t=textInput.value;const words=t.trim()?t.trim().split(/\\s+/u).length:0;document.getElementById('wordCount').textContent=words+' كلمة';document.getElementById('charCount').textContent=t.length+' حرف';document.getElementById('lineCount').textContent=(t? t.split(/\\n/).length:0)+' سطر'}
 textInput.addEventListener('input',updateTextStats);
