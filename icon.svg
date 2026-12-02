@@ -1,12 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="أيقونة عَون">
 <defs>
- <radialGradient id="bg" cx="32%" cy="25%" r="85%"><stop offset="0" stop-color="#173f66"/><stop offset=".58" stop-color="#081d38"/><stop offset="1" stop-color="#020916"/></radialGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".48" stop-color="#f4c65e"/><stop offset="1" stop-color="#a86d25"/></linearGradient>
- <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123d70"/><stop offset=".48" stop-color="#071b38"/><stop offset="1" stop-color="#020916"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff4c9"/><stop offset=".32" stop-color="#f9d77d"/><stop offset=".68" stop-color="#d99a35"/><stop offset="1" stop-color="#fff0b1"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c5b91"/><stop offset="1" stop-color="#07172d"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/><feOffset dy="5" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="clip"><rect x="12" y="12" width="488" height="488" rx="108"/></clipPath>
 </defs>
-<rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<circle cx="256" cy="256" r="190" fill="none" stroke="#55e3f0" stroke-opacity=".28" stroke-width="3"/>
-<circle cx="256" cy="256" r="166" fill="none" stroke="#f4c65e" stroke-opacity=".55" stroke-width="2"/>
-<path d="M256 55a201 201 0 0 1 201 201" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/>
-<text x="256" y="328" text-anchor="middle" font-family="serif" font-size="258" font-weight="700" fill="url(#gold)" filter="url(#glow)">ع</text>
+<g clip-path="url(#clip)">
+ <rect width="512" height="512" fill="url(#bg)"/>
+ <circle cx="256" cy="220" r="190" fill="none" stroke="#45d8f2" stroke-opacity=".18" stroke-width="2"/>
+ <circle cx="256" cy="220" r="166" fill="none" stroke="#f4c65e" stroke-opacity=".32" stroke-width="3"/>
+ <path d="M72 146 Q256 34 440 146" fill="none" stroke="url(#gold)" stroke-width="5" opacity=".9"/>
+ <path d="M84 154 L428 154" stroke="#48dff4" stroke-width="2" opacity=".45"/>
+ <g filter="url(#shadow)">
+  <path d="M72 111 Q130 70 204 92 L204 150 Q128 129 72 170 Z" fill="#d92f37"/>
+  <path d="M72 170 Q132 131 204 150 L204 205 Q132 184 72 225 Z" fill="#f7f5eb"/>
+  <path d="M72 225 Q132 184 204 205 L204 260 Q132 238 72 280 Z" fill="#151b27"/>
+  <text x="139" y="185" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#17633b">الله أكبر</text>
+ </g>
+ <path d="M250 115 C320 82 396 109 417 165 C437 219 396 262 336 260" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+ <text x="276" y="310" text-anchor="middle" direction="rtl" font-family="Noto Naskh Arabic, Amiri, serif" font-size="142" font-weight="700" fill="url(#gold)" stroke="#8b5a20" stroke-width="1.2" paint-order="stroke" filter="url(#shadow)">عَون</text>
+ <path d="M104 382 Q178 337 256 390 Q334 337 408 382 L408 425 Q331 385 256 438 Q181 385 104 425 Z" fill="url(#blue)" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M256 390 V438 M119 390 Q187 359 245 405 M393 390 Q325 359 267 405" fill="none" stroke="#f7dda0" stroke-width="3" opacity=".9"/>
+ <path d="M40 466 H472" stroke="#45d8f2" stroke-opacity=".55" stroke-width="3"/>
+ <circle cx="256" cy="466" r="5" fill="#f9d77d"/>
+</g>
+<rect x="13" y="13" width="486" height="486" rx="107" fill="none" stroke="url(#gold)" stroke-width="5"/>
 </svg>
