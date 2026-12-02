@@ -443,8 +443,12 @@ function filterCards(){
  searchResults.replaceChildren();
  searchResults.hidden=!q;
  if(!q)return;
- const matches=siteSearchIndex.filter(item=>{const text=normalizeSearchText(item.text);return terms.every(term=>text.includes(term));}).slice(0,60);
- const summary=document.createElement('div');summary.className='search-result-summary';summary.textContent=matches.length?'نتائج البحث: '+matches.length+' نتيجة':'ما لكينا نتائج مطابقة. جرّب كلمة ثانية أو اكتب جزءاً من الاسم.';searchResults.append(summary);
+ const allMatches=siteSearchIndex.filter(item=>{const text=normalizeSearchText(item.text);return terms.every(term=>text.includes(term));});
+ const seen=new Set();
+ const uniqueMatches=allMatches.filter(item=>{const key=normalizeSearchText(item.title)+'|'+normalizeSearchText(item.text);if(seen.has(key))return false;seen.add(key);return true;});
+ const rankedMatches=uniqueMatches.map(item=>{const title=normalizeSearchText(item.title),text=normalizeSearchText(item.text);let score=0;if(title===q)score+=1000;if(title.startsWith(q))score+=500;if(terms.every(term=>title.includes(term)))score+=250;if(title.includes(q))score+=150;score+=terms.reduce((sum,term)=>sum+(title.includes(term)?35:0),0);return {item,score};}).sort((a,b)=>b.score-a.score).map(entry=>entry.item);
+ const matches=rankedMatches.slice(0,60);
+ const summary=document.createElement('div');summary.className='search-result-summary';summary.textContent=rankedMatches.length?(rankedMatches.length>60?'عرض أفضل 60 نتيجة من أصل '+rankedMatches.length:'نتائج البحث: '+rankedMatches.length+' نتيجة'):'ما لكينا نتائج مطابقة. جرّب كلمة ثانية أو اكتب جزءاً من الاسم.';searchResults.append(summary);
  matches.forEach(item=>{
   const row=document.createElement('article');row.className='site-search-result';
   const heading=document.createElement('strong');heading.textContent=item.title;row.append(heading);
@@ -462,6 +466,7 @@ function filterCards(){
  });
 }
 search.addEventListener('input',filterCards);
+search.addEventListener('keydown',event=>{if(event.key==='Escape'&&search.value){search.value='';filterCards();}});
 document.getElementById('heroSearch').addEventListener('submit',e=>{e.preventDefault();search.value=document.getElementById('heroQuery').value;filterCards();document.getElementById('services').scrollIntoView({behavior:'smooth'});search.focus({preventScroll:true});});
 const categoryInfo={
 ai:['المساعد الذكي','روابط مساعدة جاهزة للاستخدام، مع توضيح أن المساعد المباشر داخل موقع عَون يحتاج ربطاً تقنياً إضافياً.',['فتح مساعد محادثة','شرح وتبسيط','كتابة وصياغة']],
