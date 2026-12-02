@@ -532,7 +532,14 @@ body.awon-page-open{overflow:hidden!important;overscroll-behavior:none}
 }
 @media(prefers-reduced-motion:reduce){#category-view *{scroll-behavior:auto!important}}
 </style>
-<style id="awon-motion-pointer-v48">.hero-grid{translate:var(--pointer-x,0) var(--pointer-y,0);transition:translate .25s ease-out}.hero-center{transform:translate3d(calc(var(--pointer-x,0px)*-.35),calc(var(--pointer-y,0px)*-.35),0)}@media(max-width:760px){.hero-grid,.hero-center{translate:none;transform:none}}</style></head>
+<style id="awon-motion-pointer-v48">.hero-grid{translate:var(--pointer-x,0) var(--pointer-y,0);transition:translate .25s ease-out}.hero-center{transform:translate3d(calc(var(--pointer-x,0px)*-.35),calc(var(--pointer-y,0px)*-.35),0)}@media(max-width:760px){.hero-grid,.hero-center{translate:none;transform:none}}</style><style id="awon-fullscreen-layer-fix">
+/* Keep the independent service above the page header and prevent header/logo bleed-through. */
+body.awon-page-open>main{z-index:8001!important}
+body.awon-page-open>header.topbar{visibility:hidden!important;pointer-events:none!important}
+body.awon-page-open #category-view.category-view{z-index:8000!important;top:0!important;right:0!important;left:0!important}
+body.awon-page-open #category-view .category-top{padding-top:calc(12px + env(safe-area-inset-top))!important}
+@media(prefers-reduced-motion:reduce){body.awon-page-open #category-view{animation:none!important}}
+</style></head>
 <body>
 <div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
  <div class="awon-intro-inner">
@@ -1467,13 +1474,25 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
   if(typeof setMenuOpen==="function")setMenuOpen(false);
   document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("active",view.type==="directory"?a.id==="institutionsNav":view.type==="home"?a.getAttribute("href")==="#home":a.getAttribute("href")==="#"+view.key));
   const target=view.type==="home"?document.getElementById("home"):view.type==="category"?categoryView:view.type==="directory"?directory:view.type==="developer"?developerView:view.type==="province"?provinceDetail:provinceSection;
-  if(target&&target.scrollIntoView)target.scrollIntoView({behavior:"auto",block:"start"});
+  if(view.type==="category"&&categoryView){categoryView.scrollTop=0;}
+  else if(target&&target.scrollIntoView)target.scrollIntoView({behavior:"auto",block:"start"});
  }
- function navigateAwon(view){history.pushState({awonApp:true,view},"");renderAwonView(view);}
+ /* Preserve the landing-page scroll position across opening and closing a full-screen section. */
+ if("scrollRestoration" in history)history.scrollRestoration="manual";
+ function navigateAwon(view){
+  const current=history.state&&history.state.awonApp?history.state:{awonApp:true,view:{type:"home"}};
+  history.replaceState({...current,scrollY:window.scrollY},"");
+  history.pushState({awonApp:true,view,scrollY:window.scrollY},"");
+  renderAwonView(view);
+ }
  function goBackAwon(){if(history.state&&history.state.awonApp)history.back();else renderAwonView({type:"home"});}
  window.navigateAwon=navigateAwon;window.goBackAwon=goBackAwon;
- history.replaceState({awonApp:true,view:{type:"home"}},"",location.href);
- window.addEventListener("popstate",e=>renderAwonView(e.state&&e.state.awonApp?e.state.view:{type:"home"}));
+ history.replaceState({awonApp:true,view:{type:"home"},scrollY:window.scrollY},"",location.href);
+ window.addEventListener("popstate",e=>{
+  const state=e.state&&e.state.awonApp?e.state:{view:{type:"home"},scrollY:0};
+  renderAwonView(state.view||{type:"home"});
+  requestAnimationFrame(()=>window.scrollTo({top:Number(state.scrollY)||0,left:0,behavior:"auto"}));
+ });
  document.getElementById("institutionsNav").addEventListener("click",e=>{e.preventDefault();navigateAwon({type:"directory"});});
  document.getElementById("directoryBack").addEventListener("click",goBackAwon);
  document.getElementById("developerNav").addEventListener("click",()=>navigateAwon({type:"developer"}));
