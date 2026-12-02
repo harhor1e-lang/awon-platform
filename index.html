@@ -859,30 +859,25 @@ document.getElementById('makeCV').addEventListener('click',()=>{
  const skillList=skills?'<section><h2>المهارات</h2><p>'+esc(skills).split(',').map(x=>x.trim()).filter(Boolean).join(' · ')+'</p></section>':'';
  const html='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>السيرة الذاتية - '+esc(name)+'</title><style>body{font-family:Arial,sans-serif;color:#182438;margin:0;padding:38px;line-height:1.9}header{border-bottom:3px solid #b68a35;padding-bottom:15px}h1{margin:0;color:#122c4d;font-size:30px}header p{margin:4px 0;color:#65748a}h2{font-size:16px;color:#8c6827;border-bottom:1px solid #ddd;padding-bottom:5px}section{margin-top:22px}p{white-space:normal}@media print{body{padding:18mm}}</style><body><header><h1>'+esc(name)+'</h1><p>'+esc(title)+'</p><p>'+[email,phone].filter(Boolean).map(esc).join(' | ')+'</p></header>'+section('التعليم والمؤهلات',education)+section('الخبرات والمشاريع',experience)+skillList+'<script id="awon-robust-image-fallback-v28">
 (function(){
- const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- window.awonFallbackImage=function(title,subtitle,color){
-  const t=esc(title),sub=esc(subtitle),c=/^#[0-9a-f]{6}$/i.test(color||'')?color:'#4a9eb8';
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c+'"/><stop offset="1" stop-color="#07172d"/></linearGradient><radialGradient id="r"><stop stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="900" height="520" rx="32" fill="url(#g)"/><circle cx="720" cy="110" r="280" fill="url(#r)"/><path d="M0 390 Q170 290 330 400 T650 370 T900 330 V520 H0Z" fill="#031126" opacity=".45"/><g fill="none" stroke="#fff" stroke-opacity=".23"><circle cx="700" cy="260" r="150"/><circle cx="700" cy="260" r="205"/><path d="M460 260H900M700 40V480"/></g><rect x="54" y="62" width="12" height="115" rx="6" fill="#f4c65e"/><text x="92" y="120" fill="#fff" font-family="Tahoma,Arial,sans-serif" font-size="44" font-weight="700">'+t+'</text><text x="92" y="174" fill="#f7d98e" font-family="Tahoma,Arial,sans-serif" font-size="23">'+sub+'</text><text x="92" y="450" fill="#fff" fill-opacity=".68" font-family="Tahoma,Arial,sans-serif" font-size="18">عَون • دليل عراقي</text></svg>';
-  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
- };
+ const fallback='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#326b91"/><stop offset="1" stop-color="#07172d"/></linearGradient></defs><rect width="800" height="420" rx="30" fill="url(#a)"/><circle cx="610" cy="120" r="220" fill="#fff" opacity=".08"/><circle cx="610" cy="120" r="160" fill="none" stroke="#f4c65e" stroke-opacity=".5" stroke-width="3"/><path d="M0 340 Q180 260 360 360 T800 300 V420 H0Z" fill="#020c1c" opacity=".45"/><path d="M80 90h8v120h-8z" fill="#f4c65e"/></svg>');
+ function recover(img,container,cls){
+  if(!img)return;
+  img.onerror=function(){img.onerror=null;img.src=fallback;if(container&&cls)container.classList.add(cls);};
+  if(img.complete&&img.naturalWidth===0)img.onerror();
+ }
  document.querySelectorAll('.service[data-category]').forEach(card=>{
   let img=card.querySelector('.service-title-image');
   if(!img){img=document.createElement('img');img.className='service-title-image';img.alt='';img.setAttribute('aria-hidden','true');img.loading='lazy';img.decoding='async';card.prepend(img);}
-  const title=card.querySelector('h3')?.textContent||'مجال عَون',category=card.dataset.category;
-  img.onerror=()=>{img.onerror=null;img.src=window.awonFallbackImage(title,'صورة توضيحية للمجال',getComputedStyle(card).getPropertyValue('--p1'));card.classList.add('image-fallback')};
-  if(img.complete&&img.naturalWidth===0)img.onerror();
+  recover(img,card,'image-fallback');
  });
  document.querySelectorAll('.subservice-photo').forEach(wrap=>{
   let img=wrap.querySelector('img');
   if(!img){img=document.createElement('img');img.alt='صورة توضيحية للخدمة';img.loading='lazy';img.decoding='async';wrap.append(img);}
-  const card=wrap.closest('.subservice')||wrap.parentElement,title=card?.querySelector('h3,strong')?.textContent||'خدمة عَون';
-  img.onerror=()=>{img.onerror=null;img.src=window.awonFallbackImage(title,'خدمة للمواطن', '#317f9b');wrap.classList.add('photo-fallback')};
-  if(img.complete&&img.naturalWidth===0)img.onerror();
+  recover(img,wrap,'photo-fallback');
  });
  document.querySelectorAll('.province-photo img').forEach(img=>{
-  const wrap=img.parentElement,alt=img.alt||'محافظة عراقية';
   if(img.src.startsWith('data:image/svg+xml'))return;
-  img.addEventListener('error',()=>{if(img.dataset.awonFallback)return;img.dataset.awonFallback='1';wrap.classList.add('photo-unavailable');img.src=window.awonFallbackImage(alt,'معلم ومحافظة عراقية','#477c9e')},{once:true});
+  img.addEventListener('error',function(){if(img.dataset.awonFallback)return;img.dataset.awonFallback='1';img.src=fallback;img.parentElement.classList.add('photo-unavailable');},{once:true});
  });
 })();
 </script></body></html>';
