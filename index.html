@@ -426,9 +426,10 @@ function buildSiteSearchIndex(){
  if(typeof provinces!=='undefined')provinces.forEach(item=>items.push({title:item[0],text:item.join(' '),type:'محافظة عراقية',province:item[0],url:item[3]||''}));
  return items;
 }
-const siteSearchIndex=buildSiteSearchIndex();
+let siteSearchIndex=null;
 function filterCards(){
  const raw=search.value.trim(),q=normalizeSearchText(raw),terms=q.split(' ').filter(Boolean);
+ if(q&&!siteSearchIndex)siteSearchIndex=buildSiteSearchIndex();
  cards.forEach(card=>card.hidden=!!q);
  searchResults.replaceChildren();
  searchResults.hidden=!q;
