@@ -761,7 +761,7 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
   else if(view.type==="directory"){directory.hidden=false;}
   else if(view.type==="provinces"){provinceSection.hidden=false;provinceSection.append(provinceInfo);}
   else if(view.type==="province"){provinceDetail.hidden=false;document.getElementById("provinceDetailContent").append(provinceInfo);}
-  menu.classList.remove("open");
+  setMenuOpen(false);
   document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("active",view.type==="directory"?a.id==="institutionsNav":view.type==="home"?a.getAttribute("href")==="#home":a.getAttribute("href")==="#"+view.key));
   const target=view.type==="home"?document.getElementById("home"):view.type==="category"?categoryView:view.type==="directory"?directory:view.type==="province"?provinceDetail:provinceSection;
   target.scrollIntoView({behavior:"smooth",block:"start"});
