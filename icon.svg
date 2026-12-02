@@ -1,29 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="أيقونة عَون">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="عَون">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123d70"/><stop offset=".48" stop-color="#071b38"/><stop offset="1" stop-color="#020916"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff4c9"/><stop offset=".32" stop-color="#f9d77d"/><stop offset=".68" stop-color="#d99a35"/><stop offset="1" stop-color="#fff0b1"/></linearGradient>
- <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c5b91"/><stop offset="1" stop-color="#07172d"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/><feOffset dy="5" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <clipPath id="clip"><rect x="12" y="12" width="488" height="488" rx="108"/></clipPath>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102f60"/><stop offset=".52" stop-color="#06152f"/><stop offset="1" stop-color="#020817"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff4c7"/><stop offset=".35" stop-color="#f5cf72"/><stop offset=".72" stop-color="#d99a32"/><stop offset="1" stop-color="#fff0b0"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#57e6ff"/><stop offset="1" stop-color="#0879d7"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#0879d7" stop-opacity=".34"/><stop offset="1" stop-color="#0879d7" stop-opacity="0"/></radialGradient>
+ <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="clip"><rect x="10" y="10" width="492" height="492" rx="108"/></clipPath>
 </defs>
 <g clip-path="url(#clip)">
  <rect width="512" height="512" fill="url(#bg)"/>
- <circle cx="256" cy="220" r="190" fill="none" stroke="#45d8f2" stroke-opacity=".18" stroke-width="2"/>
- <circle cx="256" cy="220" r="166" fill="none" stroke="#f4c65e" stroke-opacity=".32" stroke-width="3"/>
- <path d="M72 146 Q256 34 440 146" fill="none" stroke="url(#gold)" stroke-width="5" opacity=".9"/>
- <path d="M84 154 L428 154" stroke="#48dff4" stroke-width="2" opacity=".45"/>
- <g filter="url(#shadow)">
-  <path d="M72 111 Q130 70 204 92 L204 150 Q128 129 72 170 Z" fill="#d92f37"/>
-  <path d="M72 170 Q132 131 204 150 L204 205 Q132 184 72 225 Z" fill="#f7f5eb"/>
-  <path d="M72 225 Q132 184 204 205 L204 260 Q132 238 72 280 Z" fill="#151b27"/>
-  <text x="139" y="185" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#17633b">الله أكبر</text>
- </g>
- <path d="M250 115 C320 82 396 109 417 165 C437 219 396 262 336 260" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
- <text x="276" y="310" text-anchor="middle" direction="rtl" font-family="Noto Naskh Arabic, Amiri, serif" font-size="142" font-weight="700" fill="url(#gold)" stroke="#8b5a20" stroke-width="1.2" paint-order="stroke" filter="url(#shadow)">عَون</text>
- <path d="M104 382 Q178 337 256 390 Q334 337 408 382 L408 425 Q331 385 256 438 Q181 385 104 425 Z" fill="url(#blue)" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/>
- <path d="M256 390 V438 M119 390 Q187 359 245 405 M393 390 Q325 359 267 405" fill="none" stroke="#f7dda0" stroke-width="3" opacity=".9"/>
- <path d="M40 466 H472" stroke="#45d8f2" stroke-opacity=".55" stroke-width="3"/>
- <circle cx="256" cy="466" r="5" fill="#f9d77d"/>
+ <circle cx="256" cy="218" r="220" fill="url(#glow)"/>
+ <circle cx="256" cy="235" r="184" fill="none" stroke="#1b75c5" stroke-opacity=".22" stroke-width="2"/>
+ <path d="M58 316 C20 198 99 72 229 47 C350 23 455 103 466 213" fill="none" stroke="url(#cyan)" stroke-width="5" stroke-linecap="round" opacity=".78"/>
+ <path d="M53 330 C97 456 248 493 365 432 C425 401 460 350 470 293" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round" opacity=".95"/>
+ <path d="M256 82 C277 82 294 99 294 120 C294 141 277 158 256 158 C235 158 218 141 218 120 C218 99 235 82 256 82Z" fill="url(#gold)" filter="url(#shadow)"/>
+ <path d="M256 177 C221 177 191 194 173 221 C153 251 160 281 185 297 C208 312 232 299 256 276 C280 299 304 312 327 297 C352 281 359 251 339 221 C321 194 291 177 256 177Z" fill="url(#gold)" filter="url(#shadow)"/>
+ <path d="M180 229 C143 222 111 237 91 266 M332 229 C369 222 401 237 421 266" fill="none" stroke="url(#cyan)" stroke-width="9" stroke-linecap="round"/>
+ <path d="M117 337 Q256 375 395 337" fill="none" stroke="#4bdcff" stroke-opacity=".42" stroke-width="3"/>
+ <text x="256" y="407" text-anchor="middle" direction="rtl" font-family="Noto Kufi Arabic, Noto Sans Arabic, Arial, sans-serif" font-size="91" font-weight="800" fill="url(#gold)" stroke="#80551c" stroke-width="1.4" paint-order="stroke" filter="url(#shadow)">عَون</text>
+ <path d="M160 439 H352" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+ <circle cx="145" cy="439" r="4" fill="#54dfff"/><circle cx="367" cy="439" r="4" fill="#54dfff"/>
 </g>
-<rect x="13" y="13" width="486" height="486" rx="107" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<rect x="12" y="12" width="488" height="488" rx="106" fill="none" stroke="url(#gold)" stroke-width="5"/>
 </svg>
