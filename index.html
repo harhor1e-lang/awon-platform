@@ -459,6 +459,16 @@ footer{border-top-color:#75f0e01d;background:linear-gradient(180deg,transparent,
 @media(max-width:700px){.awon-favorites{margin:0 0 20px;padding:12px}.awon-fav-toggle{top:9px;left:9px;width:32px;height:32px}}
 @media(prefers-reduced-motion:reduce){.awon-favorite-chip,.awon-fav-toggle{transition:none!important}}
 </style>
+<style id="awon-new-user-tools-v1">
+.awon-field-label{display:block;color:#c7deed;font-size:11px;margin:2px 0 7px}
+.awon-path-planner select,.awon-path-planner input,.awon-date-tracker input{width:100%;background:#06152a;color:#f5f8ff;border:1px solid #ffffff30;border-radius:12px;padding:12px;font:13px "Tajawal",sans-serif}
+.awon-plan-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.awon-plan-step{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff05;color:#dceaf6;font-size:12px;line-height:1.8}
+.awon-plan-step input{width:auto;min-width:17px;margin-top:4px;accent-color:#75f0e0}
+.awon-plan-step.done{opacity:.65}.awon-plan-step.done span{text-decoration:line-through}
+.awon-date-count{color:#9df4e8;font-weight:800;font-size:18px;display:block;margin:6px 0}
+@media(max-width:700px){.awon-path-planner select,.awon-path-planner input,.awon-date-tracker input{font-size:16px}}
+</style>
 </head>
 <body>
 <div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
@@ -571,6 +581,33 @@ footer{border-top-color:#75f0e01d;background:linear-gradient(180deg,transparent,
 <div class="cv-fields"><input id="letterTo" class="wide" placeholder="إلى: اسم الدائرة أو الجهة"><input id="letterName" placeholder="الاسم"><input id="letterPhone" placeholder="رقم للتواصل (اختياري)"><input id="letterSubject" class="wide" placeholder="موضوع الطلب"><textarea id="letterDetails" class="wide" placeholder="اشرح طلبك باختصار..."></textarea></div>
 <div class="tool-actions"><button class="tool-btn" id="makeLetter">إنشاء المسودة</button><button class="tool-btn secondary" id="copyLetter">نسخ المسودة</button></div>
 <div class="tool-result" id="letterResult" aria-live="polite">المسودة راح تظهر هنا، وهي نموذج عام مو بديل عن تعليمات الدائرة.</div></div>
+
+<div class="tool-box awon-path-planner" id="awonPathPlanner">
+ <h3>مساعد تحويل الهدف إلى خطوات</h3>
+ <p>اختار شنو تريد تنجز، وعَون يرتّبلك خطة أولية وقائمة متابعة قابلة للحفظ. الخطة إرشادية وتحتاج تتأكد من متطلبات الجهة.</p>
+ <label for="awonGoalType" class="awon-field-label">نوع هدفك</label>
+ <select id="awonGoalType">
+  <option value="transaction">معاملة أو مراجعة دائرة</option><option value="study">هدف دراسي أو امتحان</option>
+  <option value="job">تقديم على فرصة عمل</option><option value="project">بداية مشروع صغير</option>
+  <option value="initiative">مبادرة تخدم الناس</option><option value="appointment">موعد أو زيارة مهمة</option><option value="custom">هدف آخر</option>
+ </select>
+ <input id="awonGoalName" placeholder="سمّي هدفك حتى تميّزه (اختياري)" maxlength="100" style="margin-top:9px">
+ <div class="tool-actions"><button type="button" class="tool-btn" id="awonBuildPath">رتّبلي الخطوات</button><button type="button" class="tool-btn secondary" id="awonClearPath">بدء هدف جديد</button></div>
+ <div class="tool-result" id="awonPathResult" aria-live="polite">خطة الهدف تظهر هنا، وتكدر تعلّم على كل خطوة تنجزها.</div>
+ <div class="tool-actions"><button type="button" class="tool-btn secondary" id="awonCopyPath" disabled>نسخ الخطة</button></div>
+ <p class="tool-note">حالة الخطوات تنحفظ محلياً على هذا الجهاز فقط.</p>
+</div>
+<div class="tool-box" id="awonDateTracker">
+ <h3>متابع المواعيد والاستحقاقات</h3>
+ <p>سجّل موعد امتحان، مراجعة، تسليم أو هدف بتاريخ محدد. يعرض الأيام المتبقية بدون إرسال بياناتك للخارج.</p>
+ <input id="awonDateTitle" maxlength="90" placeholder="اسم الموعد أو الاستحقاق">
+ <label for="awonDateValue" class="awon-field-label" style="display:block;margin-top:9px">التاريخ</label>
+ <input id="awonDateValue" type="date">
+ <div class="tool-actions"><button type="button" class="tool-btn" id="awonSaveDate">حفظ الموعد</button><button type="button" class="tool-btn secondary" id="awonRemoveDate">حذف الموعد</button></div>
+ <div class="tool-result" id="awonDateResult" aria-live="polite">ماكو موعد محفوظ حالياً.</div>
+ <p class="tool-note">هذا عدّاد داخل الموقع، مو تنبيه نظامي أو إشعار تلقائي.</p>
+</div>
+
 <div class="tool-box"><h3>قائمة تجهيز ومراجعة</h3><p>اكتب الأشياء اللي تحتاج تجهزها قبل موعد أو مراجعة أو سفر، وعلّم على اللي تكمله.</p>
 <div class="tool-row"><input id="checkInput" placeholder="مثلاً: أجهز نسخة من المستمسكات"><button class="tool-btn" id="addCheck">إضافة</button></div>
 <div class="tool-actions"><button class="tool-btn secondary" id="clearChecks">مسح القائمة</button></div>
@@ -1424,6 +1461,48 @@ document.getElementById('year').textContent=new Date().getFullYear();
   });
  });
  render();
+})();
+</script>
+<script id="awon-planner-and-date-tools-v1">
+(function(){
+ const $=id=>document.getElementById(id);
+ const pathKey='awon_goal_path_v1';
+ const templates={
+ transaction:['حدد الجهة والخدمة المطلوبة من مصدر رسمي','راجع شروط المعاملة الحالية قبل تجهيز أي مستند','رتّب المستمسكات المطلوبة حسب تعليمات الجهة','تأكد من وقت ومكان المراجعة أو طريقة التقديم','احتفظ برقم الطلب أو وصل المتابعة إن وُجد','راجع حالة الطلب وحدّث خطتك إذا ظهرت خطوة جديدة'],
+ study:['حدد المادة والموضوع والموعد النهائي','قسّم المحتوى إلى أجزاء صغيرة قابلة للإنجاز','ابدأ بمراجعة الفهم ثم حل أسئلة تدريبية','سجّل النقاط الصعبة وارجع لمصدر موثوق','خصص مراجعة قصيرة قبل الموعد','قيّم تقدمك وعدّل الخطة حسب الحاجة'],
+ job:['حدد نوع العمل والمهارات المطلوبة','جهّز سيرة ذاتية صحيحة ومحدثة','تحقق من مصدر إعلان الوظيفة وموعده','جهّز رسالة تقديم مناسبة للفرصة','راجع البيانات قبل الإرسال','احتفظ بتفاصيل التقديم وتابع الرد عبر القناة الرسمية'],
+ project:['اكتب المشكلة أو الحاجة التي تريد حلها','حدد من يستفيد من المشروع','اكتب أبسط نسخة ممكنة من الفكرة','قدّر الموارد والتكاليف بشكل واقعي','اختبر الفكرة مع عدد محدود من المستفيدين','دوّن النتائج وخطوة التطوير التالية'],
+ initiative:['حدد قضية واضحة ومجتمعاً مستفيداً','استمع لاحتياجات الناس قبل وضع الحل','اكتب هدفاً قابلاً للقياس','حدد فريقاً وأدواراً وموارد مناسبة','ابدأ بنشاط صغير وآمن وبموافقات لازمة','وثّق الأثر وتعلّم من الملاحظات'],
+ appointment:['أكد الموعد ومكانه من المصدر','اكتب سبب الزيارة والأسئلة المهمة','تحقق من المستندات أو التحضيرات المطلوبة','خطط للوقت وطريقة الوصول','دوّن ما تحتاج متابعته بعد الموعد'],
+ custom:['اكتب النتيجة التي تريد الوصول إليها بوضوح','حدد أول خطوة صغيرة يمكن تنفيذها اليوم','اجمع المعلومات من مصادر موثوقة','قسّم الهدف إلى مراحل قصيرة','راجع تقدمك وحدد الخطوة التالية']
+ };
+ let current=[];
+ function save(){try{localStorage.setItem(pathKey,JSON.stringify({kind:$('awonGoalType').value,title:$('awonGoalName').value,steps:current}))}catch{}}
+ function load(){try{const x=JSON.parse(localStorage.getItem(pathKey)||'null');if(x&&Array.isArray(x.steps)){if(templates[x.kind])$('awonGoalType').value=x.kind;$('awonGoalName').value=x.title||'';current=x.steps;render()}}catch{}}
+ function render(){
+  const out=$('awonPathResult');out.textContent='';
+  const title=document.createElement('strong');title.textContent=$('awonGoalName').value.trim()||$('awonGoalType').selectedOptions[0].textContent;out.append(title);
+  const list=document.createElement('ul');list.className='awon-plan-list';
+  current.forEach((step,i)=>{const li=document.createElement('li');li.className='awon-plan-step'+(step.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!step.done;cb.setAttribute('aria-label','تم إنجاز الخطوة '+(i+1));cb.addEventListener('change',()=>{current[i].done=cb.checked;save();render()});const span=document.createElement('span');span.textContent=(i+1)+'. '+step.text;li.append(cb,span);list.append(li)});
+  const count=document.createElement('p');count.style.cssText='color:#9df4e8;font-size:11px;margin:10px 0 0';count.textContent='أنجزت '+current.filter(x=>x.done).length+' من '+current.length+' خطوات';out.append(list,count);$('awonCopyPath').disabled=!current.length;
+ }
+ $('awonBuildPath').addEventListener('click',()=>{current=(templates[$('awonGoalType').value]||templates.custom).map(text=>({text,done:false}));save();render()});
+ $('awonClearPath').addEventListener('click',()=>{current=[];try{localStorage.removeItem(pathKey)}catch{}$('awonPathResult').textContent='اختار هدفك واضغط «رتّبلي الخطوات».';$('awonCopyPath').disabled=true});
+ $('awonCopyPath').addEventListener('click',async()=>{const text=($('awonGoalName').value.trim()||$('awonGoalType').selectedOptions[0].textContent)+'\n'+current.map((x,i)=>(x.done?'✓ ':'□ ')+(i+1)+'. '+x.text).join('\n');try{await navigator.clipboard.writeText(text);$('awonCopyPath').textContent='تم النسخ'}catch{$('awonPathResult').textContent=text}});
+ load();
+ const dateKey='awon_date_tracker_v1';let entry=null;
+ try{entry=JSON.parse(localStorage.getItem(dateKey)||'null')}catch{}
+ function showDate(){
+  const out=$('awonDateResult');out.textContent='';
+  if(!entry){out.textContent='ماكو موعد محفوظ حالياً.';return}
+  const title=document.createElement('strong');title.textContent=entry.title;out.append(title);
+  const date=new Date(entry.date+'T00:00:00');const today=new Date();today.setHours(0,0,0,0);const days=Math.round((date-today)/86400000);
+  const count=document.createElement('span');count.className='awon-date-count';count.textContent=days<0?'مرّ الموعد منذ '+Math.abs(days)+' يوم':days===0?'موعدك اليوم': 'باقي '+days+' يوم';out.append(count);
+  const label=document.createElement('small');label.textContent='التاريخ المسجل: '+entry.date;label.style.color='#c3d7e8';out.append(label);
+ }
+ $('awonSaveDate').addEventListener('click',()=>{const title=$('awonDateTitle').value.trim(),date=$('awonDateValue').value;if(!title||!date){$('awonDateResult').textContent='اكتب اسم الموعد وحدد التاريخ أولاً.';return}entry={title,date};try{localStorage.setItem(dateKey,JSON.stringify(entry))}catch{}showDate()});
+ $('awonRemoveDate').addEventListener('click',()=>{entry=null;try{localStorage.removeItem(dateKey)}catch{}showDate()});
+ if(entry){$('awonDateTitle').value=entry.title||'';$('awonDateValue').value=entry.date||'';showDate()}
 })();
 </script>
 </body></html>
