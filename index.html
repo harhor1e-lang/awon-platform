@@ -644,6 +644,11 @@ body.awon-assistant-open{overflow:hidden!important}
    <div class="assistant-brand"><span class="assistant-brand-mark">ع</span><span><b>مساعد عَون</b><small>رفيقك للمعرفة والإنجاز</small></span></div>
    <button class="assistant-new" id="assistantNew" type="button" title="محادثة جديدة">＋ <span>جديد</span></button>
   </header>
+  <div class="assistant-identity-stage" aria-label="الهوية البصرية لمساعد عَون">
+   <div class="assistant-stage-art" aria-hidden="true"><span class="stage-orbit orbit-a"></span><span class="stage-orbit orbit-b"></span><span class="stage-orbit orbit-c"></span><span class="stage-core">ع</span><span class="stage-spark spark-a">✦</span><span class="stage-spark spark-b">✧</span></div>
+   <div class="assistant-stage-copy"><span class="assistant-stage-label">AWON · INTELLIGENCE</span><strong>عَون يفكّر وياك</strong><small>مساحة عراقية للمعرفة والإنجاز</small></div>
+   <span class="assistant-stage-signal" aria-hidden="true">● LIVE SPACE</span>
+  </div>
   <div class="assistant-welcome" id="assistantWelcome">
    <div class="assistant-visual"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85" alt="تصوير فني لتقنيات الذكاء الاصطناعي" loading="eager"><span class="assistant-visual-shade"></span><div class="assistant-orb"><span>ع</span></div><span class="assistant-visual-caption">AWON INTELLIGENCE · IRAQ</span></div>
    <p class="assistant-eyebrow">مساحة تفكير جديدة</p><h1>شنو ننجز <em>اليوم؟</em></h1><p class="assistant-welcome-copy">اسأل، رتّب أفكارك، تعلّم، أو خلّينا نبحث داخل خدمات عَون سوا.</p>
@@ -1841,5 +1846,27 @@ body.awon-assistant-open #assistantView.awon-assistant{box-sizing:border-box!imp
  #assistantView .assistant-compose-wrap{padding-top:7px!important}
  #assistantView .assistant-compose-foot span:last-child{display:none!important}
 }
+</style>
+<style id="awon-assistant-brand-identity-v3">
+/* Keep the Awon visual signature present in both welcome and ongoing conversations. */
+#assistantView .assistant-identity-stage{position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;flex:0 0 auto;min-height:100px;max-width:780px;width:100%;margin:12px auto 8px;padding:12px 17px;border:1px solid #7de6df38;border-radius:22px;overflow:hidden;background:linear-gradient(112deg,#10263c 0%,#0b1a2c 54%,#102c40 100%);box-shadow:inset 0 1px #ffffff0a,0 12px 32px #0002}
+#assistantView .assistant-identity-stage:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 20% 50%,#42d8d333,transparent 42%),linear-gradient(110deg,transparent 30%,#8ac9ff08 70%,#d9b86b13)}
+#assistantView .assistant-stage-art{position:relative;flex:0 0 74px;width:74px;height:74px;display:grid;place-items:center}
+#assistantView .stage-core{position:relative;z-index:2;width:47px;height:47px;display:grid;place-items:center;border:1px solid #b8eee5a8;border-radius:16px 16px 16px 5px;background:linear-gradient(145deg,#e4d09a,#b28a45 60%,#7b5b2b);color:#08172a;font:36px "Aref Ruqaa",serif;box-shadow:0 0 28px #cdb36a35,inset 0 1px #fff9}
+#assistantView .stage-orbit{position:absolute;inset:7px;border:1px solid #7ce5e388;border-radius:50%;transform:rotate(-24deg) scaleX(.64);animation:awonOrbitSpin 14s linear infinite}
+#assistantView .orbit-b{inset:2px 12px;border-color:#c8dfff6c;transform:rotate(57deg) scaleX(.72);animation-duration:19s;animation-direction:reverse}
+#assistantView .orbit-c{inset:15px -2px;border-color:#d8b66c75;transform:rotate(88deg) scaleX(.5);animation-duration:23s}
+#assistantView .stage-spark{position:absolute;color:#9ef2e7;text-shadow:0 0 14px #7de6df9c;font-size:15px}
+#assistantView .spark-a{top:1px;right:7px}.assistant-stage-art .spark-b{bottom:4px;left:3px;color:#e8d29b}
+#assistantView .assistant-stage-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+#assistantView .assistant-stage-label{font:9px/1.5 ui-monospace,monospace;letter-spacing:2px;color:#87dedb}
+#assistantView .assistant-stage-copy strong{font-size:clamp(16px,4vw,22px);color:#f2dfad;line-height:1.5}
+#assistantView .assistant-stage-copy small{font-size:11px;color:#a9bfd3;line-height:1.7}
+#assistantView .assistant-stage-signal{position:absolute;top:13px;left:15px;font:8px ui-monospace,monospace;letter-spacing:1px;color:#85d7d0;opacity:.7}
+#assistantView .assistant-head{border-bottom-color:#8be8df26!important}
+#assistantView .assistant-brand-mark{border-radius:16px 16px 16px 5px!important;outline:1px solid #f0d89c4d;outline-offset:3px;box-shadow:0 0 22px #d7b96927!important}
+@keyframes awonOrbitSpin{to{rotate:360deg}}
+@media(max-width:600px){#assistantView .assistant-identity-stage{min-height:82px;margin:8px auto 5px;padding:9px 12px;border-radius:18px;gap:10px}#assistantView .assistant-stage-art{flex-basis:60px;width:60px;height:60px}#assistantView .stage-core{width:39px;height:39px;font-size:30px;border-radius:13px 13px 13px 4px}#assistantView .stage-orbit{inset:6px}#assistantView .orbit-b{inset:2px 9px}#assistantView .orbit-c{inset:12px -1px}#assistantView .assistant-stage-copy strong{font-size:16px}#assistantView .assistant-stage-copy small{font-size:10px}#assistantView .assistant-stage-signal{top:8px;left:10px;font-size:7px}}
+@media(prefers-reduced-motion:reduce){#assistantView .stage-orbit{animation:none!important}}
 </style>
 </body></html>
