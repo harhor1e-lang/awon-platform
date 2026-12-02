@@ -447,6 +447,18 @@ footer{border-top-color:#75f0e01d;background:linear-gradient(180deg,transparent,
 @media(max-width:700px){body{background-attachment:scroll}.hero-center:before{inset:7% 0}.hero-center:after{inset:9% 3%}}
 @media(prefers-reduced-motion:reduce){.hero-center:after{animation:none}}
 </style>
+<style id="awon-favorites-v1">
+/* Lightweight favorites and quick-access enhancement */
+.awon-fav-toggle{position:absolute;top:12px;left:12px;z-index:5;width:35px;height:35px;display:grid;place-items:center;border:1px solid #f4d27b66;border-radius:12px;background:#06172bdc;color:#f4d27b;font:700 19px/1 sans-serif;cursor:pointer;box-shadow:0 3px 10px #0003}
+.awon-fav-toggle[aria-pressed="true"]{background:#f4d27b;color:#10223a;border-color:#ffe6a1}
+.awon-favorites{max-width:1000px;margin:0 auto 24px;padding:16px;border:1px solid #67dce533;border-radius:18px;background:linear-gradient(145deg,#102b46cc,#07172dcc)}
+.awon-favorites[hidden]{display:none}.awon-favorites-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.awon-favorites-head strong{color:#f5d88c;font-size:13px}.awon-favorites-head small{color:#bcd3e5;font-size:10px}
+.awon-favorites-list{display:flex;flex-wrap:wrap;gap:8px}.awon-favorite-chip{border:1px solid #69dce544;border-radius:12px;padding:9px 12px;background:#ffffff08;color:#e9f5ff;font:600 11px "Tajawal",sans-serif;cursor:pointer}
+.awon-favorite-chip:focus-visible,.awon-fav-toggle:focus-visible{outline:2px solid #75f0e0;outline-offset:3px}
+@media(max-width:700px){.awon-favorites{margin:0 0 20px;padding:12px}.awon-fav-toggle{top:9px;left:9px;width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.awon-favorite-chip,.awon-fav-toggle{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
@@ -1355,4 +1367,47 @@ document.getElementById('year').textContent=new Date().getFullYear();
   img.addEventListener('error',function(){if(img.dataset.awonFallback)return;img.dataset.awonFallback='1';img.src=fallback;img.parentElement.classList.add('photo-unavailable');},{once:true});
  });
 })();
-</script></body></html>
+</script><script id="awon-favorites-feature-v1">
+/* Favorites: local-only, small DOM updates, no network or background animation. */
+(function(){
+ const KEY='awon_favorites_v1';
+ const cards=[...document.querySelectorAll('#cards .service[data-category]')];
+ if(!cards.length)return;
+ let saved=[];
+ try{const parsed=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(parsed))saved=parsed.filter(x=>typeof x==='string')}catch{}
+ const panel=document.createElement('section');
+ panel.className='awon-favorites';panel.id='awonFavorites';panel.hidden=true;
+ panel.setAttribute('aria-label','الأقسام المفضلة');
+ panel.innerHTML='<div class="awon-favorites-head"><strong>★ وصولك السريع</strong><small>مفضّلاتك محفوظة على هذا الجهاز</small></div><div class="awon-favorites-list"></div>';
+ const searchResults=document.getElementById('siteSearchResults');
+ if(searchResults&&searchResults.parentNode)searchResults.parentNode.insertBefore(panel,searchResults.nextSibling);
+ const list=panel.querySelector('.awon-favorites-list');
+ function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}}
+ function render(){
+  list.textContent='';
+  const chosen=cards.filter(c=>saved.includes(c.dataset.category));
+  panel.hidden=!chosen.length;
+  chosen.forEach(card=>{
+   const b=document.createElement('button');b.type='button';b.className='awon-favorite-chip';
+   b.textContent=(card.querySelector('h3')?.textContent||card.dataset.category).trim();
+   b.addEventListener('click',()=>window.navigateAwon&&window.navigateAwon({type:'category',key:card.dataset.category}));
+   list.appendChild(b);
+  });
+ }
+ cards.forEach(card=>{
+  if(getComputedStyle(card).position==='static')card.style.position='relative';
+  const b=document.createElement('button');b.type='button';b.className='awon-fav-toggle';
+  b.setAttribute('aria-label','إضافة إلى المفضّلة');b.setAttribute('aria-pressed','false');b.textContent='☆';
+  function update(){const active=saved.includes(card.dataset.category);b.setAttribute('aria-pressed',String(active));b.setAttribute('aria-label',active?'إزالة من المفضّلة':'إضافة إلى المفضّلة');b.textContent=active?'★':'☆';}
+  b.addEventListener('click',event=>{
+   event.preventDefault();event.stopPropagation();
+   const key=card.dataset.category;
+   if(saved.includes(key))saved=saved.filter(x=>x!==key);else saved.push(key);
+   persist();update();render();
+  });
+  card.appendChild(b);update();
+ });
+ render();
+})();
+</script>
+</body></html>
