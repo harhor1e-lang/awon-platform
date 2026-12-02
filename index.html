@@ -857,30 +857,7 @@ document.getElementById('makeCV').addEventListener('click',()=>{
  const esc=s=>s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const section=(heading,value)=>value?'<section><h2>'+heading+'</h2><p>'+esc(value).replace(/\\n/g,'<br>')+'</p></section>':'';
  const skillList=skills?'<section><h2>المهارات</h2><p>'+esc(skills).split(',').map(x=>x.trim()).filter(Boolean).join(' · ')+'</p></section>':'';
- const html='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>السيرة الذاتية - '+esc(name)+'</title><style>body{font-family:Arial,sans-serif;color:#182438;margin:0;padding:38px;line-height:1.9}header{border-bottom:3px solid #b68a35;padding-bottom:15px}h1{margin:0;color:#122c4d;font-size:30px}header p{margin:4px 0;color:#65748a}h2{font-size:16px;color:#8c6827;border-bottom:1px solid #ddd;padding-bottom:5px}section{margin-top:22px}p{white-space:normal}@media print{body{padding:18mm}}</style><body><header><h1>'+esc(name)+'</h1><p>'+esc(title)+'</p><p>'+[email,phone].filter(Boolean).map(esc).join(' | ')+'</p></header>'+section('التعليم والمؤهلات',education)+section('الخبرات والمشاريع',experience)+skillList+'<script id="awon-robust-image-fallback-v28">
-(function(){
- const fallback='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#326b91"/><stop offset="1" stop-color="#07172d"/></linearGradient></defs><rect width="800" height="420" rx="30" fill="url(#a)"/><circle cx="610" cy="120" r="220" fill="#fff" opacity=".08"/><circle cx="610" cy="120" r="160" fill="none" stroke="#f4c65e" stroke-opacity=".5" stroke-width="3"/><path d="M0 340 Q180 260 360 360 T800 300 V420 H0Z" fill="#020c1c" opacity=".45"/><path d="M80 90h8v120h-8z" fill="#f4c65e"/></svg>');
- function recover(img,container,cls){
-  if(!img)return;
-  img.onerror=function(){img.onerror=null;img.src=fallback;if(container&&cls)container.classList.add(cls);};
-  if(img.complete&&img.naturalWidth===0)img.onerror();
- }
- document.querySelectorAll('.service[data-category]').forEach(card=>{
-  let img=card.querySelector('.service-title-image');
-  if(!img){img=document.createElement('img');img.className='service-title-image';img.alt='';img.setAttribute('aria-hidden','true');img.loading='lazy';img.decoding='async';card.prepend(img);}
-  recover(img,card,'image-fallback');
- });
- document.querySelectorAll('.subservice-photo').forEach(wrap=>{
-  let img=wrap.querySelector('img');
-  if(!img){img=document.createElement('img');img.alt='صورة توضيحية للخدمة';img.loading='lazy';img.decoding='async';wrap.append(img);}
-  recover(img,wrap,'photo-fallback');
- });
- document.querySelectorAll('.province-photo img').forEach(img=>{
-  if(img.src.startsWith('data:image/svg+xml'))return;
-  img.addEventListener('error',function(){if(img.dataset.awonFallback)return;img.dataset.awonFallback='1';img.src=fallback;img.parentElement.classList.add('photo-unavailable');},{once:true});
- });
-})();
-</script></body></html>';
+ const html='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>السيرة الذاتية - '+esc(name)+'</title><style>body{font-family:Arial,sans-serif;color:#182438;margin:0;padding:38px;line-height:1.9}header{border-bottom:3px solid #b68a35;padding-bottom:15px}h1{margin:0;color:#122c4d;font-size:30px}header p{margin:4px 0;color:#65748a}h2{font-size:16px;color:#8c6827;border-bottom:1px solid #ddd;padding-bottom:5px}section{margin-top:22px}p{white-space:normal}@media print{body{padding:18mm}}</style><body><header><h1>'+esc(name)+'</h1><p>'+esc(title)+'</p><p>'+[email,phone].filter(Boolean).map(esc).join(' | ')+'</p></header>'+section('التعليم والمؤهلات',education)+section('الخبرات والمشاريع',experience)+skillList+'</body></html>';
  const w=window.open('','_blank');if(!w){alert('اسمح بفتح النافذة المنبثقة حتى تطبع السيرة أو تحفظها PDF.');return}w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),350);
 });
 const imageInput=document.getElementById('imageFile'),quality=document.getElementById('imageQuality');
@@ -1281,5 +1258,28 @@ document.getElementById('year').textContent=new Date().getFullYear();
  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
  }
+})();
+</script><script id="awon-robust-image-fallback-v28">
+(function(){
+ const fallback='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#326b91"/><stop offset="1" stop-color="#07172d"/></linearGradient></defs><rect width="800" height="420" rx="30" fill="url(#a)"/><circle cx="610" cy="120" r="220" fill="#fff" opacity=".08"/><circle cx="610" cy="120" r="160" fill="none" stroke="#f4c65e" stroke-opacity=".5" stroke-width="3"/><path d="M0 340 Q180 260 360 360 T800 300 V420 H0Z" fill="#020c1c" opacity=".45"/><path d="M80 90h8v120h-8z" fill="#f4c65e"/></svg>');
+ function recover(img,container,cls){
+  if(!img)return;
+  img.onerror=function(){img.onerror=null;img.src=fallback;if(container&&cls)container.classList.add(cls);};
+  if(img.complete&&img.naturalWidth===0)img.onerror();
+ }
+ document.querySelectorAll('.service[data-category]').forEach(card=>{
+  let img=card.querySelector('.service-title-image');
+  if(!img){img=document.createElement('img');img.className='service-title-image';img.alt='';img.setAttribute('aria-hidden','true');img.loading='lazy';img.decoding='async';card.prepend(img);}
+  recover(img,card,'image-fallback');
+ });
+ document.querySelectorAll('.subservice-photo').forEach(wrap=>{
+  let img=wrap.querySelector('img');
+  if(!img){img=document.createElement('img');img.alt='صورة توضيحية للخدمة';img.loading='lazy';img.decoding='async';wrap.append(img);}
+  recover(img,wrap,'photo-fallback');
+ });
+ document.querySelectorAll('.province-photo img').forEach(img=>{
+  if(img.src.startsWith('data:image/svg+xml'))return;
+  img.addEventListener('error',function(){if(img.dataset.awonFallback)return;img.dataset.awonFallback='1';img.src=fallback;img.parentElement.classList.add('photo-unavailable');},{once:true});
+ });
 })();
 </script></body></html>
