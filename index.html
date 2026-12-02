@@ -918,6 +918,11 @@ function openCategory(key){
   ['131','جهاز الأمن الوطني','خط بلاغات عام منشور للأمن الوطني والجرائم المنظمة والابتزاز الإلكتروني.','أمن ودفاع','#557ee8','https://ur.gov.iq/index/hot-line/'],
   ['400','جهاز المخابرات الوطني','بلاغات معلوماتية عن تهديدات/عمليات إرهابية حسب بوابة أور.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/hot-line/'],
   ['138','استخبارات وأمن وزارة الدفاع','خط عام منشور للبلاغ عن الإرهاب والخطف والابتزاز؛ ليس اتصالاً بوحدة عسكرية.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/hot-line/'],
+  ['186','مكافحة الجريمة المنظمة','بلاغات عامة عن الجرائم المنظمة؛ لا تعرض نفسك للخطر ولا تواجه المشتبه بهم.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['178','البلاغات المتعلقة بالمخدرات','رقم عام منشور للإبلاغ عن جرائم مرتبطة بالمخدرات؛ لا تتعامل مع المواد أو الأشخاص بنفسك.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['404','مكافحة المتفجرات – بلاغات','إذا لاحظت جسماً مشبوهاً لا تلمسه ولا تقترب؛ ابتعد واتصل بالطوارئ 911. الرقم منشور ضمن دليل 911.','طوارئ','#e34d5b','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['440','المرور العامة','استفسارات وشكاوى واعتراضات مرورية حسب بوابة أور.','خدمات','#d6a52e','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['186','مكافحة الجريمة المنظمة','خط بلاغات عام منشور ضمن أرقام وزارة الداخلية.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/show-eservice/51437/911/all'],
   ['139','حماية الأسرة والطفل','بلاغات الإساءة والعنف وما يهدد سلامة الطفل والأسرة.','حماية ودعم','#bd65b7','https://ur.gov.iq/index/show-eservice/51437/911/all'],
   ['497','الشرطة المجتمعية','دعم واستجابة للقضايا الاجتماعية والأمنية.','حماية ودعم','#bd65b7','https://ur.gov.iq/index/show-eservice/51437/911/all'],
   ['154','هيئة النزاهة الاتحادية','بلاغات الفساد المالي والإداري؛ راجع ساعات الاستقبال الرسمية.','حكومي','#b58a35','https://ur.gov.iq/index/hot-line/'],
@@ -944,7 +949,7 @@ function openCategory(key){
   const tabs=document.createElement('div');tabs.className='hotline-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','تصنيف الأرقام');
   const filters=['الكل','طوارئ','أمن ودفاع','صحة','حماية ودعم','حكومي','خدمات','دولي'];let selected='الكل';
   const grid=document.createElement('div');grid.className='hotline-grid';const count=document.createElement('p');count.className='hotline-count';
-  function draw(){const term=searchBox.value.trim().toLocaleLowerCase('ar');const list=data.filter(x=>(selected==='الكل'||x[3]===selected)&&(!term||x.slice(0,4).join(' ').toLocaleLowerCase('ar').includes(term)));grid.replaceChildren();list.forEach(x=>{const card=document.createElement('article');card.className='hotline-card';card.style.setProperty('--hotline-color',x[4]);const num=document.createElement('strong');num.className='hotline-number';num.textContent=x[0];const title=document.createElement('h3');title.textContent=x[1];const desc=document.createElement('p');desc.textContent=x[2];const actions=document.createElement('div');actions.className='hotline-actions';const call=document.createElement('a');call.className='hotline-call';call.href='tel:'+x[0].replace(/[^0-9+]/g,'');call.textContent='اتصال';const source=document.createElement('a');source.className='hotline-source';source.href=x[5];source.target='_blank';source.rel='noopener noreferrer';source.textContent='المصدر ↗';actions.append(call,source);card.append(num,title,desc,actions);grid.append(card);});count.textContent='عدد النتائج: '+list.length;if(!list.length){const empty=document.createElement('p');empty.className='hotline-empty';empty.textContent='ماكو نتيجة؛ جرّب كلمة ثانية.';grid.append(empty);}}
+  function draw(){const term=searchBox.value.trim().toLocaleLowerCase('ar');const list=data.filter(x=>(selected==='الكل'||x[3]===selected)&&(!term||x.slice(0,4).join(' ').toLocaleLowerCase('ar').includes(term)));grid.replaceChildren();list.forEach(x=>{const card=document.createElement('article');card.className='hotline-card';card.style.setProperty('--hotline-color',x[4]);const num=document.createElement('strong');num.className='hotline-number';num.textContent=x[0];const title=document.createElement('h3');title.textContent=x[1];const desc=document.createElement('p');desc.textContent=x[2];const actions=document.createElement('div');actions.className='hotline-actions';const call=document.createElement('a');call.className='hotline-call';call.href='tel:'+x[0].split('/')[0].replace(/[^0-9+]/g,'');call.textContent='اتصال';const source=document.createElement('a');source.className='hotline-source';source.href=x[5];source.target='_blank';source.rel='noopener noreferrer';source.textContent='المصدر ↗';actions.append(call,source);card.append(num,title,desc,actions);grid.append(card);});count.textContent='عدد النتائج: '+list.length;if(!list.length){const empty=document.createElement('p');empty.className='hotline-empty';empty.textContent='ماكو نتيجة؛ جرّب كلمة ثانية.';grid.append(empty);}}
   filters.forEach(label=>{const b=document.createElement('button');b.type='button';b.className='hotline-tab';b.textContent=label;b.setAttribute('aria-pressed',String(label===selected));b.addEventListener('click',()=>{selected=label;tabs.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));draw();});tabs.append(b);});
   searchBox.addEventListener('input',draw);box.append(tabs,count,grid);
   const sourceNote=document.createElement('p');sourceNote.className='hotline-source-note';sourceNote.textContent='المصدر العراقي المرجعي: بوابة أور الحكومية – دليل الخطوط الساخنة. ساعات الدوام تختلف حسب الجهة.';const official=document.createElement('a');official.href='https://ur.gov.iq/index/hot-line/';official.target='_blank';official.rel='noopener noreferrer';official.textContent='فتح الدليل الرسمي ↗';sourceNote.append(document.createTextNode(' '),official);box.append(sourceNote);categoryContent.append(box);draw();
@@ -993,6 +998,7 @@ function openCategory(key){
 (function addMainCategoryImages(){
  const photos={
   ai:'1677442136019-21780ecad995',
+  numbers:'1513159446162-54eb8bdaa79b',
   education:'1503676260728-1c00da094a0b',
   citizen:'1486406146926-c627a92ad1ab',
   work:'1521737711867-e3b97375f902',
@@ -1459,7 +1465,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 </script><script id="awon-image-recovery-v29">
 (function(){
  const categoryPhotos={
-  ai:'1677442136019-21780ecad995',education:'1503676260728-1c00da094a0b',citizen:'1486406146926-c627a92ad1ab',
+  ai:'1677442136019-21780ecad995',numbers:'1513159446162-54eb8bdaa79b',education:'1503676260728-1c00da094a0b',citizen:'1486406146926-c627a92ad1ab',
   work:'1521737711867-e3b97375f902',tools:'1498050108023-c5249f4df085',community:'1529156069898-49953e39b3ac',
   health:'1576091160399-112ba8d25d1d',finance:'1554224155-6726b3ff858f',technology:'1677442136019-21780ecad995',
   culture:'1513364776144-60967b0f800f',daily:'1600607687939-ce8a6c25118c',travel:'1500530855697-b586d89ba3ee',
