@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#06152d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="description" content="عَون — منصة عراقية تجمع المعرفة والخدمات والفرص والأدوات الرقمية بمكان واحد.">
 <title>عَون | منصة عراقية لخدمة الجميع</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +18,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1
 .topbar{position:sticky;top:0;z-index:50;background:#04132beF;border-bottom:1px solid #e6bd5733;backdrop-filter:blur(18px);box-shadow:0 8px 35px #0005}
 .nav{height:82px;display:flex;align-items:center;gap:26px}.brand{display:flex;align-items:center;gap:10px;min-width:185px}.brand-mark{width:48px;height:48px;border:1px solid #f4c65e80;border-radius:50% 50% 48% 18%;display:grid;place-items:center;color:var(--gold);font-family:"Aref Ruqaa",serif;font-size:32px;box-shadow:0 0 25px #f4c65e22,inset 0 0 15px #f4c65e12}.brand-name{font-family:"Aref Ruqaa",serif;color:var(--gold);font-size:33px;line-height:1}.brand small{display:block;font-family:"Tajawal",sans-serif;font-size:8px;font-weight:500;letter-spacing:.15px;color:#9eafc5;margin-top:3px;opacity:.78}
 nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,30px);flex:1}nav a{font-size:12px;color:#e5edf8;white-space:nowrap;transition:.2s}nav a:hover,nav a.active{color:var(--gold)}nav a.active:after{content:"";display:block;height:3px;background:var(--gold);border-radius:4px;margin-top:9px;box-shadow:0 0 12px var(--gold)}
+.install-app-btn{border:1px solid #f4c65e88;border-radius:12px;padding:9px 13px;background:linear-gradient(110deg,#ffe29a,#e7ad37);color:#14213a;font:800 11px "Tajawal",sans-serif;cursor:pointer;white-space:nowrap}.install-app-btn[hidden]{display:none!important}
 .account{display:flex;align-items:center;gap:9px}.account a{font-size:11px;border:1px solid #ffffff40;border-radius:30px;padding:10px 16px;white-space:nowrap}.account .join{background:linear-gradient(110deg,#ffe39a,#e9ae35);color:#18213a;border:0;font-weight:800;box-shadow:0 0 22px #f4c65e35}.menu{display:none;background:none;color:white;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
 .hero{position:relative;isolation:isolate;min-height:610px;display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:18px;padding:46px 3% 30px;overflow:hidden;border-bottom:1px solid #ffffff12;background:radial-gradient(ellipse at 50% 44%,#1b5277 0,#0b2d53 35%,#06152d 75%)}
 .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,#041126 0%,#04112605 50%,#06152d22),linear-gradient(90deg,#041126b8,transparent 30%,transparent 70%,#041126b8)}
@@ -216,7 +221,7 @@ body.awon-intro-active{overflow:hidden}
 <canvas id="awonScene" aria-hidden="true"></canvas>
 <header class="topbar"><div class="wrap nav">
 <a class="brand" href="#home"><span class="brand-mark">ع</span><span><span class="brand-name">عَون</span></span></a>
-<nav id="menu"><a class="active" href="#home">الرئيسية</a><a href="#ai">المساعد الذكي</a><a href="#education">التعليم</a><a href="#citizen">دليل المواطن</a><a href="#work">العمل</a><a href="#tools">الأدوات</a><a href="#community">المجتمع</a><a href="#institutions" id="institutionsNav">المؤسسات</a></nav>
+<nav id="menu"><a class="active" href="#home">الرئيسية</a><a href="#ai">المساعد الذكي</a><a href="#education">التعليم</a><a href="#citizen">دليل المواطن</a><a href="#work">العمل</a><a href="#tools">الأدوات</a><a href="#community">المجتمع</a><a href="#institutions" id="institutionsNav">المؤسسات</a><button class="install-app-btn" id="installAppBtn" type="button" hidden>تثبيت عَون</button></nav>
 <div class="account"><a href="#account">تسجيل الدخول</a><a class="join" href="#account">إنشاء حساب</a></div><button class="menu" id="menuBtn" aria-label="القائمة">☰</button>
 </div></header>
 <main id="home">
@@ -753,4 +758,31 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
 })();
 
 document.getElementById('year').textContent=new Date().getFullYear();
+
+/* PWA install and offline support */
+(function(){
+ let deferredInstall=null;
+ const installButton=document.getElementById('installAppBtn');
+ if(installButton){
+  window.addEventListener('beforeinstallprompt',event=>{
+   event.preventDefault();
+   deferredInstall=event;
+   installButton.hidden=false;
+  });
+  installButton.addEventListener('click',async()=>{
+   if(!deferredInstall)return;
+   deferredInstall.prompt();
+   await deferredInstall.userChoice;
+   deferredInstall=null;
+   installButton.hidden=true;
+  });
+  window.addEventListener('appinstalled',()=>{
+   deferredInstall=null;
+   installButton.hidden=true;
+  });
+ }
+ if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+ }
+})();
 </script></body></html>
