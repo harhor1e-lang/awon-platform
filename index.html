@@ -332,6 +332,7 @@ body>header,body>main,body>footer{position:relative;z-index:1}
   window.setTimeout(()=>{
    intro.hidden=true;
    intro.setAttribute('aria-hidden','true');
+   if(intro.parentNode)intro.parentNode.removeChild(intro);
   },360);
  }
  enter.addEventListener('click',closeIntro);
@@ -339,6 +340,26 @@ body>header,body>main,body>footer{position:relative;z-index:1}
  document.addEventListener('keydown',onIntroKey);
  enter.focus({preventScroll:true});
  window.setTimeout(closeIntro,2400);
+})();
+
+/* Navigation fallback: protect core category and province navigation from optional-script failures. */
+(function(){
+ const byId=id=>document.getElementById(id);
+ function showView(view){
+  const ids=['hero','iraqProvinces','services','category-view','working-tools','about','directoryView','provinceDetailView'];
+  ids.forEach(id=>{const node=byId(id);if(node)node.hidden=true;});
+  const type=view&&view.type||'home';
+  const show=ids=>ids.forEach(id=>{const node=byId(id);if(node)node.hidden=false;});
+  if(type==='home')show(['hero','iraqProvinces','services','about']);
+  else if(type==='category'){show(['category-view']);if(view.key==='tools')show(['working-tools']);}
+  else if(type==='provinces')show(['iraqProvinces']);
+  else if(type==='directory')show(['directoryView']);
+  else if(type==='province')show(['provinceDetailView']);
+  const target=type==='home'?byId('home'):type==='category'?byId('category-view'):type==='directory'?byId('directoryView'):type==='province'?byId('provinceDetailView'):byId('iraqProvinces');
+  if(target&&target.scrollIntoView)target.scrollIntoView({behavior:'auto',block:'start'});
+ }
+ if(!window.navigateAwon)window.navigateAwon=showView;
+ if(!window.goBackAwon)window.goBackAwon=()=>showView({type:'home'});
 })();
 
 const menu=document.getElementById('menu'),menuBtn=document.getElementById('menuBtn');
