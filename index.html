@@ -865,24 +865,39 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
  document.getElementById('directoryReset').addEventListener('click',()=>{search.value='';filter='all';kindFilter='all';document.querySelectorAll('.dir-filter').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));document.querySelectorAll('.dir-kind').forEach(x=>x.classList.toggle('active',x.dataset.kind==='all'));render();search.focus()});
  render();
  const hero=document.querySelector(".hero"),provinceSection=document.getElementById("iraqProvinces"),directory=document.getElementById("directoryView"),provinceDetail=document.getElementById("provinceDetailView"),provinceInfo=document.getElementById("provinceInfo");
- const landing=[hero,provinceSection,homeView,categoryView,toolLab,trust,directory,provinceDetail];
+ const servicesSection=document.getElementById("services");
+ const landing=[hero,provinceSection,servicesSection,homeView,categoryView,toolLab,trust,directory,provinceDetail];
  function renderAwonView(view){
-  landing.forEach(el=>{if(el)el.hidden=true});
-  if(toolLab.parentElement===categoryContent&&view.type!=="category"){document.querySelector("main").insertBefore(toolLab,trust);toolLab.hidden=true;}
-  if(view.type==="home"){hero.hidden=false;provinceSection.hidden=false;homeView.hidden=false;trust.hidden=false;}
-  else if(view.type==="category"){categoryView.hidden=false;if(view.key==="tools"){toolLab.hidden=false;if(toolLab.parentElement!==categoryContent)categoryContent.append(toolLab);}}
-  else if(view.type==="directory"){directory.hidden=false;}
-  else if(view.type==="provinces"){provinceSection.hidden=false;provinceSection.append(provinceInfo);}
-  else if(view.type==="province"){provinceDetail.hidden=false;document.getElementById("provinceDetailContent").append(provinceInfo);}
-  setMenuOpen(false);
+  view=view&&typeof view==="object"?view:{type:"home"};
+  landing.forEach(el=>{if(el)el.hidden=true;});
+  if(toolLab&&toolLab.parentElement===categoryContent&&view.type!=="category"){
+   const main=document.querySelector("main");
+   if(main&&trust&&trust.parentElement===main)main.insertBefore(toolLab,trust);
+   toolLab.hidden=true;
+  }
+  if(view.type==="home"){
+   if(hero)hero.hidden=false;if(provinceSection)provinceSection.hidden=false;if(servicesSection)servicesSection.hidden=false;if(homeView)homeView.hidden=false;if(trust)trust.hidden=false;
+   if(provinceInfo&&provinceSection&&provinceInfo.parentElement!==provinceSection)provinceSection.append(provinceInfo);
+  }else if(view.type==="category"){
+   if(categoryView)categoryView.hidden=false;
+   if(view.key==="tools"&&toolLab&&categoryContent){toolLab.hidden=false;if(toolLab.parentElement!==categoryContent)categoryContent.append(toolLab);}
+  }else if(view.type==="directory"){if(directory)directory.hidden=false;
+  }else if(view.type==="provinces"){
+   if(provinceSection)provinceSection.hidden=false;
+   if(provinceInfo&&provinceSection&&provinceInfo.parentElement!==provinceSection)provinceSection.append(provinceInfo);
+  }else if(view.type==="province"){
+   if(provinceDetail)provinceDetail.hidden=false;
+   const detailContent=document.getElementById("provinceDetailContent");
+   if(provinceInfo&&detailContent&&provinceInfo.parentElement!==detailContent)detailContent.append(provinceInfo);
+  }
+  if(typeof setMenuOpen==="function")setMenuOpen(false);
   document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("active",view.type==="directory"?a.id==="institutionsNav":view.type==="home"?a.getAttribute("href")==="#home":a.getAttribute("href")==="#"+view.key));
   const target=view.type==="home"?document.getElementById("home"):view.type==="category"?categoryView:view.type==="directory"?directory:view.type==="province"?provinceDetail:provinceSection;
-  target.scrollIntoView({behavior:"smooth",block:"start"});
+  if(target&&target.scrollIntoView)target.scrollIntoView({behavior:"auto",block:"start"});
  }
  function navigateAwon(view){history.pushState({awonApp:true,view},"");renderAwonView(view);}
  function goBackAwon(){if(history.state&&history.state.awonApp)history.back();else renderAwonView({type:"home"});}
- window.navigateAwon=navigateAwon;
- window.goBackAwon=goBackAwon;
+ window.navigateAwon=navigateAwon;window.goBackAwon=goBackAwon;
  history.replaceState({awonApp:true,view:{type:"home"}},"",location.href);
  window.addEventListener("popstate",e=>renderAwonView(e.state&&e.state.awonApp?e.state.view:{type:"home"}));
  document.getElementById("institutionsNav").addEventListener("click",e=>{e.preventDefault();navigateAwon({type:"directory"});});
