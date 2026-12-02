@@ -210,7 +210,23 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 @keyframes awonIntroSpin{to{transform:rotate(360deg)}}
 @keyframes awonIntroProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.awon-intro,.awon-intro-inner{transition:none;animation:none}.awon-intro-emblem:before,.awon-intro-emblem:after,.awon-intro-progress:after{animation:none}}
-</style></head>
+</style><style>
+.site-search-results{max-width:850px;margin:-8px auto 28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.site-search-results[hidden]{display:none}.search-result-summary{grid-column:1/-1;color:#f5d88c;font-size:12px;padding:8px 3px}
+.site-search-result{min-width:0;padding:16px;border:1px solid #70dff044;border-radius:17px;background:linear-gradient(145deg,#0d2948,#08172d);box-shadow:0 8px 24px #0003}
+.site-search-result strong{display:block;color:#fff1c3;font-size:13px;line-height:1.8;overflow-wrap:anywhere}.site-search-result small{display:block;color:#75ddeb;font-size:10px;margin:4px 0}.site-search-result p{color:#c5d7e8;font-size:11px;line-height:1.9;margin:7px 0 12px;overflow-wrap:anywhere}
+.search-result-action,.developer-footer-link{border:1px solid #f1ce7b66;background:linear-gradient(120deg,#f7d98e,#bd8c2f);color:#17243a;border-radius:11px;padding:9px 13px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.developer-footer-link{background:transparent;color:#f5d88c;border-color:#f5d88c55}
+.developer-view{padding:35px 0 65px;min-height:65vh}.developer-head{text-align:center;margin-bottom:25px}.developer-head h2{font-size:clamp(27px,4vw,40px);color:#f6e5b3;margin:12px 0}.developer-head p{color:#c3d5e7;font-size:12px;line-height:2;max-width:620px;margin:0 auto}
+.developer-profile{max-width:650px;margin:0 auto;padding:28px 22px;border:1px solid #7be7f04d;border-radius:27px;background:radial-gradient(circle at 50% 0,#163b61,#08172d 70%);box-shadow:0 22px 50px #0005;text-align:center}
+.developer-avatar{width:78px;height:78px;margin:0 auto 15px;border-radius:25px;display:grid;place-items:center;font-size:42px;font-weight:900;color:#16243b;background:linear-gradient(145deg,#ffe7a5,#b98127);box-shadow:0 0 35px #f4c65e2b}
+.developer-profile h3{font-size:23px;color:#fff0bd;margin:8px 0}.developer-motto{font-size:12px;color:#a8dce9;line-height:2}.developer-facts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:19px 0}.developer-facts span{padding:10px 14px;border:1px solid #ffffff24;background:#ffffff08;border-radius:13px;color:#d9e7f4;font-size:12px}
+.developer-contact-note{color:#f5d88c;font-size:12px;margin:22px 0 13px}.developer-contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.developer-contact{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;padding:17px 9px;border-radius:18px;text-decoration:none;color:white;border:1px solid #ffffff25;background:#ffffff08;transition:transform .2s,box-shadow .2s}.developer-contact:hover{transform:translateY(-4px);box-shadow:0 12px 25px #0005}
+.developer-contact svg{width:31px;height:31px;fill:currentColor}.developer-contact span{font-weight:800;font-size:13px}.developer-contact small{font-size:10px;color:#d1deeb;overflow-wrap:anywhere}.developer-contact.whatsapp{color:#42dc83;border-color:#42dc8355}.developer-contact.telegram{color:#54bdf3;border-color:#54bdf355}.developer-contact.facebook{color:#79a9ff;border-color:#79a9ff55}
+@media(max-width:600px){.site-search-results{grid-template-columns:1fr}.developer-contact-grid{grid-template-columns:1fr}.developer-contact{flex-direction:row;justify-content:flex-start;padding:14px 17px}.developer-contact svg{flex:0 0 30px}.developer-contact small{margin-right:auto}}
+</style>
+</head>
 <body>
 <div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
  <div class="awon-intro-inner">
@@ -253,7 +269,7 @@ body>header,body>main,body>footer{position:relative;z-index:1}
  <p class="directory-footnote">الدليل قيد التوسعة والتدقيق المستمر. وجود رابط هنا لا يعني أن عَون جهة حكومية أو تمثل المؤسسة.</p>
 </section>
 <section class="section wrap" id="services"><div class="section-head"><div class="eyebrow">بوابتك إلى مجالات الحياة</div><h2>كل مجال إله مكانه بعَون</h2><p>من الدراسة والمعاملات إلى المشاريع والثقافة… اختار اللي يفيدك، وإحنا نرتّبلك الطريق.</p></div>
-<div class="searchbar">⌕ <input id="search" type="search" placeholder="ابحث عن مجال أو خدمة..." aria-label="ابحث عن مجال أو خدمة"></div>
+<div class="searchbar">⌕ <input id="search" type="search" placeholder="ابحث عن أي كلمة داخل عَون..." aria-label="بحث شامل في جميع أقسام وخدمات عَون"></div><div id="siteSearchResults" class="site-search-results" hidden aria-live="polite"></div>
 <div class="cards" id="cards">
 <a class="service s-ai" data-category="ai" id="ai" data-words="المساعد الذكي اسأل سؤال جواب مساعد" href="#category-view"><div class="symbol">✧</div><h3>المساعد الذكي</h3><p>اسأل، افهم، وخلي المساعد يعينك توصل للمعلومة.</p><span class="go">←</span></a>
 <a class="service s-edu" data-category="education" id="education" data-words="التعليم المعرفة تعلم كتب دورات" href="#category-view"><div class="symbol">▱</div><h3>التعليم والمعرفة</h3><p>تعلّم، اكتشف، وطور معلوماتك خطوة بخطوة.</p><span class="go">←</span></a>
@@ -316,8 +332,17 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 <div class="tool-actions"><button class="tool-btn secondary" id="clearChecks">مسح القائمة</button></div>
 <div class="tool-result" id="checkList" aria-live="polite">قائمتك فارغة حالياً.</div><div class="tool-note">القائمة تنحفظ محلياً بهذا المتصفح فقط.</div></div>
 </div></div></section><section class="wrap trust" id="about"><div class="trust-item"><strong>من العراق… وللجميع</strong><p>فكرة عراقية بطموح واسع، تجمع المعرفة والخدمات بمكان واحد.</p></div><div class="trust-center">عَون .. خطوة نحو عراق أرقى</div><div class="trust-item"><strong>طموح يتطور باستمرار</strong><p>نضيف الخدمات تدريجياً ونتأكد من عملها قبل إعلانها للناس.</p></div></section>
+<section class="developer-view wrap" id="developerView" hidden>
+ <div class="developer-head"><button class="directory-back" id="developerBack" type="button">← رجوع</button><span class="province-kicker">صاحب الفكرة وصانع عَون</span><h2>مطور المنصة</h2><p>عَون فكرة عراقية تسعى تجمع المعرفة والخدمات بمكان واحد وتكبر بمساهمات أهلها.</p></div>
+ <article class="developer-profile"><div class="developer-avatar" aria-hidden="true">ع</div><h3>علي مصطفى عبدالله</h3><p class="developer-motto">من بلاد ما بين النهرين، وتحديداً عاصمة البلاد</p><div class="developer-facts"><span>العمر: ٢٠ سنة</span><span>الدراسة: المرحلة الإعدادية</span></div><p class="developer-contact-note">للتواصل أو للمساهمة بتطوير المنصة</p>
+ <div class="developer-contact-grid">
+ <a class="developer-contact whatsapp" href="https://wa.me/9647772299636" target="_blank" rel="noopener noreferrer" aria-label="التواصل عبر واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6a11.8 11.8 0 0 0 14-18.4ZM12 21a9 9 0 0 1-4.6-1.3l-.4-.2-3.5.9.9-3.4-.2-.4A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.6-.8-1.9-.9s-.5-.2-.7.2-.7.9-.9 1-.3.2-.6 0a7.4 7.4 0 0 1-2.2-1.4 8.3 8.3 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.6l.5-.6.2-.5c.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.3 3.3 0 0 0-1 2.5 5.7 5.7 0 0 0 1.2 3 13 13 0 0 0 5 4.4 5.5 5.5 0 0 0 3.4.8.8 0 0 0 .6-.6c.1-.3.4-1.2.4-1.4s-.2-.3-.4-.4Z"/></svg><span>واتساب</span><small>راسلني مباشرة</small></a>
+ <a class="developer-contact telegram" href="https://t.me/Q8AQ8A" target="_blank" rel="noopener noreferrer" aria-label="التواصل عبر تليغرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.2 18.4 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.8 13.5 2 12c-1-.3-1-1 .2-1.5L20.8 3c.9-.3 1.4.2.9 1.2Z"/></svg><span>تليغرام</span><small>@Q8AQ8A</small></a>
+ <a class="developer-contact facebook" href="https://www.facebook.com/share/1FRWihKmi5/" target="_blank" rel="noopener noreferrer" aria-label="زيارة صفحة فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.6V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.4v2H7.2V13H10v8h3.5Z"/></svg><span>فيسبوك</span><small>صفحة التواصل</small></a>
+ </div></article>
+</section>
 </main>
-<footer><div class="wrap foot"><span>© <span id="year"></span> منصة عَون — جميع الحقوق محفوظة</span><span>من العراق .. لكل الناس</span></div></footer>
+<footer><div class="wrap foot"><span>© <span id="year"></span> منصة عَون — جميع الحقوق محفوظة</span><span>من العراق .. لكل الناس</span><button type="button" class="developer-footer-link" id="developerNav">✦ مطور المنصة</button></div></footer>
 <script>(function(){
  const intro=document.getElementById('awonIntro');
  const enter=document.getElementById('awonIntroEnter');
@@ -346,7 +371,7 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 (function(){
  const byId=id=>document.getElementById(id);
  function showView(view){
-  const ids=['hero','iraqProvinces','services','category-view','working-tools','about','directoryView','provinceDetailView'];
+  const ids=['hero','iraqProvinces','services','category-view','working-tools','about','directoryView','provinceDetailView','developerView'];
   ids.forEach(id=>{const node=byId(id);if(node)node.hidden=true;});
   const type=view&&view.type||'home';
   const show=ids=>ids.forEach(id=>{const node=byId(id);if(node)node.hidden=false;});
@@ -354,6 +379,7 @@ body>header,body>main,body>footer{position:relative;z-index:1}
   else if(type==='category'){show(['category-view']);if(view.key==='tools')show(['working-tools']);}
   else if(type==='provinces')show(['iraqProvinces']);
   else if(type==='directory')show(['directoryView']);
+  else if(type==='developer')show(['developerView']);
   else if(type==='province')show(['provinceDetailView']);
   const target=type==='home'?byId('home'):type==='category'?byId('category-view'):type==='directory'?byId('directoryView'):type==='province'?byId('provinceDetailView'):byId('iraqProvinces');
   if(target&&target.scrollIntoView)target.scrollIntoView({behavior:'auto',block:'start'});
@@ -384,8 +410,49 @@ document.addEventListener('click',event=>{
 window.addEventListener('resize',()=>{
  if(window.innerWidth>700&&menu.classList.contains('open'))setMenuOpen(false);
 });
-const search=document.getElementById('search'),cards=[...document.querySelectorAll('.service')];function filterCards(){const q=search.value.trim().toLowerCase();cards.forEach(c=>c.hidden=!(c.innerText+' '+c.dataset.words).toLowerCase().includes(q))}search.addEventListener('input',filterCards);
-document.getElementById('heroSearch').addEventListener('submit',e=>{e.preventDefault();search.value=document.getElementById('heroQuery').value;filterCards();document.getElementById('services').scrollIntoView({behavior:'smooth'})});
+const search=document.getElementById('search'),cards=[...document.querySelectorAll('.service')],searchResults=document.getElementById('siteSearchResults');
+function normalizeSearchText(value){return String(value||'').toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();}
+function buildSiteSearchIndex(){
+ const items=[];
+ document.querySelectorAll('main h1,main h2,main h3,main h4,main p,main li,main button,main a,main .province-card,main .tool-note,main .directory-notice').forEach(node=>{
+  if(node.closest('#siteSearchResults'))return;
+  const text=(node.textContent||'').trim();if(text.length<3)return;
+  items.push({title:text.slice(0,150),text:text+' '+(node.getAttribute('aria-label')||'')+' '+(node.getAttribute('data-words')||''),url:node.tagName==='A'?node.href:'',type:'محتوى من الموقع',elementId:node.id||'',node});
+ });
+ cards.forEach(card=>items.push({title:card.querySelector('h3')?.textContent||'مجال',text:card.textContent+' '+card.dataset.words,type:'مجال',category:card.dataset.category}));
+ Object.entries(categoryInfo).forEach(([key,value])=>items.push({title:value[0],text:[value[0],value[1],...(value[2]||[])].join(' '),type:'مجال',category:key}));
+ Object.entries(activeCategoryServices).forEach(([key,list])=>(list||[]).forEach(item=>items.push({title:item.title,text:[item.title,item.desc,item.label,item.url].join(' '),type:'خدمة داخل مجال',category:key,url:item.url||''})));
+ if(typeof institutions!=='undefined')institutions.forEach(item=>items.push({title:item.n,text:[item.n,item.c,item.g,item.d,item.u,...(item.social||[]).flat()].join(' '),type:'جهة أو خدمة عراقية',url:item.u||''}));
+ if(typeof provinces!=='undefined')provinces.forEach(item=>items.push({title:item[0],text:item.join(' '),type:'محافظة عراقية',province:item[0],url:item[3]||''}));
+ return items;
+}
+const siteSearchIndex=buildSiteSearchIndex();
+function filterCards(){
+ const raw=search.value.trim(),q=normalizeSearchText(raw),terms=q.split(' ').filter(Boolean);
+ cards.forEach(card=>card.hidden=!!q);
+ searchResults.replaceChildren();
+ searchResults.hidden=!q;
+ if(!q)return;
+ const matches=siteSearchIndex.filter(item=>{const text=normalizeSearchText(item.text);return terms.every(term=>text.includes(term));}).slice(0,60);
+ const summary=document.createElement('div');summary.className='search-result-summary';summary.textContent=matches.length?'نتائج البحث: '+matches.length+' نتيجة':'ما لكينا نتائج مطابقة. جرّب كلمة ثانية أو اكتب جزءاً من الاسم.';searchResults.append(summary);
+ matches.forEach(item=>{
+  const row=document.createElement('article');row.className='site-search-result';
+  const heading=document.createElement('strong');heading.textContent=item.title;row.append(heading);
+  const source=document.createElement('small');source.textContent=item.type;row.append(source);
+  const excerpt=document.createElement('p');excerpt.textContent=(item.text||'').replace(/\s+/g,' ').slice(0,220);row.append(excerpt);
+  const action=document.createElement('button');action.type='button';action.className='search-result-action';action.textContent=item.url?'فتح الرابط':item.category?'فتح المجال':item.province?'عرض المحافظة':'عرض القسم';
+  action.addEventListener('click',()=>{
+   if(item.url){window.open(item.url,'_blank','noopener,noreferrer');return;}
+   if(item.category&&window.navigateAwon){window.navigateAwon({type:'category',key:item.category});return;}
+   if(item.province){window.navigateAwon&&window.navigateAwon({type:'provinces'});const card=[...document.querySelectorAll('.province-card')].find(el=>normalizeSearchText(el.textContent).includes(normalizeSearchText(item.province)));if(card)card.click();return;}
+   if(item.elementId){const node=document.getElementById(item.elementId);if(node){node.hidden=false;node.scrollIntoView({behavior:'smooth',block:'center'});return;}}
+   window.navigateAwon&&window.navigateAwon({type:'home'});
+  });
+  row.append(action);searchResults.append(row);
+ });
+}
+search.addEventListener('input',filterCards);
+document.getElementById('heroSearch').addEventListener('submit',e=>{e.preventDefault();search.value=document.getElementById('heroQuery').value;filterCards();document.getElementById('services').scrollIntoView({behavior:'smooth'});search.focus({preventScroll:true});});
 const categoryInfo={
 ai:['المساعد الذكي','روابط مساعدة جاهزة للاستخدام، مع توضيح أن المساعد المباشر داخل موقع عَون يحتاج ربطاً تقنياً إضافياً.',['فتح مساعد محادثة','شرح وتبسيط','كتابة وصياغة']],
 education:['التعليم والمعرفة','مساحة للتعلم والمهارات والمصادر التعليمية.',['مكتبة تعليمية','اختبارات تفاعلية','تعلم المهارات']],
@@ -865,7 +932,8 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
  render();
  const hero=document.querySelector(".hero"),provinceSection=document.getElementById("iraqProvinces"),directory=document.getElementById("directoryView"),provinceDetail=document.getElementById("provinceDetailView"),provinceInfo=document.getElementById("provinceInfo");
  const servicesSection=document.getElementById("services");
- const landing=[hero,provinceSection,servicesSection,homeView,categoryView,toolLab,trust,directory,provinceDetail];
+ const developerView=document.getElementById("developerView");
+ const landing=[hero,provinceSection,servicesSection,homeView,categoryView,toolLab,trust,directory,provinceDetail,developerView];
  function renderAwonView(view){
   view=view&&typeof view==="object"?view:{type:"home"};
   landing.forEach(el=>{if(el)el.hidden=true;});
@@ -884,6 +952,8 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
   }else if(view.type==="provinces"){
    if(provinceSection)provinceSection.hidden=false;
    if(provinceInfo&&provinceSection&&provinceInfo.parentElement!==provinceSection)provinceSection.append(provinceInfo);
+  }else if(view.type==="developer"){
+   if(developerView)developerView.hidden=false;
   }else if(view.type==="province"){
    if(provinceDetail)provinceDetail.hidden=false;
    const detailContent=document.getElementById("provinceDetailContent");
@@ -891,7 +961,7 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
   }
   if(typeof setMenuOpen==="function")setMenuOpen(false);
   document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("active",view.type==="directory"?a.id==="institutionsNav":view.type==="home"?a.getAttribute("href")==="#home":a.getAttribute("href")==="#"+view.key));
-  const target=view.type==="home"?document.getElementById("home"):view.type==="category"?categoryView:view.type==="directory"?directory:view.type==="province"?provinceDetail:provinceSection;
+  const target=view.type==="home"?document.getElementById("home"):view.type==="category"?categoryView:view.type==="directory"?directory:view.type==="developer"?developerView:view.type==="province"?provinceDetail:provinceSection;
   if(target&&target.scrollIntoView)target.scrollIntoView({behavior:"auto",block:"start"});
  }
  function navigateAwon(view){history.pushState({awonApp:true,view},"");renderAwonView(view);}
@@ -901,6 +971,8 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
  window.addEventListener("popstate",e=>renderAwonView(e.state&&e.state.awonApp?e.state.view:{type:"home"}));
  document.getElementById("institutionsNav").addEventListener("click",e=>{e.preventDefault();navigateAwon({type:"directory"});});
  document.getElementById("directoryBack").addEventListener("click",goBackAwon);
+ document.getElementById("developerNav").addEventListener("click",()=>navigateAwon({type:"developer"}));
+ document.getElementById("developerBack").addEventListener("click",goBackAwon);
  document.getElementById("provinceDetailBack").addEventListener("click",goBackAwon);
  document.querySelector(".brand").addEventListener("click",e=>{e.preventDefault();navigateAwon({type:"home"});});
 })();
