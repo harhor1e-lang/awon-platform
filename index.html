@@ -938,10 +938,21 @@ function openCategory(key){
   ['112','رقم الطوارئ الأوروبي','مجاني للوصول إلى الشرطة والإسعاف والإطفاء في دول الاتحاد الأوروبي.','دولي','#4b9cdb','https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_en.htm'],
   ['999 / 112','طوارئ المملكة المتحدة','الشرطة أو الإسعاف أو الإطفاء داخل المملكة المتحدة.','دولي','#4b9cdb','https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers'],
   ['000','Triple Zero – أستراليا','رقم الطوارئ الرئيسي في أستراليا.','دولي','#4b9cdb','https://www.acma.gov.au/emergency-calls'],
-  ['911','الطوارئ – الولايات المتحدة وكندا','رقم الطوارئ العام في الولايات المتحدة وكندا.','دولي','#4b9cdb','https://travel.state.gov/content/dam/students-abroad/pdfs/911_ABROAD.pdf']
+  ['911','الطوارئ – الولايات المتحدة وكندا','رقم الطوارئ العام في الولايات المتحدة وكندا.','دولي','#4b9cdb','https://travel.state.gov/content/dam/students-abroad/pdfs/911_ABROAD.pdf'],
+  ['911','الطوارئ الموحدة – السعودية','تعمل في مناطق محددة (مكة والمدينة والرياض والشرقية)؛ خارجها استخدم رقم الخدمة المحلي المنشور.','دولي','#4b9cdb','https://my.gov.sa/ar/emergency-contact'],
+  ['999','الشرطة – السعودية','رقم الشرطة في المملكة العربية السعودية.','دولي','#4b9cdb','https://my.gov.sa/ar/emergency-contact'],
+  ['997','الإسعاف – السعودية','رقم الإسعاف في المملكة العربية السعودية.','دولي','#4b9cdb','https://my.gov.sa/ar/emergency-contact'],
+  ['998','الدفاع المدني – السعودية','رقم الدفاع المدني في المملكة العربية السعودية.','دولي','#4b9cdb','https://my.gov.sa/ar/emergency-contact'],
+  ['937','استشارات وزارة الصحة – السعودية','خط الاستشارات الصحية المنشور على البوابة الوطنية السعودية.','دولي','#32b98a','https://my.gov.sa/ar/emergency-contact'],
+  ['116111','خط مساندة الطفل – السعودية','خط مساندة الطفل؛ تحقق من أوقات الخدمة في المصدر الرسمي.','دولي','#bd65b7','https://apd.gov.sa/web/content/84573'],
+  ['999','الشرطة – الإمارات','رقم الشرطة للطوارئ داخل الإمارات.','دولي','#4b9cdb','https://u.ae/en/information-and-services/justice-safety-and-the-law/handling-emergencies'],
+  ['998','الإسعاف – الإمارات','رقم الإسعاف داخل الإمارات.','دولي','#32b98a','https://u.ae/en/information-and-services/justice-safety-and-the-law/handling-emergencies'],
+  ['997','الدفاع المدني – الإمارات','رقم الإطفاء والدفاع المدني داخل الإمارات.','دولي','#f07832','https://u.ae/en/information-and-services/justice-safety-and-the-law/handling-emergencies'],
+  ['996','خفر السواحل – الإمارات','رقم خفر السواحل في الإمارات.','دولي','#4b9cdb','https://u.ae/en/information-and-services/justice-safety-and-the-law/handling-emergencies'],
+  ['991','طوارئ الكهرباء – الإمارات','بلاغات انقطاع أو طوارئ الكهرباء وفق البوابة الحكومية.','دولي','#d6a52e','https://u.ae/en/information-and-services/justice-safety-and-the-law/handling-emergencies']
   ];
   const box=document.createElement('div');box.className='hotline-directory';
-  const alert=document.createElement('p');alert.className='hotline-safety';alert.textContent='للطوارئ داخل العراق: 911. لا تتصل للتجربة؛ لا تترك البلاغات العاجلة لرقم دوام أو جهة غير مناسبة. الأرقام التخصصية قد تتغير، راجع المصدر الرسمي.';
+  const alert=document.createElement('p');alert.className='hotline-safety';alert.textContent='للطوارئ داخل العراق: 911. الأرقام الدولية تعمل داخل بلدها أو منطقتها فقط؛ لا تفترض أن 911 أو 112 يعمل بكل دولة. لا تتصل للتجربة، وراجع المصدر الرسمي قبل السفر.';
   box.append(alert);
   const searchBox=document.createElement('input');searchBox.type='search';searchBox.className='hotline-search';searchBox.placeholder='ابحث بالرقم أو اسم الجهة أو نوع الخدمة';searchBox.setAttribute('aria-label','البحث في دليل الأرقام');
   box.append(searchBox);
