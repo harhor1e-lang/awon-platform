@@ -297,6 +297,12 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 .subservice-photo.photo-fallback{background:linear-gradient(135deg,#173b61,#07172c)}
 .subservice-photo.photo-fallback:after{content:"صورة القسم";position:absolute;inset:0;display:grid;place-items:center;color:#f4c65e;font:600 13px "Tajawal",sans-serif}
 @media(max-width:700px){.subservice-photo{height:100px}.subservice:hover .subservice-photo img{transform:none}}
+</style><style id="awon-hotline-directory-css">
+.service.s-emergency{background-color:#102b43;border-color:#ff8c6b55}.service.s-emergency .symbol{color:#ffb18a;background:linear-gradient(145deg,#4b2637,#132d4a);box-shadow:0 0 18px #ff795322}
+.hotline-directory{grid-column:1/-1;min-width:0}.hotline-safety{padding:13px 16px;border:1px solid #ff777755;border-right:4px solid #ef5668;border-radius:14px;background:#491b2a66;color:#ffe3e8;font-size:12px;line-height:2}.hotline-search{display:block;width:100%;margin:14px 0;padding:13px 15px;border:1px solid #73dfe055;border-radius:14px;background:#071a30;color:#fff;font:inherit;font-size:13px;outline:none}.hotline-search:focus{border-color:#73dfe0;box-shadow:0 0 0 3px #73dfe01a}
+.hotline-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.hotline-tab{border:1px solid #6edee044;border-radius:999px;padding:9px 14px;background:#0c2440;color:#d8eaf7;font:inherit;font-size:11px;cursor:pointer}.hotline-tab[aria-pressed=true]{background:linear-gradient(120deg,#d9fff4,#82e7dc);border-color:#82e7dc;color:#07182b;font-weight:800}
+.hotline-count{color:#9ec7dd;font-size:11px;margin:8px 0}.hotline-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hotline-card{min-width:0;padding:17px;border:1px solid color-mix(in srgb,var(--hotline-color),transparent 48%);border-top:3px solid var(--hotline-color);border-radius:17px;background:linear-gradient(150deg,#102844,#07172c);box-shadow:0 8px 24px #0003}.hotline-number{display:block;color:var(--hotline-color);font-size:clamp(22px,4vw,32px);font-weight:900;overflow-wrap:anywhere}.hotline-card h3{color:#fff0c2;font-size:13px;line-height:1.8;margin:7px 0}.hotline-card p{color:#c8d9e9;font-size:11px;line-height:1.9;margin:0 0 13px}.hotline-actions{display:flex;gap:8px;flex-wrap:wrap}.hotline-call,.hotline-source{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border-radius:10px;font-size:11px;font-weight:800;text-decoration:none}.hotline-call{background:var(--hotline-color);color:#061326}.hotline-source{border:1px solid #ffffff25;color:#cde5f7;background:#ffffff06}.hotline-source-note{margin:18px 0;padding:12px;border:1px solid #75e0d522;border-radius:13px;color:#bcd3e5;font-size:11px;line-height:1.9}.hotline-source-note a{color:#80e6dc}.hotline-empty{grid-column:1/-1;color:#f3d58b;text-align:center;padding:22px}
+@media(max-width:900px){.hotline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.hotline-grid{grid-template-columns:1fr}.hotline-card{padding:15px}.hotline-tabs{gap:6px}.hotline-tab{padding:8px 11px}}@media(prefers-reduced-motion:reduce){.hotline-card{transition:none}}
 </style><style>
 .site-search-results{max-width:850px;margin:-8px auto 28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .site-search-results[hidden]{display:none}.search-result-summary{grid-column:1/-1;color:#f5d88c;font-size:12px;padding:8px 3px}
@@ -551,6 +557,7 @@ footer{border-top-color:#75f0e01d;background:linear-gradient(180deg,transparent,
 <a class="service s-work" data-category="work" id="work" data-words="العمل الفرص وظائف تدريب مهارات" href="#category-view"><div class="symbol">▣</div><h3>العمل والفرص</h3><p>اكتشف فرص التدريب والعمل وطوّر مهاراتك.</p><span class="go">←</span></a>
 <a class="service s-tools" data-category="tools" id="tools" data-words="أدوات ذكية انتاجية ملفات pdf تحويل" href="#category-view"><div class="symbol">⚙</div><h3>أدوات ذكية وإنتاجية</h3><p>أنجز شغلك الرقمي بوقت أقل وخطوات أوضح.</p><span class="go">←</span></a>
 <a class="service s-community" data-category="community" id="community" data-words="المجتمع التعاون مبادرات تطوع شارك" href="#category-view"><div class="symbol">♧</div><h3>المجتمع والتعاون</h3><p>شارك، تواصل، وساهم بمبادرات تفيد الناس.</p><span class="go">←</span></a>
+<a class="service s-emergency" data-category="numbers" id="iraqNumbers" data-words="911 ارقام الطوارئ العراق الدفاع المدني الاسعاف الصحة الشرطة الامن الوطني مكافحة الارهاب خطوط دولية" href="#category-view"><div class="symbol">☎</div><h3>أرقام العراق والعالم</h3><p>دليل الأرقام العامة والطوارئ، مرتب حسب نوع الخدمة مع اتصال مباشر.</p><span class="go">←</span></a>
 <a class="service s-health" data-category="health" id="wellbeing" data-words="الصحة التوعية السلامة صحة عامة مصادر موثوقة" href="#category-view"><div class="symbol">✚</div><h3>الصحة والتوعية</h3><p>معلومات توعوية وروابط الجهات الصحية الرسمية.</p><span class="go">←</span></a>
 <a class="service s-finance" data-category="finance" id="money" data-words="المال والاقتصاد ميزانية ادخار مشاريع صغيرة" href="#category-view"><div class="symbol">◈</div><h3>المال والاقتصاد</h3><p>ثقافة مالية مبسطة وأدوات لتنظيم المصروف والمشاريع.</p><span class="go">←</span></a>
 <a class="service s-tech" data-category="technology" id="technology" data-words="التقنية والابتكار برمجة ذكاء اصطناعي تعلم رقمي" href="#category-view"><div class="symbol">⌘</div><h3>التقنية والابتكار</h3><p>تعرف على التقنية والبرمجة وأفكار المستقبل.</p><span class="go">←</span></a>
@@ -773,6 +780,7 @@ work:['العمل والفرص','فرص العمل والتدريب وتطوير
 tools:['الأدوات الذكية والإنتاجية','أدوات عملية تشتغل داخل جهازك. اختار الأداة اللي تحتاجها. ',[]],
 community:['المجتمع والتعاون','مساحة للمبادرات والتطوع والمشاركة المجتمعية.',['فرص التطوع','المبادرات المحلية','شارك بفكرة']],
 health:['الصحة والتوعية','معلومات توعوية عامة ومصادر صحية موثوقة، وليست بديلاً عن الطبيب.',['التوعية الصحية','دليل المؤسسات الصحية','الإسعافات الأولية']],
+numbers:['أرقام العراق والعالم','أرقام استجابة وخطوط خدمات منشورة رسمياً؛ للطوارئ داخل العراق اتصل بـ911.',['طوارئ العراق','أمن ودفاع عام','الصحة والدعم','الخدمات الحكومية','أرقام دولية']],
 finance:['المال والاقتصاد','أدوات ومعلومات تساعد على فهم المصروف والتخطيط المالي.',['تنظيم الميزانية','الثقافة المالية','حاسبة النسب']],
 technology:['التقنية والابتكار','تعلم التقنية بأمان واكتشف الأدوات الرقمية.',['تعلم البرمجة','الأمان الرقمي','أدوات المطور']],
 culture:['الثقافة والإعلام','نافذة على المعرفة والثقافة والهوية العراقية.',['الثقافة العراقية','القراءة والمعرفة','الإعلام والتحقق']],
@@ -806,6 +814,7 @@ community:[
 {title:'اكتشف مبادرات محلية',desc:'ابحث عن المؤسسات والجهات العامة حسب الاسم في دليل عَون.',action:'directory',label:'استكشف الدليل'},
 {title:'جهّز مبادرتك',target:'quickNote',desc:'اكتب الفكرة والهدف والفئة المستفيدة والخطوات الأولية في ملاحظاتك.',action:'tools',label:'افتح أدوات التخطيط'}
 ],
+numbers:[],
 health:[
 {title:'وزارة الصحة العراقية',desc:'المصدر الرسمي للأخبار والتوعية والمعلومات الصحية العامة.',url:'https://moh.gov.iq/',label:'زيارة الوزارة'},
 {title:'الهلال الأحمر العراقي',desc:'التوعية الصحية والإغاثة والمبادرات المجتمعية.',url:'https://ircs.org.iq/en/home/',label:'زيارة الجمعية'},
@@ -899,6 +908,47 @@ function openCategory(key){
  if(toolLab.parentElement===categoryContent){document.querySelector('main').insertBefore(toolLab,trust);toolLab.hidden=true;}
  document.getElementById('categoryTitle').textContent=d[0];document.getElementById('categoryDescription').textContent=d[1];categoryContent.textContent='';
  if(key==='tools'){toolLab.hidden=false;categoryContent.append(toolLab)}
+ else if(key==='numbers'){
+  const data=[
+  ['911','الاستجابة الطارئة الموحدة','كل أنواع الطوارئ داخل العراق، 24 ساعة.','طوارئ','#e34d5b','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['104','شرطة النجدة','بلاغات الأمن والسلامة؛ رقم ضمن منظومة 911.','طوارئ','#e34d5b','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['115','الدفاع المدني والإطفاء','حرائق، إنقاذ وحوادث؛ ابتعد عن مصدر الخطر.','طوارئ','#f07832','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['122','الإسعاف الفوري','حالات طبية طارئة؛ وضّح موقعك وعدد المصابين.','صحة','#32b98a','https://www.gov.uk/foreign-travel-advice/iraq/getting-help'],
+  ['130','عمليات وزارة الداخلية','بلاغات أمنية عاجلة؛ منشور في دليل 911.','أمن ودفاع','#557ee8','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['131','جهاز الأمن الوطني','خط بلاغات عام منشور للأمن الوطني والجرائم المنظمة والابتزاز الإلكتروني.','أمن ودفاع','#557ee8','https://ur.gov.iq/index/hot-line/'],
+  ['400','جهاز المخابرات الوطني','بلاغات معلوماتية عن تهديدات/عمليات إرهابية حسب بوابة أور.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/hot-line/'],
+  ['138','استخبارات وأمن وزارة الدفاع','خط عام منشور للبلاغ عن الإرهاب والخطف والابتزاز؛ ليس اتصالاً بوحدة عسكرية.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/hot-line/'],
+  ['139','حماية الأسرة والطفل','بلاغات الإساءة والعنف وما يهدد سلامة الطفل والأسرة.','حماية ودعم','#bd65b7','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['497','الشرطة المجتمعية','دعم واستجابة للقضايا الاجتماعية والأمنية.','حماية ودعم','#bd65b7','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['154','هيئة النزاهة الاتحادية','بلاغات الفساد المالي والإداري؛ راجع ساعات الاستقبال الرسمية.','حكومي','#b58a35','https://ur.gov.iq/index/hot-line/'],
+  ['5256','التدقيق والرقابة – شكاوى','بلاغات مخالفات القوانين والأنظمة حسب بوابة أور.','حكومي','#b58a35','https://ur.gov.iq/index/hot-line/'],
+  ['5608','وزارة الكهرباء','استفسارات وشكاوى قطاع الكهرباء.','خدمات','#d6a52e','https://ur.gov.iq/index/hot-line/'],
+  ['177','هيئة الإعلام والاتصالات','شكاوى الهاتف النقال.','خدمات','#d6a52e','https://ur.gov.iq/index/hot-line/'],
+  ['5555','صوت المستهلك الإعلامي','شكاوى البرامج والمواد الإعلامية.','خدمات','#d6a52e','https://ur.gov.iq/index/hot-line/'],
+  ['5619','وزارة البيئة','استفسار عن شكاوى المواطنين البيئية.','خدمات','#42a879','https://ur.gov.iq/index/hot-line/'],
+  ['5628','أمانة بغداد','استفسارات وشكاوى بلدية بغداد؛ ساعات الدوام في المصدر.','خدمات','#42a879','https://ur.gov.iq/index/hot-line/'],
+  ['5635','محافظة بغداد','استفسارات وشكاوى المحافظة.','خدمات','#42a879','https://ur.gov.iq/index/hot-line/'],
+  ['1018','وزارة العمل – الحماية الاجتماعية','استفسار أو متابعة طلبات الحماية الاجتماعية.','حكومي','#b58a35','https://ur.gov.iq/index/hot-line/'],
+  ['5511','الخطوط الجوية العراقية','خدمة العملاء وفق ساعات الاستقبال المنشورة.','خدمات','#42a879','https://ur.gov.iq/index/hot-line/'],
+  ['40','استشارة صحية هاتفية – بغداد','وردت في تقرير وزارة الصحة 2025 كخدمة لبغداد؛ تحقق من استمرارها. ليست رقم الإسعاف.','صحة','#32b98a','https://moh.gov.iq/'],
+  ['112','رقم الطوارئ الأوروبي','مجاني للوصول إلى الشرطة والإسعاف والإطفاء في دول الاتحاد الأوروبي.','دولي','#4b9cdb','https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_en.htm'],
+  ['999 / 112','طوارئ المملكة المتحدة','الشرطة أو الإسعاف أو الإطفاء داخل المملكة المتحدة.','دولي','#4b9cdb','https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers'],
+  ['000','Triple Zero – أستراليا','رقم الطوارئ الرئيسي في أستراليا.','دولي','#4b9cdb','https://www.acma.gov.au/emergency-calls'],
+  ['911','الطوارئ – الولايات المتحدة وكندا','رقم الطوارئ العام في الولايات المتحدة وكندا.','دولي','#4b9cdb','https://travel.state.gov/content/dam/students-abroad/pdfs/911_ABROAD.pdf']
+  ];
+  const box=document.createElement('div');box.className='hotline-directory';
+  const alert=document.createElement('p');alert.className='hotline-safety';alert.textContent='للطوارئ داخل العراق: 911. لا تتصل للتجربة؛ لا تترك البلاغات العاجلة لرقم دوام أو جهة غير مناسبة. الأرقام التخصصية قد تتغير، راجع المصدر الرسمي.';
+  box.append(alert);
+  const searchBox=document.createElement('input');searchBox.type='search';searchBox.className='hotline-search';searchBox.placeholder='ابحث بالرقم أو اسم الجهة أو نوع الخدمة';searchBox.setAttribute('aria-label','البحث في دليل الأرقام');
+  box.append(searchBox);
+  const tabs=document.createElement('div');tabs.className='hotline-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','تصنيف الأرقام');
+  const filters=['الكل','طوارئ','أمن ودفاع','صحة','حماية ودعم','حكومي','خدمات','دولي'];let selected='الكل';
+  const grid=document.createElement('div');grid.className='hotline-grid';const count=document.createElement('p');count.className='hotline-count';
+  function draw(){const term=searchBox.value.trim().toLocaleLowerCase('ar');const list=data.filter(x=>(selected==='الكل'||x[3]===selected)&&(!term||x.slice(0,4).join(' ').toLocaleLowerCase('ar').includes(term)));grid.replaceChildren();list.forEach(x=>{const card=document.createElement('article');card.className='hotline-card';card.style.setProperty('--hotline-color',x[4]);const num=document.createElement('strong');num.className='hotline-number';num.textContent=x[0];const title=document.createElement('h3');title.textContent=x[1];const desc=document.createElement('p');desc.textContent=x[2];const actions=document.createElement('div');actions.className='hotline-actions';const call=document.createElement('a');call.className='hotline-call';call.href='tel:'+x[0].replace(/[^0-9+]/g,'');call.textContent='اتصال';const source=document.createElement('a');source.className='hotline-source';source.href=x[5];source.target='_blank';source.rel='noopener noreferrer';source.textContent='المصدر ↗';actions.append(call,source);card.append(num,title,desc,actions);grid.append(card);});count.textContent='عدد النتائج: '+list.length;if(!list.length){const empty=document.createElement('p');empty.className='hotline-empty';empty.textContent='ماكو نتيجة؛ جرّب كلمة ثانية.';grid.append(empty);}}
+  filters.forEach(label=>{const b=document.createElement('button');b.type='button';b.className='hotline-tab';b.textContent=label;b.setAttribute('aria-pressed',String(label===selected));b.addEventListener('click',()=>{selected=label;tabs.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));draw();});tabs.append(b);});
+  searchBox.addEventListener('input',draw);box.append(tabs,count,grid);
+  const sourceNote=document.createElement('p');sourceNote.className='hotline-source-note';sourceNote.textContent='المصدر العراقي المرجعي: بوابة أور الحكومية – دليل الخطوط الساخنة. ساعات الدوام تختلف حسب الجهة.';const official=document.createElement('a');official.href='https://ur.gov.iq/index/hot-line/';official.target='_blank';official.rel='noopener noreferrer';official.textContent='فتح الدليل الرسمي ↗';sourceNote.append(document.createTextNode(' '),official);box.append(sourceNote);categoryContent.append(box);draw();
+ }
  else{
   if(toolLab.parentElement===categoryContent){document.querySelector('main').insertBefore(toolLab,trust);toolLab.hidden=true;}
   if(key==='citizen'){
