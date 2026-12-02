@@ -175,19 +175,42 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.orbit,.logo-core,.province-card:before{animation:none!important}}
 
 /* Lightweight independent opening screen */
-.awon-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#12345a 0%,#071a34 48%,#030c1b 100%);opacity:1;visibility:visible;transition:opacity .32s ease,visibility .32s ease}
+.awon-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 43%,#153b63 0%,#0a2342 34%,#06152d 67%,#020916 100%);opacity:1;visibility:visible;transition:opacity .38s ease,visibility .38s ease}
+.awon-intro:before,.awon-intro:after{content:"";position:absolute;pointer-events:none;border:1px solid #f4c65e18;border-radius:50%;width:min(78vw,560px);aspect-ratio:1;box-shadow:0 0 70px #55e3f00a,inset 0 0 70px #55e3f008}
+.awon-intro:after{width:min(100vw,720px);border-color:#55e3f012}
 .awon-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-.awon-intro-inner{width:min(420px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:13px}
-.awon-intro-mark{width:82px;height:82px;display:grid;place-items:center;border:1px solid #f4c65e99;border-radius:26px 26px 26px 8px;color:var(--gold2);font:700 54px/1 "Aref Ruqaa",serif;box-shadow:0 0 0 7px #f4c65e0c,0 0 34px #55e3f022,inset 0 0 22px #f4c65e12}
-.awon-intro-title{margin:0;color:#fff;font:700 39px/1.25 "Aref Ruqaa",serif}
-.awon-intro-tagline{margin:0;color:#c9d8e9;font:500 14px/1.8 "Tajawal",sans-serif}
-.awon-intro-enter{margin-top:9px;padding:10px 25px;border:1px solid #f4c65e99;border-radius:999px;background:linear-gradient(120deg,#f4c65e,#ffe29a);color:#07172d;font:700 14px "Tajawal",sans-serif;cursor:pointer;box-shadow:0 7px 24px #f4c65e22}
+.awon-intro-inner{position:relative;z-index:1;width:min(440px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;animation:awonIntroRise .65s cubic-bezier(.2,.8,.2,1) both}
+.awon-intro-kicker{padding:6px 13px;border:1px solid #f4c65e45;border-radius:999px;background:#ffffff08;color:#f7d98e;font:600 11px "IBM Plex Sans Arabic",sans-serif;letter-spacing:.4px}
+.awon-intro-emblem{position:relative;width:112px;height:112px;display:grid;place-items:center;margin:10px 0 2px}
+.awon-intro-emblem:before,.awon-intro-emblem:after{content:"";position:absolute;inset:0;border:1px solid #f4c65e80;border-radius:50%;box-shadow:0 0 28px #f4c65e18;animation:awonIntroSpin 14s linear infinite}
+.awon-intro-emblem:after{inset:9px;border-color:#55e3f077;border-style:dashed;animation-direction:reverse;animation-duration:22s}
+.awon-intro-mark{position:relative;z-index:1;width:76px;height:76px;display:grid;place-items:center;border:1px solid #f4c65e99;border-radius:25px 25px 25px 8px;background:linear-gradient(145deg,#163c61,#071a32);color:var(--gold2);font:700 51px/1 "Aref Ruqaa",serif;box-shadow:0 0 0 7px #f4c65e0c,0 0 38px #55e3f033,inset 0 0 22px #f4c65e18}
+.awon-intro-title{margin:0;color:#fff;font:700 46px/1.2 "Aref Ruqaa",serif;text-shadow:0 4px 24px #55e3f033}
+.awon-intro-tagline{margin:0;color:#e0e9f5;font:600 15px/1.9 "Tajawal",sans-serif}
+.awon-intro-detail{margin:0;color:#a9bfd8;font:400 12px/1.8 "Tajawal",sans-serif}
+.awon-intro-enter{position:relative;margin-top:10px;min-width:158px;padding:11px 27px;border:1px solid #ffe29a;border-radius:999px;background:linear-gradient(115deg,#e9b94f,#ffe6a7);color:#07172d;font:800 14px "Tajawal",sans-serif;cursor:pointer;box-shadow:0 8px 28px #f4c65e30, inset 0 1px #fff9;transition:transform .2s ease,box-shadow .2s ease}
+.awon-intro-enter:hover{transform:translateY(-2px);box-shadow:0 12px 32px #f4c65e45}
 .awon-intro-enter:focus-visible{outline:3px solid #55e3f0;outline-offset:4px}
-@media(prefers-reduced-motion:reduce){.awon-intro{transition:none}}
+.awon-intro-foot{margin-top:8px;color:#7893b3;font:500 10px "Tajawal",sans-serif;letter-spacing:.3px}
+.awon-intro-progress{position:absolute;bottom:0;right:0;height:2px;width:100%;background:#ffffff12;overflow:hidden}
+.awon-intro-progress:after{content:"";display:block;height:100%;width:100%;background:linear-gradient(90deg,#55e3f0,#f4c65e);transform-origin:right;animation:awonIntroProgress 1.65s linear forwards}
+@keyframes awonIntroRise{from{opacity:0;transform:translateY(13px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes awonIntroSpin{to{transform:rotate(360deg)}}
+@keyframes awonIntroProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.awon-intro,.awon-intro-inner{transition:none;animation:none}.awon-intro-emblem:before,.awon-intro-emblem:after,.awon-intro-progress:after{animation:none}}
 </style></head>
 <body>
 <div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
- <div class="awon-intro-inner"><div class="awon-intro-mark" aria-hidden="true">ع</div><h1 class="awon-intro-title">عَون</h1><p class="awon-intro-tagline">منصة عراقية تجمعنا… وتسهّل طريقك</p><button class="awon-intro-enter" id="awonIntroEnter" type="button">ابدأ الاستخدام</button></div>
+ <div class="awon-intro-inner">
+  <span class="awon-intro-kicker">منصة عراقية… بطموح المستقبل</span>
+  <div class="awon-intro-emblem"><div class="awon-intro-mark" aria-hidden="true">ع</div></div>
+  <h1 class="awon-intro-title">عَون</h1>
+  <p class="awon-intro-tagline">كل ما تحتاجه… أقرب وأسهل</p>
+  <p class="awon-intro-detail">معرفة • خدمات • فرص • أدوات رقمية</p>
+  <button class="awon-intro-enter" id="awonIntroEnter" type="button">ابدأ رحلتك <span aria-hidden="true">←</span></button>
+  <span class="awon-intro-foot">معاً نفتح أبواب الإمكانيات</span>
+ </div>
+ <div class="awon-intro-progress" aria-hidden="true"></div>
 </div>
 <canvas id="awonScene" aria-hidden="true"></canvas>
 <header class="topbar"><div class="wrap nav">
@@ -295,7 +318,7 @@ body>header,body>main,body>footer{position:relative;z-index:1}
   window.setTimeout(()=>{intro.hidden=true;intro.setAttribute('aria-hidden','true');},360);
  }
  enter.addEventListener('click',closeIntro);
- window.setTimeout(closeIntro,1150);
+ window.setTimeout(closeIntro,1650);
 })();
 
 const menu=document.getElementById('menu'),menuBtn=document.getElementById('menuBtn');menuBtn.addEventListener('click',()=>menu.classList.toggle('open'));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
