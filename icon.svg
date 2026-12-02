@@ -1,26 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="عَون">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102f60"/><stop offset=".52" stop-color="#06152f"/><stop offset="1" stop-color="#020817"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff4c7"/><stop offset=".35" stop-color="#f5cf72"/><stop offset=".72" stop-color="#d99a32"/><stop offset="1" stop-color="#fff0b0"/></linearGradient>
- <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#57e6ff"/><stop offset="1" stop-color="#0879d7"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#0879d7" stop-opacity=".34"/><stop offset="1" stop-color="#0879d7" stop-opacity="0"/></radialGradient>
- <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <clipPath id="clip"><rect x="10" y="10" width="492" height="492" rx="108"/></clipPath>
+<linearGradient id="n" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#092653"/><stop offset=".6" stop-color="#06142e"/><stop offset="1" stop-color="#020918"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff6ce"/><stop offset=".3" stop-color="#f4ce70"/><stop offset=".7" stop-color="#d9952b"/><stop offset="1" stop-color="#fff0ad"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7bf2ff"/><stop offset=".5" stop-color="#168fe1"/><stop offset="1" stop-color="#0752b4"/></linearGradient>
+<radialGradient id="r"><stop stop-color="#1474cb" stop-opacity=".5"/><stop offset="1" stop-color="#1474cb" stop-opacity="0"/></radialGradient>
+<filter id="d" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="q"><rect x="8" y="8" width="496" height="496" rx="94"/></clipPath>
 </defs>
-<g clip-path="url(#clip)">
- <rect width="512" height="512" fill="url(#bg)"/>
- <circle cx="256" cy="218" r="220" fill="url(#glow)"/>
- <circle cx="256" cy="235" r="184" fill="none" stroke="#1b75c5" stroke-opacity=".22" stroke-width="2"/>
- <path d="M58 316 C20 198 99 72 229 47 C350 23 455 103 466 213" fill="none" stroke="url(#cyan)" stroke-width="5" stroke-linecap="round" opacity=".78"/>
- <path d="M53 330 C97 456 248 493 365 432 C425 401 460 350 470 293" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round" opacity=".95"/>
- <path d="M256 82 C277 82 294 99 294 120 C294 141 277 158 256 158 C235 158 218 141 218 120 C218 99 235 82 256 82Z" fill="url(#gold)" filter="url(#shadow)"/>
- <path d="M256 177 C221 177 191 194 173 221 C153 251 160 281 185 297 C208 312 232 299 256 276 C280 299 304 312 327 297 C352 281 359 251 339 221 C321 194 291 177 256 177Z" fill="url(#gold)" filter="url(#shadow)"/>
- <path d="M180 229 C143 222 111 237 91 266 M332 229 C369 222 401 237 421 266" fill="none" stroke="url(#cyan)" stroke-width="9" stroke-linecap="round"/>
- <path d="M117 337 Q256 375 395 337" fill="none" stroke="#4bdcff" stroke-opacity=".42" stroke-width="3"/>
- <text x="256" y="407" text-anchor="middle" direction="rtl" font-family="Noto Kufi Arabic, Noto Sans Arabic, Arial, sans-serif" font-size="91" font-weight="800" fill="url(#gold)" stroke="#80551c" stroke-width="1.4" paint-order="stroke" filter="url(#shadow)">عَون</text>
- <path d="M160 439 H352" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" opacity=".85"/>
- <circle cx="145" cy="439" r="4" fill="#54dfff"/><circle cx="367" cy="439" r="4" fill="#54dfff"/>
-</g>
-<rect x="12" y="12" width="488" height="488" rx="106" fill="none" stroke="url(#gold)" stroke-width="5"/>
-</svg>
+<g clip-path="url(#q)"><rect width="512" height="512" fill="url(#n)"/><circle cx="256" cy="225" r="230" fill="url(#r)"/>
+<path d="M170 62l25-10 18 10 13-12 24 5 13 18 21 3 7 17 22 7-4 20 14 12-8 21 13 15-11 17 9 17-14 17-5 23-20 7-10 19-23-2-16 17-18-9-18 11-16-9-17 7-12-17-20-3-5-19-18-10 6-20-13-14 10-18-4-20 14-12-1-20 18-10 7-20 19-4 9-19Z" fill="#0c3970" fill-opacity=".52" stroke="url(#c)" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M48 302C76 406 160 457 258 458c86 1 160-41 199-111" fill="none" stroke="url(#g)" stroke-width="13" stroke-linecap="round" filter="url(#d)"/><path d="M54 307C91 390 165 433 257 434c77 0 143-34 182-91" fill="none" stroke="url(#c)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="256" cy="116" r="27" fill="url(#g)" filter="url(#d)"/>
+<path d="M256 153c-30 0-54 15-72 40-15 21-19 45-5 61 13 15 32 12 51 1l26-20 26 20c19 11 38 14 51-1 14-16 10-40-5-61-18-25-42-40-72-40Z" fill="url(#g)" stroke="#fff1bd" stroke-opacity=".65" stroke-width="2" filter="url(#d)"/>
+<path d="M190 191c-30-7-57 2-78 22-17 16-25 35-18 51 8 18 30 22 51 14l39-20M322 191c30-7 57 2 78 22 17 16 25 35 18 51-8 18-30 22-51 14l-39-20" fill="none" stroke="url(#c)" stroke-width="12" stroke-linecap="round"/>
+<path d="M0 420h512v92H0Z" fill="#031126" fill-opacity=".65"/>
+<g fill="#071b36" stroke="#1888c1" stroke-opacity=".55" stroke-width="1.5"><path d="M20 421h24v-30h8v30h14v-18h7v18h16v-43h9v43h15v-24h7v24h18v-35h9v35h18v-17h8v17h20v-49h10v49h20v-24h8v24h18v-39h9v39h19v-20h8v20h17v-46h10v46h18v-24h8v24h20v-38h9v38h17v-19h8v19h20v-30h8v30h22v20H20Z"/><path d="M245 398v-28l11-17 11 17v28M334 418v-34l18-15 18 15v34M383 421l37-51 38 51M420 370v51M398 394h43" fill="none" stroke-width="3"/></g>
+<text x="256" y="326" text-anchor="middle" direction="rtl" font-family="Noto Kufi Arabic,Noto Sans Arabic,Arial,sans-serif" font-size="94" font-weight="900" fill="url(#g)" stroke="#704515" stroke-width="2" paint-order="stroke" filter="url(#d)">عَون</text>
+<path d="M167 348h178" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round"/>
+</g><rect x="10" y="10" width="492" height="492" rx="91" fill="none" stroke="url(#g)" stroke-width="7"/></svg>
