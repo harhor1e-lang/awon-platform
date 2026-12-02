@@ -633,6 +633,24 @@ environment:[
 ]
 };
 
+function addIraqiTitlePhoto(card,title,category){
+ const t=String(title||'').toLowerCase();
+ let src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Taq%20Kasra.jpg/900px-Taq%20Kasra.jpg';
+ if(/دينار|ميزاني|مال|اقتصاد|مصروف|نسبة/.test(t))src='https://cdn.erembusiness.com/media/5005c008-aa74-4b4a-8333-f5891c60c5d9.webp';
+ else if(/مدرس|تعليم|جامعة|دراسة|كتاب|تعلم|دورة/.test(t))src='https://media.shafaq.com/media/arcella/1776849286299.webp';
+ else if(/صحة|مستشفى|طب|علاج|سلامة/.test(t))src='https://exposure.accelerator.net/production/photos/060haqnpwvxa2vhwfiyko92mc2np18e8ltci/original.jpg%3Bresize%281200%2C_%29.jpeg?auto=webp';
+ else if(/عمل|وظيف|مهارة|تدريب|مشروع|ريادة|فرصة|مهنة/.test(t))src='https://baghdad.gov.iq/thumbnail.php?file=2025-04-26%2FIMG_0169_1745660419.jpeg&size=article_large';
+ else if(/مؤسسة|دائرة|وزارة|مراجعة|مواطن|محافظ|بوابة|حكوم/.test(t))src='https://www.rudawarabia.net/_next/image?q=75&url=https%3A%2F%2Fimages.rudaw.net%2Fimages%2Fasset%2Fnews%2F20260828215220_%D9%88%D8%B2%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9%20%281%29.jpg&w=1200';
+ else if(/بيئ|زراع|ماء|طاقة|نخيل/.test(t))src='https://www.aa.com.tr/uploads/userFiles/a54ea27f-6036-4f79-88c6-6bc9ba19a35d/08_Nisan%2F09%20mart%2F03%2FAA-31176005.jpg';
+ else if(/ثقاف|إعلام|فن|تراث|مكتبة|قراءة/.test(t))src='https://m.al-sharq.com/get/maximage/20250107_1736235789-871.jpg?t=1736235790';
+ else if(/بيت|أسرة|عائلة|يومي|منزل/.test(t))src='https://pbs.twimg.com/media/HEGyqNiXkAAn1vu.jpg';
+ else if(/سياح|سفر|تنقل|مكان|عراق|أثر|تاريخ/.test(t))src='https://cdn.shopify.com/s/files/1/0179/4388/7926/files/gdoc-image-vqnp7GuP.png?format=auto&height=800&v=1771201977&width=1200';
+ else if(/تقني|حاسب|برمج|ذكاء|أداة|رقمي|إنترنت/.test(t)||category==='ai'||category==='technology'||category==='tools')src='https://aliraqia.edu.iq/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-08-at-5.46.03-PM-1080x675.jpeg';
+ else if(/مجتمع|تعاون|تطوع|مبادرة/.test(t))src='https://upload.wikimedia.org/wikipedia/commons/9/98/Shatt_Al_Arab-Basra.jpg';
+ const wrap=document.createElement('div');wrap.className='subservice-photo';
+ const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='صورة عراقية مرتبطة بعنوان '+title;img.src=src;
+ img.onerror=()=>{img.remove();wrap.classList.add('photo-fallback');};wrap.append(img);card.prepend(wrap);return wrap;
+}
 function openCategory(key){
  const d=categoryInfo[key];if(!d)return;
  if(toolLab.parentElement===categoryContent){document.querySelector('main').insertBefore(toolLab,trust);toolLab.hidden=true;}
@@ -646,7 +664,7 @@ function openCategory(key){
     const h=document.createElement('h3');h.textContent=title;
     const p=document.createElement('p');p.textContent=desc;
     const button=document.createElement('button');button.type='button';button.className='tool-btn';button.textContent=buttonText;button.addEventListener('click',onClick);
-    card.append(h,p,button);categoryContent.append(card);
+    card.append(h,p,button);addIraqiTitlePhoto(card,title,'citizen');categoryContent.append(card);
    };
    makeCard('دليل المؤسسات العراقية','تصفّح الجهات والبوابات العراقية المدرجة، وابحث بالاسم أو صنّف النتائج حسب نوع المؤسسة.','افتح دليل المؤسسات',()=>window.navigateAwon&&window.navigateAwon({type:'directory'}));
    makeCard('دليل محافظات العراق','استكشف المحافظات الثماني عشرة وشاهد المعلومات والروابط المتاحة لكل محافظة.','استكشف المحافظات',()=>window.navigateAwon&&window.navigateAwon({type:'provinces'}));
@@ -657,7 +675,7 @@ function openCategory(key){
    ['تأكد من اسم الدائرة واختصاصها من موقعها الرسمي.','راجع قائمة المستمسكات المطلوبة للمعاملة نفسها.','تحقق من الرسوم ومواعيد الدوام والحجز إن وُجد.','احتفظ بنسخ من المستندات وإيصالات التقديم.','لا ترسل بياناتك أو مستمسكاتك إلى روابط غير موثوقة.'].forEach(item=>{const li=document.createElement('li');li.textContent=item;list.append(li)});
    const toggle=document.createElement('button');toggle.type='button';toggle.className='tool-btn secondary';toggle.textContent='عرض الإرشادات';
    list.hidden=true;toggle.addEventListener('click',()=>{list.hidden=!list.hidden;toggle.textContent=list.hidden?'عرض الإرشادات':'إخفاء الإرشادات'});
-   guide.append(title,desc,toggle,list);categoryContent.append(guide);
+   guide.append(title,desc,toggle,list);addIraqiTitlePhoto(guide,title,'citizen');categoryContent.append(guide);
   }else{
    const services=activeCategoryServices[key]||[];
    services.forEach(item=>{
@@ -687,6 +705,7 @@ document.querySelectorAll('.service[data-category]').forEach(card=>card.addEvent
 document.getElementById('backHome').addEventListener('click',()=>window.goBackAwon&&window.goBackAwon());
 
 
+document.querySelectorAll('.tool-box').forEach(box=>{const heading=box.querySelector('h3');if(heading&&!box.querySelector('.subservice-photo'))addIraqiTitlePhoto(box,heading.textContent,'tools');});
 const textInput=document.getElementById('textInput');
 function updateTextStats(){const t=textInput.value;const words=t.trim()?t.trim().split(/\\s+/u).length:0;document.getElementById('wordCount').textContent=words+' كلمة';document.getElementById('charCount').textContent=t.length+' حرف';document.getElementById('lineCount').textContent=(t? t.split(/\\n/).length:0)+' سطر'}
 textInput.addEventListener('input',updateTextStats);
@@ -1152,3 +1171,11 @@ document.getElementById('year').textContent=new Date().getFullYear();
 .province-card .province-photo.photo-unavailable{background:radial-gradient(circle at 50% 28%,#245c7d,#0b2542 58%,#06152b);display:grid;place-items:center}
 .province-card .province-photo.photo-unavailable:before{content:"عراق";font:700 28px "Aref Ruqaa",serif;color:#f4c65e;text-shadow:0 0 18px #f4c65e55;opacity:.85}
 .province-card .province-photo.photo-unavailable:after{inset:auto 0 0;height:4px;background:linear-gradient(90deg,#ce2939 0 33.3%,#f7f4ed 33.3% 66.6%,#16864b 66.6% 100%)}
+
+/* Real, topic-matched Iraqi photo header on every dynamically listed subservice/tool. */
+.subservice-photo{height:112px;width:100%;overflow:hidden;border:1px solid #e4c36b55;border-radius:13px;margin:0 0 15px;background:linear-gradient(135deg,#174667,#07172d);box-shadow:0 7px 18px #0005}
+.subservice-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(1.08);transition:transform .3s ease}
+.subservice:hover .subservice-photo img{transform:scale(1.04)}
+.subservice-photo.photo-fallback{background:radial-gradient(circle at 50% 30%,#245c7d,#0b2542 60%,#06152b);position:relative}
+.subservice-photo.photo-fallback:after{content:"عراق";position:absolute;inset:0;display:grid;place-items:center;color:#f4c65e;font:700 26px "Aref Ruqaa",serif}
+@media(max-width:700px){.subservice-photo{height:96px}.subservice:hover .subservice-photo img{transform:none}}
