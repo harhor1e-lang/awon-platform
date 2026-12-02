@@ -187,6 +187,8 @@ body.awon-intro-active{overflow:hidden}
 .awon-intro:before,.awon-intro:after{content:"";position:absolute;pointer-events:none;border:1px solid #f4c65e18;border-radius:50%;width:min(78vw,560px);aspect-ratio:1;box-shadow:0 0 70px #55e3f00a,inset 0 0 70px #55e3f008}
 .awon-intro:after{width:min(100vw,720px);border-color:#55e3f012}
 .awon-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+/* Ensure the native hidden state wins over the intro's grid display. */
+.awon-intro[hidden]{display:none!important}
 .awon-intro-inner{position:relative;z-index:1;width:min(440px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;animation:awonIntroRise .65s cubic-bezier(.2,.8,.2,1) both}
 .awon-intro-kicker{padding:6px 13px;border:1px solid #f4c65e45;border-radius:999px;background:#ffffff08;color:#f7d98e;font:600 11px "IBM Plex Sans Arabic",sans-serif;letter-spacing:.4px}
 .awon-intro-emblem{position:relative;width:112px;height:112px;display:grid;place-items:center;margin:10px 0 2px}
@@ -333,6 +335,7 @@ body.awon-intro-active{overflow:hidden}
   },360);
  }
  enter.addEventListener('click',closeIntro);
+ enter.addEventListener('pointerup',closeIntro);
  document.addEventListener('keydown',onIntroKey);
  enter.focus({preventScroll:true});
  window.setTimeout(closeIntro,1650);
