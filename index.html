@@ -910,59 +910,62 @@ function openCategory(key){
  if(key==='tools'){toolLab.hidden=false;categoryContent.append(toolLab)}
  else if(key==='numbers'){
   const data=[
-  ['911','الاستجابة الطارئة الموحدة','كل أنواع الطوارئ داخل العراق، 24 ساعة.','طوارئ','#e34d5b','https://ur.gov.iq/index/show-eservice/51437/911/all'],
-  ['104','شرطة النجدة','بلاغات الأمن والسلامة؛ رقم ضمن منظومة 911.','طوارئ','#e34d5b','https://ur.gov.iq/index/show-eservice/51437/911/all'],
-  ['115','الدفاع المدني والإطفاء','حرائق، إنقاذ وحوادث؛ ابتعد عن مصدر الخطر.','طوارئ','#f07832','https://ur.gov.iq/index/show-eservice/51437/911/all'],
-  ['122','الإسعاف الفوري','حالات طبية طارئة؛ وضّح موقعك وعدد المصابين.','صحة','#32b98a','https://www.gov.uk/foreign-travel-advice/iraq/getting-help'],
-  ['130','عمليات وزارة الداخلية','بلاغات أمنية عاجلة؛ منشور في دليل 911.','أمن ودفاع','#557ee8','https://ur.gov.iq/index/show-eservice/51437/911/all'],
-  ['131','جهاز الأمن الوطني','خط بلاغات عام منشور للأمن الوطني والجرائم المنظمة والابتزاز الإلكتروني.','أمن ودفاع','#557ee8','https://ur.gov.iq/index/hot-line/'],
-  ['400','جهاز المخابرات الوطني','بلاغات معلوماتية عن تهديدات/عمليات إرهابية حسب بوابة أور.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/hot-line/'],
-  ['138','استخبارات وأمن وزارة الدفاع','خط عام منشور للبلاغ عن الإرهاب والخطف والابتزاز؛ ليس اتصالاً بوحدة عسكرية.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/hot-line/'],
-  ['186','مكافحة الجريمة المنظمة','بلاغات عامة عن الجرائم المنظمة؛ لا تعرض نفسك للخطر ولا تواجه المشتبه بهم.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/show-eservice/51437/911/all'],
-  ['178','البلاغات المتعلقة بالمخدرات','رقم عام منشور للإبلاغ عن جرائم مرتبطة بالمخدرات؛ لا تتعامل مع المواد أو الأشخاص بنفسك.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/show-eservice/51437/911/all'],
-  ['404','مكافحة المتفجرات – بلاغات','إذا لاحظت جسماً مشبوهاً لا تلمسه ولا تقترب؛ ابتعد واتصل بالطوارئ 911. الرقم منشور ضمن دليل 911.','طوارئ','#e34d5b','https://ur.gov.iq/index/show-eservice/51437/911/all'],
-  ['440','المرور العامة','استفسارات وشكاوى واعتراضات مرورية حسب بوابة أور.','خدمات','#d6a52e','https://ur.gov.iq/index/show-eservice/51437/911/all'],
-  ['139','حماية الأسرة والطفل','بلاغات الإساءة والعنف وما يهدد سلامة الطفل والأسرة.','حماية ودعم','#bd65b7','https://ur.gov.iq/index/show-eservice/51437/911/all'],
-  ['497','الشرطة المجتمعية','دعم واستجابة للقضايا الاجتماعية والأمنية.','حماية ودعم','#bd65b7','https://ur.gov.iq/index/show-eservice/51437/911/all'],
-  ['154','هيئة النزاهة الاتحادية','بلاغات الفساد المالي والإداري؛ راجع ساعات الاستقبال الرسمية.','حكومي','#b58a35','https://ur.gov.iq/index/hot-line/'],
-  ['5256','التدقيق والرقابة – شكاوى','بلاغات مخالفات القوانين والأنظمة حسب بوابة أور.','حكومي','#b58a35','https://ur.gov.iq/index/hot-line/'],
-  ['5608','وزارة الكهرباء','استفسارات وشكاوى قطاع الكهرباء.','خدمات','#d6a52e','https://ur.gov.iq/index/hot-line/'],
-  ['177','هيئة الإعلام والاتصالات','شكاوى الهاتف النقال.','خدمات','#d6a52e','https://ur.gov.iq/index/hot-line/'],
-  ['5555','صوت المستهلك الإعلامي','شكاوى البرامج والمواد الإعلامية.','خدمات','#d6a52e','https://ur.gov.iq/index/hot-line/'],
-  ['5619','وزارة البيئة','استفسار عن شكاوى المواطنين البيئية.','خدمات','#42a879','https://ur.gov.iq/index/hot-line/'],
-  ['5628','أمانة بغداد','استفسارات وشكاوى بلدية بغداد؛ ساعات الدوام في المصدر.','خدمات','#42a879','https://ur.gov.iq/index/hot-line/'],
-  ['5635','محافظة بغداد','استفسارات وشكاوى المحافظة.','خدمات','#42a879','https://ur.gov.iq/index/hot-line/'],
-  ['1018','وزارة العمل – الحماية الاجتماعية','استفسار أو متابعة طلبات الحماية الاجتماعية.','حكومي','#b58a35','https://ur.gov.iq/index/hot-line/'],
-  ['5511','الخطوط الجوية العراقية','خدمة العملاء وفق ساعات الاستقبال المنشورة.','خدمات','#42a879','https://ur.gov.iq/index/hot-line/'],
-  ['40','استشارة صحية هاتفية – بغداد','وردت في تقرير وزارة الصحة 2025 كخدمة لبغداد؛ تحقق من استمرارها. ليست رقم الإسعاف.','صحة','#32b98a','https://storage.nodesbox.com/planning.moh.gov.iq/2025/01/23/2025_01_23_12163343640_1232784719332184.pdf'],
-  ['112','رقم الطوارئ الأوروبي','مجاني للوصول إلى الشرطة والإسعاف والإطفاء في دول الاتحاد الأوروبي.','دولي','#4b9cdb','https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_en.htm'],
-  ['999 / 112','طوارئ المملكة المتحدة','الشرطة أو الإسعاف أو الإطفاء داخل المملكة المتحدة.','دولي','#4b9cdb','https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers'],
-  ['000','Triple Zero – أستراليا','رقم الطوارئ الرئيسي في أستراليا.','دولي','#4b9cdb','https://www.acma.gov.au/emergency-calls'],
-  ['911','الطوارئ – الولايات المتحدة وكندا','رقم الطوارئ العام في الولايات المتحدة وكندا.','دولي','#4b9cdb','https://travel.state.gov/content/dam/students-abroad/pdfs/911_ABROAD.pdf'],
-  ['911','الطوارئ الموحدة – السعودية','تعمل في مناطق محددة (مكة والمدينة والرياض والشرقية)؛ خارجها استخدم رقم الخدمة المحلي المنشور.','دولي','#4b9cdb','https://my.gov.sa/ar/emergency-contact'],
-  ['999','الشرطة – السعودية','رقم الشرطة في المملكة العربية السعودية.','دولي','#4b9cdb','https://my.gov.sa/ar/emergency-contact'],
-  ['997','الإسعاف – السعودية','رقم الإسعاف في المملكة العربية السعودية.','دولي','#4b9cdb','https://my.gov.sa/ar/emergency-contact'],
-  ['998','الدفاع المدني – السعودية','رقم الدفاع المدني في المملكة العربية السعودية.','دولي','#4b9cdb','https://my.gov.sa/ar/emergency-contact'],
-  ['937','استشارات وزارة الصحة – السعودية','خط الاستشارات الصحية المنشور على البوابة الوطنية السعودية.','دولي','#32b98a','https://my.gov.sa/ar/emergency-contact'],
-  ['116111','خط مساندة الطفل – السعودية','خط مساندة الطفل؛ تحقق من أوقات الخدمة في المصدر الرسمي.','دولي','#bd65b7','https://apd.gov.sa/web/content/84573'],
-  ['999','الشرطة – الإمارات','رقم الشرطة للطوارئ داخل الإمارات.','دولي','#4b9cdb','https://u.ae/en/information-and-services/justice-safety-and-the-law/handling-emergencies'],
-  ['998','الإسعاف – الإمارات','رقم الإسعاف داخل الإمارات.','دولي','#32b98a','https://u.ae/en/information-and-services/justice-safety-and-the-law/handling-emergencies'],
-  ['997','الدفاع المدني – الإمارات','رقم الإطفاء والدفاع المدني داخل الإمارات.','دولي','#f07832','https://u.ae/en/information-and-services/justice-safety-and-the-law/handling-emergencies'],
-  ['996','خفر السواحل – الإمارات','رقم خفر السواحل في الإمارات.','دولي','#4b9cdb','https://u.ae/en/information-and-services/justice-safety-and-the-law/handling-emergencies'],
-  ['991','طوارئ الكهرباء – الإمارات','بلاغات انقطاع أو طوارئ الكهرباء وفق البوابة الحكومية.','دولي','#d6a52e','https://u.ae/en/information-and-services/justice-safety-and-the-law/handling-emergencies']
+  ['911','رقم الاستجابة الطارئ الموحد','الرقم العراقي الموحد للطوارئ على مدار 24 ساعة. اذكر موقعك وطبيعة الحالة.','طوارئ','#e34d5b','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['104','شرطة النجدة','بلاغات الأمن والسلامة العامة؛ الرقم مشمول بمنظومة 911.','طوارئ','#e34d5b','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['115','الدفاع المدني والإطفاء','للحرائق والحوادث والإنقاذ. ابتعد عن مصدر الخطر.','طوارئ','#f07832','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['122','الإسعاف','للحالات الطبية الطارئة داخل العراق.','صحة','#32b98a','https://www.gov.uk/foreign-travel-advice/iraq/getting-help'],
+  ['130','عمليات وزارة الداخلية','بلاغات أمنية طارئة؛ الرقم مدرج ضمن 911.','أمن ودفاع','#557ee8','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['131','جهاز الأمن الوطني','بلاغات الحالات الإرهابية والجرائم المنظمة والابتزاز الإلكتروني، 24 ساعة.','أمن ودفاع','#557ee8','https://ur.gov.iq/index/hot-line/'],
+  ['400','جهاز المخابرات الوطني العراقي','للتبليغ عن العمليات الإرهابية، 24 ساعة.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/hot-line/'],
+  ['138','مديرية الاستخبارات والأمن – وزارة الدفاع','بلاغات الإرهاب والجريمة المنظمة والخطف والابتزاز، 24 ساعة.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/hot-line/'],
+  ['139','حماية الأسرة والطفل','بلاغات العنف الأسري والإساءة للأطفال وما يهدد سلامة الأسرة.','حماية ودعم','#bd65b7','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['144','وكالة الاستخبارات والتحقيقات الاتحادية','بلاغات المضاربة بالعملة والتلاعب بسعر الصرف وتزوير العملة حسب دليل أور.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['178','البلاغات المتعلقة بالمخدرات','خط بلاغات عن جرائم المخدرات؛ لا تقترب من المواد أو الأشخاص المشبوهين.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['186','مكافحة الجريمة المنظمة','بلاغات الجريمة المنظمة وتهريب البشر وغسل الأموال والتهريب.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['497','الشرطة المجتمعية','الدعم والاستجابة للقضايا الاجتماعية والأمنية.','حماية ودعم','#bd65b7','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['427','الأمن الاتحادي / شرطة بغداد','تذكر بوابة أور الرقم للجهات الأمنية المذكورة؛ استخدم 911 عند الطوارئ العامة.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['476','وكالة الاستخبارات والتحقيقات الاتحادية','بلاغات ومعلومات عن القضايا الأمنية الخطيرة.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['477 / 471','مديرية أمن الأفراد','بلاغات التهديدات الشخصية وفق دليل أور.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['193','جهاز الأمن الاتحادي','بلاغات القضايا الأمنية والإرهابية حسب دليل أور.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['404','مكافحة المتفجرات','بلاغ عن جسم أو تهديد مشتبه به؛ لا تلمسه ولا تقترب، واتصل بالطوارئ.','طوارئ','#e34d5b','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['440','مديرية المرور العامة','استفسارات وشكاوى واعتراضات الغرامات والطلبات المرورية.','خدمات','#d6a52e','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['455','سيطرة المرور','بلاغات ومشكلات حركة المرور حسب دليل أور.','خدمات','#d6a52e','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['594','شرطة المحافظات','تسهيل التواصل مع شرطة المحافظات العراقية.','أمن ودفاع','#557ee8','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['515','شرطة الطاقة','بلاغات التجاوزات وسرقة التيار أو قضايا الطاقة.','خدمات','#d6a52e','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['535','شؤون السيطرات','بلاغات المشكلات أو التجاوزات في نقاط التفتيش.','أمن ودفاع','#557ee8','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['5604','شكاوى المواطنين – وزارة الداخلية','شكاوى واستفسارات تتعلق بعمل وزارة الداخلية.','حكومي','#b58a35','https://ur.gov.iq/index/show-eservice/51437/911/all'],
+  ['154','هيئة النزاهة الاتحادية','الإبلاغ عن الفساد المالي والإداري؛ 07:00 صباحاً إلى 12:00 ظهراً حسب الدليل.','حكومي','#b58a35','https://ur.gov.iq/index/hot-line/'],
+  ['5256','دائرة التدقيق والرقابة – الأمانة العامة لمجلس الوزراء','متابعة الشكاوى والبلاغات عن مخالفة القوانين؛ 08:00 صباحاً إلى 03:00 مساءً.','حكومي','#b58a35','https://ur.gov.iq/index/hot-line/'],
+  ['5625','شؤون المواطنين – وزارة الاتصالات','استفسارات وشكاوى المواطنين؛ وقت الدوام الرسمي.','حكومي','#b58a35','https://moc.gov.iq/contact?lang=en'],
+  ['5633','مؤسسة السجناء السياسيين','استفسار أو شكوى تخص عمل المؤسسة؛ 09:00 صباحاً إلى 02:00 مساءً.','حكومي','#b58a35','https://ur.gov.iq/index/hot-line/'],
+  ['5608','وزارة الكهرباء – مقر الوزارة','استفسارات وشكاوى قطاع الكهرباء، 24 ساعة وفق الدليل.','خدمات','#d6a52e','https://ur.gov.iq/index/hot-line/'],
+  ['158','كهرباء الرصافة','استفسارات وشكاوى كهرباء الرصافة، 24 ساعة.','خدمات','#d6a52e','https://ur.gov.iq/index/hot-line/'],
+  ['1012','كهرباء مدينة الصدر','استفسارات وشكاوى كهرباء مدينة الصدر، 24 ساعة.','خدمات','#d6a52e','https://ur.gov.iq/index/hot-line/'],
+  ['157','كهرباء الكرخ','استفسارات وشكاوى كهرباء الكرخ، 24 ساعة.','خدمات','#d6a52e','https://ur.gov.iq/index/hot-line/'],
+  ['159','كهرباء المحافظات','شكاوى كهرباء المحافظات خارج بغداد، 24 ساعة.','خدمات','#d6a52e','https://ur.gov.iq/index/hot-line/'],
+  ['5628','أمانة بغداد','استفسارات وشكاوى البلدية؛ 08:30 صباحاً إلى 02:00 مساءً.','خدمات','#42a879','https://ur.gov.iq/index/hot-line/'],
+  ['5635','محافظة بغداد','استفسارات وشكاوى المحافظة؛ 08:30 صباحاً إلى 02:00 مساءً.','حكومي','#b58a35','https://ur.gov.iq/index/hot-line/'],
+  ['177','هيئة الإعلام والاتصالات','شكاوى الهاتف النقال؛ 08:00 صباحاً إلى 09:00 مساءً.','خدمات','#d6a52e','https://ur.gov.iq/index/hot-line/'],
+  ['5555','صوت المستهلك – هيئة الإعلام والاتصالات','شكاوى البرامج والمواد الإعلامية؛ 08:00 صباحاً إلى 09:00 مساءً.','خدمات','#d6a52e','https://ur.gov.iq/index/hot-line/'],
+  ['1018','وزارة العمل والشؤون الاجتماعية','متابعة طلبات هيئة الحماية الاجتماعية؛ وقت الدوام.','حكومي','#b58a35','https://ur.gov.iq/index/hot-line/'],
+  ['5619','وزارة البيئة – شكاوى المواطنين','استفسارات الشكاوى البيئية؛ 08:00 صباحاً إلى 12:00 ظهراً.','خدمات','#42a879','https://ur.gov.iq/index/hot-line/'],
+  ['5674','المديرية العامة للتنمية الصناعية','استفسارات وشكاوى عمل المديرية؛ 08:30 صباحاً إلى 03:00 مساءً.','حكومي','#b58a35','https://ur.gov.iq/index/hot-line/'],
+  ['5730','مركز التدريب المالي والمحاسبي – وزارة المالية','الاستعلام عن الدورات؛ 08:00 صباحاً إلى 02:00 مساءً.','حكومي','#b58a35','https://ur.gov.iq/index/hot-line/'],
+  ['5511','الخطوط الجوية العراقية','خدمة العملاء؛ 09:00 صباحاً إلى 12:00 ظهراً حسب الدليل.','خدمات','#42a879','https://ur.gov.iq/index/hot-line/'],
+  ['5599','الخدمة الإرشادية – مركز البيانات الوطني','الخدمة الإرشادية المنشورة ضمن دليل الخطوط الساخنة.','حكومي','#b58a35','https://www.alsumaria.tv/news/466163']
   ];
   const box=document.createElement('div');box.className='hotline-directory';
-  const alert=document.createElement('p');alert.className='hotline-safety';alert.textContent='للطوارئ داخل العراق: 911. الأرقام الدولية تعمل داخل بلدها أو منطقتها فقط؛ لا تفترض أن 911 أو 112 يعمل بكل دولة. لا تتصل للتجربة، وراجع المصدر الرسمي قبل السفر.';
+  const alert=document.createElement('p');alert.className='hotline-safety';alert.textContent='هذا الدليل مخصص للأرقام العراقية فقط. رقم الطوارئ الموحد 911 متاح 24 ساعة؛ بعض الأرقام القديمة أو التخصصية قد تُحوَّل إليه أو تختلف جهة استخدامها، لذلك راجع المصدر الرسمي. لا تتصل للتجربة.';
   box.append(alert);
   const searchBox=document.createElement('input');searchBox.type='search';searchBox.className='hotline-search';searchBox.placeholder='ابحث بالرقم أو اسم الجهة أو نوع الخدمة';searchBox.setAttribute('aria-label','البحث في دليل الأرقام');
   box.append(searchBox);
   const tabs=document.createElement('div');tabs.className='hotline-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','تصنيف الأرقام');
-  const filters=['الكل','طوارئ','أمن ودفاع','صحة','حماية ودعم','حكومي','خدمات','دولي'];let selected='الكل';
+  const filters=['الكل','طوارئ','أمن ودفاع','صحة','حماية ودعم','حكومي','خدمات'];let selected='الكل';
   const grid=document.createElement('div');grid.className='hotline-grid';const count=document.createElement('p');count.className='hotline-count';
   function draw(){const term=searchBox.value.trim().toLocaleLowerCase('ar');const list=data.filter(x=>(selected==='الكل'||x[3]===selected)&&(!term||x.slice(0,4).join(' ').toLocaleLowerCase('ar').includes(term)));grid.replaceChildren();list.forEach(x=>{const card=document.createElement('article');card.className='hotline-card';card.style.setProperty('--hotline-color',x[4]);const num=document.createElement('strong');num.className='hotline-number';num.textContent=x[0];const title=document.createElement('h3');title.textContent=x[1];const desc=document.createElement('p');desc.textContent=x[2];const actions=document.createElement('div');actions.className='hotline-actions';const call=document.createElement('a');call.className='hotline-call';call.href='tel:'+x[0].split('/')[0].replace(/[^0-9+]/g,'');call.textContent='اتصال';const source=document.createElement('a');source.className='hotline-source';source.href=x[5];source.target='_blank';source.rel='noopener noreferrer';source.textContent='المصدر ↗';actions.append(call,source);card.append(num,title,desc,actions);grid.append(card);});count.textContent='عدد النتائج: '+list.length;if(!list.length){const empty=document.createElement('p');empty.className='hotline-empty';empty.textContent='ماكو نتيجة؛ جرّب كلمة ثانية.';grid.append(empty);}}
   filters.forEach(label=>{const b=document.createElement('button');b.type='button';b.className='hotline-tab';b.textContent=label;b.setAttribute('aria-pressed',String(label===selected));b.addEventListener('click',()=>{selected=label;tabs.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));draw();});tabs.append(b);});
   searchBox.addEventListener('input',draw);box.append(tabs,count,grid);
-  const sourceNote=document.createElement('p');sourceNote.className='hotline-source-note';sourceNote.textContent='المصدر العراقي المرجعي: بوابة أور الحكومية – دليل الخطوط الساخنة. ساعات الدوام تختلف حسب الجهة.';const official=document.createElement('a');official.href='https://ur.gov.iq/index/hot-line/';official.target='_blank';official.rel='noopener noreferrer';official.textContent='فتح الدليل الرسمي ↗';sourceNote.append(document.createTextNode(' '),official);box.append(sourceNote);categoryContent.append(box);draw();
+  const sourceNote=document.createElement('p');sourceNote.className='hotline-source-note';sourceNote.textContent='الأرقام عراقية ومجمعة من بوابة أور الحكومية ومواقع الجهات العراقية. بعض الخدمات تعمل خلال الدوام فقط؛ انتبه إلى الوقت المكتوب على البطاقة.';const official=document.createElement('a');official.href='https://ur.gov.iq/index/hot-line/';official.target='_blank';official.rel='noopener noreferrer';official.textContent='فتح الدليل الرسمي ↗';sourceNote.append(document.createTextNode(' '),official);box.append(sourceNote);categoryContent.append(box);draw();
  }
  else{
   if(toolLab.parentElement===categoryContent){document.querySelector('main').insertBefore(toolLab,trust);toolLab.hidden=true;}
