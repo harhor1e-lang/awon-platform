@@ -336,7 +336,7 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 .service-title-image{transition:opacity .22s ease;contain:paint}
 .service-title-image[hidden]{display:none}
 .province-photo.photo-unavailable{background:radial-gradient(ellipse at 35% 25%,#3b6c8b,#102d4b 55%,#07172c)}
-.province-photo.photo-unavailable:before{content:"معلم عراقي";position:absolute;inset:0;display:grid;place-items:center;color:#f2d58d;font:700 12px "Tajawal",sans-serif}
+.province-photo.photo-unavailable:before{content:var(--province-fallback-label,"معلم عراقي");position:absolute;inset:0;display:grid;place-items:center;color:#f2d58d;font:700 12px "Tajawal",sans-serif}
 .subservice-photo.photo-fallback{background:radial-gradient(ellipse at 35% 25%,#37658a,#102d4b 55%,#07172c)}
 .subservice-photo.photo-fallback:after{content:"صورة توضيحية للمجال"}
 img{max-width:100%}
@@ -486,6 +486,18 @@ footer{border-top-color:#75f0e01d;background:linear-gradient(180deg,transparent,
 #search{min-height:48px}
 @media(max-width:600px){.awon-search-help{padding:12px}.awon-quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.awon-quick-links button{min-width:0;padding:8px 6px;font-size:11px}.awon-search-hint{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.awon-quick-links button{transition:none}}
+</style><style id="awon-mobile-performance-audit">
+@media(max-width:760px){
+ body{background-attachment:scroll!important}
+ .topbar,.float-chip,.hero-badges span,.searchbar,.tool-box,.subservice,.trust,.hero-search{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .province-card:before,.chip-a,.chip-b,.chip-c{animation:none!important}
+ .hero-grid{display:none!important}
+ .orbit{animation-duration:58s!important}
+ .service,.province-card,.tool-box,.subservice{transition-duration:.12s!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .province-card:before,.chip-a,.chip-b,.chip-c,.orbit,.logo-core{animation:none!important}
+}
 </style></head>
 <body>
 <div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
@@ -557,7 +569,7 @@ footer{border-top-color:#75f0e01d;background:linear-gradient(180deg,transparent,
 <a class="service s-work" data-category="work" id="work" data-words="العمل الفرص وظائف تدريب مهارات" href="#category-view"><div class="symbol">▣</div><h3>العمل والفرص</h3><p>اكتشف فرص التدريب والعمل وطوّر مهاراتك.</p><span class="go">←</span></a>
 <a class="service s-tools" data-category="tools" id="tools" data-words="أدوات ذكية انتاجية ملفات pdf تحويل" href="#category-view"><div class="symbol">⚙</div><h3>أدوات ذكية وإنتاجية</h3><p>أنجز شغلك الرقمي بوقت أقل وخطوات أوضح.</p><span class="go">←</span></a>
 <a class="service s-community" data-category="community" id="community" data-words="المجتمع التعاون مبادرات تطوع شارك" href="#category-view"><div class="symbol">♧</div><h3>المجتمع والتعاون</h3><p>شارك، تواصل، وساهم بمبادرات تفيد الناس.</p><span class="go">←</span></a>
-<a class="service s-emergency" data-category="numbers" id="iraqNumbers" data-words="911 ارقام الطوارئ العراق الدفاع المدني الاسعاف الصحة الشرطة الامن الوطني مكافحة الارهاب خطوط دولية" href="#category-view"><div class="symbol">☎</div><h3>أرقام العراق والعالم</h3><p>دليل الأرقام العامة والطوارئ، مرتب حسب نوع الخدمة مع اتصال مباشر.</p><span class="go">←</span></a>
+<a class="service s-emergency" data-category="numbers" id="iraqNumbers" data-words="911 أرقام الطوارئ العراقية الدفاع المدني الإسعاف الصحة الشرطة الأمن الوطني مكافحة الإرهاب" href="#category-view"><div class="symbol">☎</div><h3>أرقام العراق</h3><p>دليل الأرقام العامة والطوارئ، مرتب حسب نوع الخدمة مع اتصال مباشر.</p><span class="go">←</span></a>
 <a class="service s-health" data-category="health" id="wellbeing" data-words="الصحة التوعية السلامة صحة عامة مصادر موثوقة" href="#category-view"><div class="symbol">✚</div><h3>الصحة والتوعية</h3><p>معلومات توعوية وروابط الجهات الصحية الرسمية.</p><span class="go">←</span></a>
 <a class="service s-finance" data-category="finance" id="money" data-words="المال والاقتصاد ميزانية ادخار مشاريع صغيرة" href="#category-view"><div class="symbol">◈</div><h3>المال والاقتصاد</h3><p>ثقافة مالية مبسطة وأدوات لتنظيم المصروف والمشاريع.</p><span class="go">←</span></a>
 <a class="service s-tech" data-category="technology" id="technology" data-words="التقنية والابتكار برمجة ذكاء اصطناعي تعلم رقمي" href="#category-view"><div class="symbol">⌘</div><h3>التقنية والابتكار</h3><p>تعرف على التقنية والبرمجة وأفكار المستقبل.</p><span class="go">←</span></a>
@@ -780,7 +792,7 @@ work:['العمل والفرص','فرص العمل والتدريب وتطوير
 tools:['الأدوات الذكية والإنتاجية','أدوات عملية تشتغل داخل جهازك. اختار الأداة اللي تحتاجها. ',[]],
 community:['المجتمع والتعاون','مساحة للمبادرات والتطوع والمشاركة المجتمعية.',['فرص التطوع','المبادرات المحلية','شارك بفكرة']],
 health:['الصحة والتوعية','معلومات توعوية عامة ومصادر صحية موثوقة، وليست بديلاً عن الطبيب.',['التوعية الصحية','دليل المؤسسات الصحية','الإسعافات الأولية']],
-numbers:['أرقام العراق والعالم','أرقام استجابة وخطوط خدمات منشورة رسمياً؛ للطوارئ داخل العراق اتصل بـ911.',['طوارئ العراق','أمن ودفاع عام','الصحة والدعم','الخدمات الحكومية','أرقام دولية']],
+numbers:['أرقام العراق','أرقام استجابة وخطوط خدمات عراقية منشورة رسمياً؛ للطوارئ داخل العراق اتصل بـ911.',['طوارئ العراق','أمن ودفاع عام','الصحة والدعم','الخدمات الحكومية']],
 finance:['المال والاقتصاد','أدوات ومعلومات تساعد على فهم المصروف والتخطيط المالي.',['تنظيم الميزانية','الثقافة المالية','حاسبة النسب']],
 technology:['التقنية والابتكار','تعلم التقنية بأمان واكتشف الأدوات الرقمية.',['تعلم البرمجة','الأمان الرقمي','أدوات المطور']],
 culture:['الثقافة والإعلام','نافذة على المعرفة والثقافة والهوية العراقية.',['الثقافة العراقية','القراءة والمعرفة','الإعلام والتحقق']],
@@ -901,7 +913,7 @@ function addIraqiTitlePhoto(card,title,category,description=''){
  }
  const wrap=document.createElement('div');wrap.className='subservice-photo';
  const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.width=640;img.height=220;img.alt='صورة توضيحية مرتبطة بعنوان '+title;img.src='https://images.unsplash.com/photo-'+photoId+'?auto=format&fit=crop&w=800&q=82';
- img.onerror=()=>{wrap.classList.add('photo-fallback');img.alt='تعذر تحميل الصورة من المصدر';};wrap.append(img);card.prepend(wrap);
+ img.onerror=()=>{wrap.classList.add('photo-fallback');img.style.display='none';img.alt='';};wrap.append(img);card.prepend(wrap);
 }
 function openCategory(key){
  const d=categoryInfo[key];if(!d)return;
@@ -913,7 +925,7 @@ function openCategory(key){
   ['911','رقم الاستجابة الطارئ الموحد','الرقم العراقي الموحد للطوارئ على مدار 24 ساعة. اذكر موقعك وطبيعة الحالة.','طوارئ','#e34d5b','https://ur.gov.iq/index/show-eservice/51437/911/all'],
   ['104','شرطة النجدة','بلاغات الأمن والسلامة العامة؛ الرقم مشمول بمنظومة 911.','طوارئ','#e34d5b','https://ur.gov.iq/index/show-eservice/51437/911/all'],
   ['115','الدفاع المدني والإطفاء','للحرائق والحوادث والإنقاذ. ابتعد عن مصدر الخطر.','طوارئ','#f07832','https://ur.gov.iq/index/show-eservice/51437/911/all'],
-  ['122','الإسعاف','للحالات الطبية الطارئة داخل العراق.','صحة','#32b98a','https://www.gov.uk/foreign-travel-advice/iraq/getting-help'],
+  ['122','الإسعاف','للحالات الطبية الطارئة داخل العراق.','صحة','#32b98a','https://ur.gov.iq/index/show-eservice/51437/911/all'],
   ['130','عمليات وزارة الداخلية','بلاغات أمنية طارئة؛ الرقم مدرج ضمن 911.','أمن ودفاع','#557ee8','https://ur.gov.iq/index/show-eservice/51437/911/all'],
   ['131','جهاز الأمن الوطني','بلاغات الحالات الإرهابية والجرائم المنظمة والابتزاز الإلكتروني، 24 ساعة.','أمن ودفاع','#557ee8','https://ur.gov.iq/index/hot-line/'],
   ['400','جهاز المخابرات الوطني العراقي','للتبليغ عن العمليات الإرهابية، 24 ساعة.','أمن ودفاع','#6570c9','https://ur.gov.iq/index/hot-line/'],
@@ -1206,7 +1218,7 @@ document.getElementById('clearChecks').addEventListener('click',()=>{checks=[];s
  provinces.forEach((p,i)=>{
   const b=document.createElement('button');b.type='button';b.className='province-card';b.style.setProperty('--p1',p[1]);b.style.setProperty('--p2',p[2]);b.style.setProperty('--glow',p[1]+'88');
   b.innerHTML='<span class="province-number">IRAQ • '+String(i+1).padStart(2,'0')+'</span><span class="province-photo"><img loading="lazy" decoding="async" alt=""></span><span class="province-landmark"></span><strong></strong>';
-  const photo=b.querySelector('.province-photo img');photo.alt=p[0]+' - '+p[4];photo.referrerPolicy='no-referrer';photo.dataset.fallback='0';photo.src=p[5];photo.onerror=()=>{if(photo.dataset.fallback==='0'){photo.dataset.fallback='1';const filePage=p[6]||'';const fileTitle=filePage.includes('/wiki/File:')?filePage.split('/wiki/File:')[1]:'';if(fileTitle){photo.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+fileTitle+'?width=900';return;}}photo.parentElement.classList.add('photo-unavailable');photo.alt=p[0]+' — '+p[4];};
+  const photo=b.querySelector('.province-photo img');photo.alt=p[0]+' - '+p[4];photo.referrerPolicy='no-referrer';photo.dataset.fallback='0';photo.src=p[5];photo.onerror=()=>{if(photo.dataset.fallback==='0'){photo.dataset.fallback='1';const filePage=p[6]||'';const fileTitle=filePage.includes('/wiki/File:')?filePage.split('/wiki/File:')[1]:'';if(fileTitle){photo.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+fileTitle+'?width=900';return;}}photo.parentElement.classList.add('photo-unavailable');photo.parentElement.style.setProperty('--province-fallback-label','"'+p[0]+'"');photo.style.display='none';photo.alt='';};
   b.querySelector('.province-landmark').textContent=p[4];
   b.querySelector('strong').textContent=p[0];
   b.addEventListener('click',()=>{
