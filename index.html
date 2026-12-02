@@ -241,6 +241,49 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 @media(max-width:700px){.hero{background-position:center,center,center;background-size:cover}.service{background-position:center 42%}}
 @media(prefers-reduced-motion:reduce){.service:after{transition:none}}
 
+
+/* الهوية العراقية المصوّرة — مشاهد ومعالم من العراق فقط */
+.hero{background-image:linear-gradient(90deg,#031126ed 0%,#06172bd8 28%,#06172ba8 53%,#031126df 100%),linear-gradient(0deg,#041126 0%,transparent 48%,#04112622 100%),url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Taq%20Kasra.jpg/1280px-Taq%20Kasra.jpg");background-position:center,center,center 55%;background-size:cover;background-repeat:no-repeat}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,#ce2939 0 33.3%,#f7f4ed 33.3% 66.6%,#16864b 66.6% 100%);opacity:.75;pointer-events:none}
+.topbar{border-bottom:1px solid #d8b45b66}
+.brand-mark{background-image:linear-gradient(145deg,#0b2340e0,#07172de0),url("https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Ziggurat%20of%20Ur.jpg/500px-Ziggurat%20of%20Ur.jpg");background-size:cover;background-position:center}
+.service{background-size:cover;background-position:center;background-color:#0b2341}
+.service:after{background:linear-gradient(180deg,#0411261a 0%,#04112688 38%,#041126f4 100%)}
+.s-ai{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Great%20Mosque%20of%20al-Nuri%20Feb%202025%202.jpg/900px-Great%20Mosque%20of%20al-Nuri%20Feb%202025%202.jpg")}
+.s-edu{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Ziggurat%20of%20Ur.jpg/900px-Ziggurat%20of%20Ur.jpg")}
+.s-citizen{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Taq%20Kasra.jpg/900px-Taq%20Kasra.jpg")}
+.s-work{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Erbil%20Citadel-Erbil.jpg/900px-Erbil%20Citadel-Erbil.jpg")}
+.s-tools{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Great%20Mosque%20of%20Samarra%20-%20Dec%2027%2C%202017%2001.jpg/900px-Great%20Mosque%20of%20Samarra%20-%20Dec%2027%2C%202017%2001.jpg")}
+.s-community{background-image:url("https://upload.wikimedia.org/wikipedia/commons/9/98/Shatt_Al_Arab-Basra.jpg")}
+.s-health{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Hawizeh_Marshes_-_Oct_2013_01.jpg?width=900")}
+.s-finance{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Kirkuk%20Citadel%2C%20Kirkuk%2C%20Iraq.jpg/900px-Kirkuk%20Citadel%2C%20Kirkuk%2C%20Iraq.jpg")}
+.s-tech{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Ishtar%20or%20Babylon%20Gate.jpg/900px-Ishtar%20or%20Babylon%20Gate.jpg")}
+.s-culture{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Ziggurat%20of%20Ur.jpg/900px-Ziggurat%20of%20Ur.jpg")}
+.s-home{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Dukan%20Lake%20-%20Sulymania%20Iraq.jpg/900px-Dukan%20Lake%20-%20Sulymania%20Iraq.jpg")}
+.s-travel{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Imam%20Husayn%20Shrine%20%28karbala%29.jpg/900px-Imam%20Husayn%20Shrine%20%28karbala%29.jpg")}
+.s-work[data-category="business"]{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Taq%20Kasra.jpg/900px-Taq%20Kasra.jpg")}
+.s-tools[data-category="environment"]{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Hawizeh_Marshes_-_Oct_2013_01.jpg?width=900")}
+/* بدل الرموز العامة: شارات صور عراقية صغيرة مستوحاة من المعالم */
+.service .symbol{width:52px;height:46px;border-radius:13px;font-size:0;line-height:0;margin-bottom:12px;border:1px solid #f5df9a99;background-size:cover;background-position:center;box-shadow:0 5px 16px #0008,0 0 13px #f0c96a22,inset 0 1px #ffffff66}
+.s-ai .symbol{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Great%20Mosque%20of%20al-Nuri%20Feb%202025%202.jpg/400px-Great%20Mosque%20of%20al-Nuri%20Feb%202025%202.jpg")}
+.s-edu .symbol{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Ziggurat%20of%20Ur.jpg/400px-Ziggurat%20of%20Ur.jpg")}
+.s-citizen .symbol{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Taq%20Kasra.jpg/400px-Taq%20Kasra.jpg")}
+.s-work .symbol{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Erbil%20Citadel-Erbil.jpg/400px-Erbil%20Citadel-Erbil.jpg")}
+.s-tools .symbol{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Great%20Mosque%20of%20Samarra%20-%20Dec%2027%2C%202017%2001.jpg/400px-Great%20Mosque%20of%20Samarra%20-%20Dec%2027%2C%202017%2001.jpg")}
+.s-community .symbol{background-image:url("https://upload.wikimedia.org/wikipedia/commons/9/98/Shatt_Al_Arab-Basra.jpg")}
+.s-health .symbol{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Hawizeh_Marshes_-_Oct_2013_01.jpg?width=400")}
+.s-finance .symbol{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Kirkuk%20Citadel%2C%20Kirkuk%2C%20Iraq.jpg/400px-Kirkuk%20Citadel%2C%20Kirkuk%2C%20Iraq.jpg")}
+.s-tech .symbol{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Ishtar%20or%20Babylon%20Gate.jpg/400px-Ishtar%20or%20Babylon%20Gate.jpg")}
+.s-culture .symbol{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Ishtar%20or%20Babylon%20Gate.jpg/400px-Ishtar%20or%20Babylon%20Gate.jpg")}
+.s-home .symbol{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Dukan%20Lake%20-%20Sulymania%20Iraq.jpg/400px-Dukan%20Lake%20-%20Sulymania%20Iraq.jpg")}
+.s-travel .symbol{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Imam%20Husayn%20Shrine%20%28karbala%29.jpg/400px-Imam%20Husayn%20Shrine%20%28karbala%29.jpg")}
+.s-work[data-category="business"] .symbol{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Taq%20Kasra.jpg/400px-Taq%20Kasra.jpg")}
+.s-tools[data-category="environment"] .symbol{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Hawizeh_Marshes_-_Oct_2013_01.jpg?width=400")}
+.province-card,.province-info,.directory-head,.institution-card,.tool-box,.trust{border-color:#d8b45b40}
+.province-number{color:#f5d991}
+.site-search-result{background-image:linear-gradient(145deg,#0d2948f2,#08172df2),url("https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Ziggurat%20of%20Ur.jpg/600px-Ziggurat%20of%20Ur.jpg");background-size:cover;background-position:center}
+@media(max-width:700px){.service .symbol{width:44px;height:40px;border-radius:11px}.hero{background-position:center,center,center 48%}}
+
 </style><style>
 .site-search-results{max-width:850px;margin:-8px auto 28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .site-search-results[hidden]{display:none}.search-result-summary{grid-column:1/-1;color:#f5d88c;font-size:12px;padding:8px 3px}
