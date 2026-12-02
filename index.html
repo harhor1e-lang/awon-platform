@@ -763,18 +763,36 @@ document.getElementById('year').textContent=new Date().getFullYear();
 (function(){
  let deferredInstall=null;
  const installButton=document.getElementById('installAppBtn');
+ function showInstallHelp(){
+  const ua=navigator.userAgent||'';
+  let message;
+  if(/iphone|ipad|ipod/i.test(ua)){
+   message='لتثبيت عَون على جهازك:\n1) افتح الموقع بمتصفح Safari.\n2) اضغط زر المشاركة.\n3) اختر «إضافة إلى الشاشة الرئيسية».\n4) اضغط «إضافة».';
+  }else if(/android/i.test(ua)){
+   message='لتثبيت عَون على جهازك:\n1) افتح الموقع بمتصفح Chrome.\n2) اضغط قائمة ⋮.\n3) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».\n4) أكّد الإضافة.';
+  }else{
+   message='لتثبيت عَون على الحاسوب:\nافتح الموقع بمتصفح Chrome أو Edge، ثم افتح القائمة وابحث عن «تثبيت عَون» أو «تثبيت هذا الموقع كتطبيق».';
+  }
+  window.alert(message);
+ }
  if(installButton){
+  installButton.hidden=false;
   window.addEventListener('beforeinstallprompt',event=>{
    event.preventDefault();
    deferredInstall=event;
-   installButton.hidden=false;
+   installButton.textContent='تثبيت عَون الآن';
   });
   installButton.addEventListener('click',async()=>{
-   if(!deferredInstall)return;
-   deferredInstall.prompt();
-   await deferredInstall.userChoice;
+   if(!deferredInstall){showInstallHelp();return;}
+   const promptEvent=deferredInstall;
    deferredInstall=null;
-   installButton.hidden=true;
+   try{
+    await promptEvent.prompt();
+    const choice=await promptEvent.userChoice;
+    if(choice&&choice.outcome==='accepted')installButton.hidden=true;
+   }catch(error){
+    showInstallHelp();
+   }
   });
   window.addEventListener('appinstalled',()=>{
    deferredInstall=null;
