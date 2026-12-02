@@ -689,7 +689,7 @@ function openCategory(key){
     else if(item.action==='tools'){button.addEventListener('click',()=>{openCategory('tools');const tool=document.getElementById(item.target);const box=tool&&tool.closest('.tool-box');if(box){box.scrollIntoView({behavior:'smooth',block:'center'});tool.focus({preventScroll:true});}});}
     else if(item.action==='citizen'){button.addEventListener('click',()=>openCategory('citizen'));}
     else if(item.action==='info'){button.addEventListener('click',()=>{p.textContent='المساعد المباشر داخل موقع عَون غير مربوط حالياً بخادم محادثة. هذا الزر لا يدّعي وجود اتصال أو معالجة داخل الموقع.';button.hidden=true;});}
-    card.append(h,p,button);categoryContent.append(card);
+    card.append(h,p,button);addIraqiTitlePhoto(card,item.title,key);categoryContent.append(card);
    });
   }
  }
