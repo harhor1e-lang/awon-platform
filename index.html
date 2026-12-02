@@ -1431,26 +1431,13 @@ document.getElementById('year').textContent=new Date().getFullYear();
   const key=card.dataset.category||'';
   if(!img.getAttribute('src'))img.src='https://images.unsplash.com/photo-'+(categoryPhotos[key]||'1524504388940-b1c1722653e1')+'?auto=format&fit=crop&w=900&q=80';
   img.onerror=function(){setFallback(img,card,'image-fallback',card.querySelector('.service-title')?.textContent||card.textContent.trim(), 'عَون • مجال عراقي', '#326b91','#07172d');};
-  if(img.complete&&img.naturalWidth===0)img.onerror();
  });
  document.querySelectorAll('.subservice-photo img').forEach(img=>{
   const wrap=img.closest('.subservice-photo');
   img.onerror=function(){setFallback(img,wrap,'photo-fallback',img.alt||'خدمة من عَون','دليل وخدمات','#315e86','#07172d');};
   if(!img.getAttribute('src'))img.onerror();
-  else if(img.complete&&img.naturalWidth===0)img.onerror();
  });
- document.querySelectorAll('.province-photo img').forEach(img=>{
-  const card=img.closest('.province-card'),wrap=img.parentElement;
-  if(img.src.startsWith('data:image/svg+xml')&&img.dataset.provinceFallback==='1')return;
-  img.onerror=function(){
-   img.dataset.provinceFallback='1';
-   const name=card?.querySelector('strong')?.textContent||img.alt||'محافظة عراقية';
-   const landmark=card?.querySelector('.province-landmark')?.textContent||'معلم من العراق';
-   const c1=card?.style.getPropertyValue('--p1')||'#367c9e',c2=card?.style.getPropertyValue('--p2')||'#07172d';
-   setFallback(img,wrap,'photo-unavailable','محافظة '+name,landmark,c1,c2);
-  };
-  if(img.complete&&img.naturalWidth===0)img.onerror();
- });
+ /* Preserve the province cards' original two-source onerror handler. */
 })();
 </script><script id="awon-favorites-feature-v1">
 /* Favorites: local-only, small DOM updates, no network or background animation. */
