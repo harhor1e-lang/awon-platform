@@ -370,7 +370,11 @@ body.awon-fast-scroll .logo-core{animation-play-state:paused!important}
  window.addEventListener('pagehide',()=>{if(frame)cancelAnimationFrame(frame);clearTimeout(release)},{once:true});
 })();
 </script>
-</head>
+<style id="awon-citizen-hub-image-system-v28">
+.citizen-hub{padding:42px 0 24px}.citizen-hub-head{text-align:center;max-width:760px;margin:0 auto 22px}.citizen-hub-head h2{font-size:clamp(24px,3vw,36px);color:#f6e5b3;margin:8px 0}.citizen-hub-head p{font-size:12px;line-height:1.9;color:#b9cce0;margin:0}.citizen-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.citizen-hub-card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:8px;min-width:0;padding:17px;border:1px solid #65dce833;border-radius:19px;background:linear-gradient(145deg,#102b4a,#07172d);box-shadow:0 10px 24px #0003;transition:transform .2s,border-color .2s}.citizen-hub-card:hover{transform:translateY(-3px);border-color:#f4c65e88}.citizen-hub-mark{display:grid;place-items:center;align-self:flex-start;min-width:46px;height:39px;padding:0 10px;border-radius:12px;background:linear-gradient(140deg,#f7d98e,#b57d28);color:#17243a;font-weight:900;font-size:12px}.citizen-hub-card strong{font-size:14px;color:#fff0bd}.citizen-hub-card p{font-size:11px;line-height:1.9;color:#c5d7e8;margin:0;flex:1}.citizen-hub-card>span:last-child{font-size:10px;color:#65e0ef;font-weight:700}.citizen-hub-note{max-width:900px;margin:16px auto 0;color:#8ea7c1;font-size:10px;line-height:1.9;text-align:center}
+@media(max-width:760px){.citizen-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.citizen-hub-card{padding:13px;border-radius:15px}.citizen-hub-card:hover{transform:none}.citizen-hub{padding-top:28px}}
+@media(max-width:390px){.citizen-hub-grid{grid-template-columns:1fr}.citizen-hub-card{display:grid;grid-template-columns:auto 1fr;align-items:center}.citizen-hub-card p,.citizen-hub-card>span:last-child{grid-column:2}.citizen-hub-mark{grid-row:span 3}}
+</style></head>
 <body>
 <div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
  <div class="awon-intro-inner">
@@ -397,6 +401,17 @@ body.awon-fast-scroll .logo-core{animation-play-state:paused!important}
 <div class="hero-copy hero-right"><h1>كل ما تحتاجه<br><span>بمكان واحد</span></h1><p>من التعليم والخدمات إلى فرص العمل والأدوات الذكية… عَون تجمعلك البداية وتدلّك على الخطوة الجاية.</p><form class="hero-search" id="heroSearch"><input id="heroQuery" placeholder="ابحث عن خدمة، معلومة أو حل..." aria-label="ابحث عن خدمة"><button type="submit">ابحث</button></form><div class="hero-badges"><span>خدمات عراقية</span><span>مجالات متنوعة</span><span>تجربة متوافقة مع الأجهزة</span></div></div>
 </section>
 
+<section class="citizen-hub wrap" id="citizenHub" aria-labelledby="citizenHubTitle">
+ <div class="citizen-hub-head"><span class="province-kicker">خدمات قريبة من المواطن</span><h2 id="citizenHubTitle">مركز المواطن العراقي</h2><p>اختصارات لخدمات رسمية مهمة، وروابط مباشرة تساعدك تبدأ معاملتك من مصدرها.</p></div>
+ <div class="citizen-hub-grid">
+  <a class="citizen-hub-card" href="https://ur.gov.iq/" target="_blank" rel="noopener noreferrer"><span class="citizen-hub-mark">أور</span><strong>بوابة أور الحكومية</strong><p>ابحث عن الخدمات الإلكترونية حسب الوزارة أو نوع المعاملة.</p><span>فتح البوابة ↗</span></a>
+  <a class="citizen-hub-card" href="https://spa.gov.iq/umbrella/" target="_blank" rel="noopener noreferrer"><span class="citizen-hub-mark">مظلتي</span><strong>الحماية الاجتماعية</strong><p>التسجيل، البيان السنوي، تحديث البيانات، والاستعلامات المتاحة.</p><span>فتح منصة مظلتي ↗</span></a>
+  <a class="citizen-hub-card" href="https://ur.gov.iq/index/show-eservice/51434/10018/org" target="_blank" rel="noopener noreferrer"><span class="citizen-hub-mark">هوية</span><strong>خدمات البطاقة الوطنية</strong><p>اطّلع على الإجراءات والمعلومات الرسمية المتعلقة بالبطاقة الوطنية.</p><span>عرض تفاصيل الخدمة ↗</span></a>
+  <a class="citizen-hub-card" href="https://lvtd.gov.iq/mihan/Jobvacancy/JobList" target="_blank" rel="noopener noreferrer"><span class="citizen-hub-mark">عمل</span><strong>فرص العمل – مِهَن</strong><p>تصفّح فرص العمل والتدريب المنشورة عبر المنصة الرسمية.</p><span>البحث عن فرصة ↗</span></a>
+  <a class="citizen-hub-card" href="https://ur.gov.iq/index/show-eservice/50692/10044/org" target="_blank" rel="noopener noreferrer"><span class="citizen-hub-mark">تقاعد</span><strong>استعلامات التقاعد</strong><p>الوصول إلى خدمة الاستعلامات الإلكترونية لهيأة التقاعد.</p><span>فتح الاستعلامات ↗</span></a>
+  <a class="citizen-hub-card" href="https://ur.gov.iq/" target="_blank" rel="noopener noreferrer"><span class="citizen-hub-mark">شكوى</span><strong>الشكاوى ومتابعة الطلبات</strong><p>ابدأ من بوابة أور وابحث عن خدمة الشكاوى أو الاستعلامات المناسبة.</p><span>الوصول إلى الخدمات ↗</span></a>
+ </div><p class="citizen-hub-note">عَون دليل للوصول إلى الجهات، وليست جهة حكومية. تأكد من متطلبات ورسوم كل معاملة داخل الموقع الرسمي قبل التقديم.</p>
+</section>
 <section class="province-section wrap" id="iraqProvinces">
  <div class="province-heading"><span class="province-kicker">خريطة الانتماء</span><h2>محافظات العراق الـ18</h2><p>من الشمال للجنوب… اكتشف محافظات بلدنا، واضغط على أي مجسّم حتى تشوف معلوماتها وروابطها المتاحة.</p></div>
  <div class="province-stage" id="provinceStage" aria-label="محافظات العراق"></div>
@@ -842,7 +857,35 @@ document.getElementById('makeCV').addEventListener('click',()=>{
  const esc=s=>s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const section=(heading,value)=>value?'<section><h2>'+heading+'</h2><p>'+esc(value).replace(/\\n/g,'<br>')+'</p></section>':'';
  const skillList=skills?'<section><h2>المهارات</h2><p>'+esc(skills).split(',').map(x=>x.trim()).filter(Boolean).join(' · ')+'</p></section>':'';
- const html='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>السيرة الذاتية - '+esc(name)+'</title><style>body{font-family:Arial,sans-serif;color:#182438;margin:0;padding:38px;line-height:1.9}header{border-bottom:3px solid #b68a35;padding-bottom:15px}h1{margin:0;color:#122c4d;font-size:30px}header p{margin:4px 0;color:#65748a}h2{font-size:16px;color:#8c6827;border-bottom:1px solid #ddd;padding-bottom:5px}section{margin-top:22px}p{white-space:normal}@media print{body{padding:18mm}}</style><body><header><h1>'+esc(name)+'</h1><p>'+esc(title)+'</p><p>'+[email,phone].filter(Boolean).map(esc).join(' | ')+'</p></header>'+section('التعليم والمؤهلات',education)+section('الخبرات والمشاريع',experience)+skillList+'</body></html>';
+ const html='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>السيرة الذاتية - '+esc(name)+'</title><style>body{font-family:Arial,sans-serif;color:#182438;margin:0;padding:38px;line-height:1.9}header{border-bottom:3px solid #b68a35;padding-bottom:15px}h1{margin:0;color:#122c4d;font-size:30px}header p{margin:4px 0;color:#65748a}h2{font-size:16px;color:#8c6827;border-bottom:1px solid #ddd;padding-bottom:5px}section{margin-top:22px}p{white-space:normal}@media print{body{padding:18mm}}</style><body><header><h1>'+esc(name)+'</h1><p>'+esc(title)+'</p><p>'+[email,phone].filter(Boolean).map(esc).join(' | ')+'</p></header>'+section('التعليم والمؤهلات',education)+section('الخبرات والمشاريع',experience)+skillList+'<script id="awon-robust-image-fallback-v28">
+(function(){
+ const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ window.awonFallbackImage=function(title,subtitle,color){
+  const t=esc(title),sub=esc(subtitle),c=/^#[0-9a-f]{6}$/i.test(color||'')?color:'#4a9eb8';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c+'"/><stop offset="1" stop-color="#07172d"/></linearGradient><radialGradient id="r"><stop stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="900" height="520" rx="32" fill="url(#g)"/><circle cx="720" cy="110" r="280" fill="url(#r)"/><path d="M0 390 Q170 290 330 400 T650 370 T900 330 V520 H0Z" fill="#031126" opacity=".45"/><g fill="none" stroke="#fff" stroke-opacity=".23"><circle cx="700" cy="260" r="150"/><circle cx="700" cy="260" r="205"/><path d="M460 260H900M700 40V480"/></g><rect x="54" y="62" width="12" height="115" rx="6" fill="#f4c65e"/><text x="92" y="120" fill="#fff" font-family="Tahoma,Arial,sans-serif" font-size="44" font-weight="700">'+t+'</text><text x="92" y="174" fill="#f7d98e" font-family="Tahoma,Arial,sans-serif" font-size="23">'+sub+'</text><text x="92" y="450" fill="#fff" fill-opacity=".68" font-family="Tahoma,Arial,sans-serif" font-size="18">عَون • دليل عراقي</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ };
+ document.querySelectorAll('.service[data-category]').forEach(card=>{
+  let img=card.querySelector('.service-title-image');
+  if(!img){img=document.createElement('img');img.className='service-title-image';img.alt='';img.setAttribute('aria-hidden','true');img.loading='lazy';img.decoding='async';card.prepend(img);}
+  const title=card.querySelector('h3')?.textContent||'مجال عَون',category=card.dataset.category;
+  img.onerror=()=>{img.onerror=null;img.src=window.awonFallbackImage(title,'صورة توضيحية للمجال',getComputedStyle(card).getPropertyValue('--p1'));card.classList.add('image-fallback')};
+  if(img.complete&&img.naturalWidth===0)img.onerror();
+ });
+ document.querySelectorAll('.subservice-photo').forEach(wrap=>{
+  let img=wrap.querySelector('img');
+  if(!img){img=document.createElement('img');img.alt='صورة توضيحية للخدمة';img.loading='lazy';img.decoding='async';wrap.append(img);}
+  const card=wrap.closest('.subservice')||wrap.parentElement,title=card?.querySelector('h3,strong')?.textContent||'خدمة عَون';
+  img.onerror=()=>{img.onerror=null;img.src=window.awonFallbackImage(title,'خدمة للمواطن', '#317f9b');wrap.classList.add('photo-fallback')};
+  if(img.complete&&img.naturalWidth===0)img.onerror();
+ });
+ document.querySelectorAll('.province-photo img').forEach(img=>{
+  const wrap=img.parentElement,alt=img.alt||'محافظة عراقية';
+  if(img.src.startsWith('data:image/svg+xml'))return;
+  img.addEventListener('error',()=>{if(img.dataset.awonFallback)return;img.dataset.awonFallback='1';wrap.classList.add('photo-unavailable');img.src=window.awonFallbackImage(alt,'معلم ومحافظة عراقية','#477c9e')},{once:true});
+ });
+})();
+</script></body></html>';
  const w=window.open('','_blank');if(!w){alert('اسمح بفتح النافذة المنبثقة حتى تطبع السيرة أو تحفظها PDF.');return}w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),350);
 });
 const imageInput=document.getElementById('imageFile'),quality=document.getElementById('imageQuality');
@@ -970,7 +1013,7 @@ document.getElementById('clearChecks').addEventListener('click',()=>{checks=[];s
  provinces.forEach((p,i)=>{
   const b=document.createElement('button');b.type='button';b.className='province-card';b.style.setProperty('--p1',p[1]);b.style.setProperty('--p2',p[2]);b.style.setProperty('--glow',p[1]+'88');
   b.innerHTML='<span class="province-number">IRAQ • '+String(i+1).padStart(2,'0')+'</span><span class="province-photo"><img loading="lazy" decoding="async" alt=""></span><span class="province-landmark"></span><strong></strong>';
-  const photo=b.querySelector('.province-photo img');photo.alt=p[0]+' - '+p[4];photo.referrerPolicy='no-referrer';photo.dataset.fallback='0';photo.src=p[5];photo.onerror=()=>{if(photo.dataset.fallback==='0'){photo.dataset.fallback='1';const filePage=p[6]||'';const fileTitle=filePage.includes('/wiki/File:')?filePage.split('/wiki/File:')[1]:'';if(fileTitle){photo.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+fileTitle+'?width=900';return;}}photo.parentElement.classList.add('photo-unavailable');photo.remove()};
+  const photo=b.querySelector('.province-photo img');photo.alt=p[0]+' - '+p[4];photo.referrerPolicy='no-referrer';photo.dataset.fallback='0';photo.src=p[5];photo.onerror=()=>{if(photo.dataset.fallback==='0'){photo.dataset.fallback='1';const filePage=p[6]||'';const fileTitle=filePage.includes('/wiki/File:')?filePage.split('/wiki/File:')[1]:'';if(fileTitle){photo.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+fileTitle+'?width=900';return;}}photo.parentElement.classList.add('photo-unavailable');photo.alt=p[0]+' — '+p[4];photo.onerror=null;photo.src=awonFallbackImage(p[0],p[4],p[1]);};
   b.querySelector('.province-landmark').textContent=p[4];
   b.querySelector('strong').textContent=p[0];
   b.addEventListener('click',()=>{
