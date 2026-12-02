@@ -1382,17 +1382,26 @@ document.getElementById('year').textContent=new Date().getFullYear();
  const searchResults=document.getElementById('siteSearchResults');
  if(searchResults&&searchResults.parentNode)searchResults.parentNode.insertBefore(panel,searchResults.nextSibling);
  const list=panel.querySelector('.awon-favorites-list');
+ const RECENT='awon_recent_categories_v1';
+ let recent=[];try{const parsed=JSON.parse(localStorage.getItem(RECENT)||'[]');if(Array.isArray(parsed))recent=parsed.filter(x=>typeof x==='string').slice(0,5)}catch{}
  function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}}
  function render(){
   list.textContent='';
   const chosen=cards.filter(c=>saved.includes(c.dataset.category));
-  panel.hidden=!chosen.length;
-  chosen.forEach(card=>{
-   const b=document.createElement('button');b.type='button';b.className='awon-favorite-chip';
-   b.textContent=(card.querySelector('h3')?.textContent||card.dataset.category).trim();
-   b.addEventListener('click',()=>window.navigateAwon&&window.navigateAwon({type:'category',key:card.dataset.category}));
-   list.appendChild(b);
-  });
+  const visited=recent.map(key=>cards.find(c=>c.dataset.category===key)).filter(Boolean);
+  panel.hidden=!chosen.length&&!visited.length;
+  function addGroup(label,items){
+   if(!items.length)return;
+   const heading=document.createElement('div');heading.style.cssText='flex-basis:100%;color:#8fe6ee;font-size:10px;padding:5px 2px 1px';heading.textContent=label;list.appendChild(heading);
+   items.forEach(card=>{
+    const b=document.createElement('button');b.type='button';b.className='awon-favorite-chip';
+    b.textContent=(card.querySelector('h3')?.textContent||card.dataset.category).trim();
+    b.addEventListener('click',()=>window.navigateAwon&&window.navigateAwon({type:'category',key:card.dataset.category}));
+    list.appendChild(b);
+   });
+  }
+  addGroup('★ أقسامك المفضّلة',chosen);
+  addGroup('↺ آخر ما زرت',visited.filter(c=>!saved.includes(c.dataset.category)));
  }
  cards.forEach(card=>{
   if(getComputedStyle(card).position==='static')card.style.position='relative';
@@ -1406,6 +1415,13 @@ document.getElementById('year').textContent=new Date().getFullYear();
    persist();update();render();
   });
   card.appendChild(b);update();
+  card.addEventListener('click',event=>{
+   if(event.target.closest('.awon-fav-toggle'))return;
+   const key=card.dataset.category;
+   recent=[key,...recent.filter(x=>x!==key)].slice(0,5);
+   try{localStorage.setItem(RECENT,JSON.stringify(recent))}catch{}
+   render();
+  });
  });
  render();
 })();
