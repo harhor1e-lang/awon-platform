@@ -498,7 +498,10 @@ footer{border-top-color:#75f0e01d;background:linear-gradient(180deg,transparent,
 @media(prefers-reduced-motion:reduce){
  .province-card:before,.chip-a,.chip-b,.chip-c,.orbit,.logo-core{animation:none!important}
 }
-</style></head>
+</style><style id="awon-account-notice-style">
+.awon-account-notice{position:fixed;z-index:9999;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,12px);width:min(92vw,480px);padding:14px 17px;border:1px solid #75f0e077;border-radius:15px;background:#071a30;color:#e9f8ff;box-shadow:0 12px 36px #0008;font:600 13px/1.9 "Tajawal",sans-serif;text-align:center;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s}.awon-account-notice.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}@media(prefers-reduced-motion:reduce){.awon-account-notice{transition:none}}
+</style>
+</head>
 <body>
 <div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
  <div class="awon-intro-inner">
@@ -1646,6 +1649,4 @@ if(results){const clear=document.createElement('button');clear.type='button';cle
 </script><script id="awon-account-stage-notice">
 (()=>{const links=document.querySelectorAll('a[href="#account"]');if(!links.length)return;let notice;function showNotice(){if(!notice){notice=document.createElement('div');notice.className='awon-account-notice';notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');document.body.append(notice)}notice.textContent='التسجيل الحقيقي قيد التجهيز للمرحلة الأخيرة. لا تدخل رقم هاتفك أو معلوماتك الشخصية حالياً.';notice.classList.add('is-visible');clearTimeout(notice._hide);notice._hide=setTimeout(()=>notice.classList.remove('is-visible'),4800)}links.forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showNotice()}));})();
 </script>
-<style id="awon-account-notice-style">
-.awon-account-notice{position:fixed;z-index:9999;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,12px);width:min(92vw,480px);padding:14px 17px;border:1px solid #75f0e077;border-radius:15px;background:#071a30;color:#e9f8ff;box-shadow:0 12px 36px #0008;font:600 13px/1.9 "Tajawal",sans-serif;text-align:center;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s}.awon-account-notice.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}@media(prefers-reduced-motion:reduce){.awon-account-notice{transition:none}}
-</style></body></html>
+</body></html>
