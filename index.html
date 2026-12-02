@@ -173,8 +173,22 @@ body>header,body>main,body>footer{position:relative;z-index:1}
  .province-card:hover .province-photo img{transform:scale(1.055)}
 }
 @media(prefers-reduced-motion:reduce){.orbit,.logo-core,.province-card:before{animation:none!important}}
+
+/* Lightweight independent opening screen */
+.awon-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#12345a 0%,#071a34 48%,#030c1b 100%);opacity:1;visibility:visible;transition:opacity .32s ease,visibility .32s ease}
+.awon-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.awon-intro-inner{width:min(420px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:13px}
+.awon-intro-mark{width:82px;height:82px;display:grid;place-items:center;border:1px solid #f4c65e99;border-radius:26px 26px 26px 8px;color:var(--gold2);font:700 54px/1 "Aref Ruqaa",serif;box-shadow:0 0 0 7px #f4c65e0c,0 0 34px #55e3f022,inset 0 0 22px #f4c65e12}
+.awon-intro-title{margin:0;color:#fff;font:700 39px/1.25 "Aref Ruqaa",serif}
+.awon-intro-tagline{margin:0;color:#c9d8e9;font:500 14px/1.8 "Tajawal",sans-serif}
+.awon-intro-enter{margin-top:9px;padding:10px 25px;border:1px solid #f4c65e99;border-radius:999px;background:linear-gradient(120deg,#f4c65e,#ffe29a);color:#07172d;font:700 14px "Tajawal",sans-serif;cursor:pointer;box-shadow:0 7px 24px #f4c65e22}
+.awon-intro-enter:focus-visible{outline:3px solid #55e3f0;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.awon-intro{transition:none}}
 </style></head>
 <body>
+<div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
+ <div class="awon-intro-inner"><div class="awon-intro-mark" aria-hidden="true">ع</div><h1 class="awon-intro-title">عَون</h1><p class="awon-intro-tagline">منصة عراقية تجمعنا… وتسهّل طريقك</p><button class="awon-intro-enter" id="awonIntroEnter" type="button">ابدأ الاستخدام</button></div>
+</div>
 <canvas id="awonScene" aria-hidden="true"></canvas>
 <header class="topbar"><div class="wrap nav">
 <a class="brand" href="#home"><span class="brand-mark">ع</span><span><span class="brand-name">عَون</span></span></a>
@@ -269,7 +283,21 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 </div></div></section><section class="wrap trust" id="about"><div class="trust-item"><strong>من العراق… وللجميع</strong><p>فكرة عراقية بطموح واسع، تجمع المعرفة والخدمات بمكان واحد.</p></div><div class="trust-center">عَون .. خطوة نحو عراق أرقى</div><div class="trust-item"><strong>طموح يتطور باستمرار</strong><p>نضيف الخدمات تدريجياً ونتأكد من عملها قبل إعلانها للناس.</p></div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> منصة عَون — جميع الحقوق محفوظة</span><span>من العراق .. لكل الناس</span></div></footer>
-<script>
+<script>(function(){
+ const intro=document.getElementById('awonIntro');
+ const enter=document.getElementById('awonIntroEnter');
+ if(!intro||!enter)return;
+ let closed=false;
+ function closeIntro(){
+  if(closed)return;
+  closed=true;
+  intro.classList.add('is-leaving');
+  window.setTimeout(()=>{intro.hidden=true;intro.setAttribute('aria-hidden','true');},360);
+ }
+ enter.addEventListener('click',closeIntro);
+ window.setTimeout(closeIntro,1150);
+})();
+
 const menu=document.getElementById('menu'),menuBtn=document.getElementById('menuBtn');menuBtn.addEventListener('click',()=>menu.classList.toggle('open'));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
 const search=document.getElementById('search'),cards=[...document.querySelectorAll('.service')];function filterCards(){const q=search.value.trim().toLowerCase();cards.forEach(c=>c.hidden=!(c.innerText+' '+c.dataset.words).toLowerCase().includes(q))}search.addEventListener('input',filterCards);
 document.getElementById('heroSearch').addEventListener('submit',e=>{e.preventDefault();search.value=document.getElementById('heroQuery').value;filterCards();document.getElementById('services').scrollIntoView({behavior:'smooth'})});
