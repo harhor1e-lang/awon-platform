@@ -426,7 +426,7 @@ function buildSiteSearchIndex(){
  document.querySelectorAll('main h1,main h2,main h3,main h4,main p,main li,main button,main a,main .province-card,main .tool-note,main .directory-notice').forEach(node=>{
   if(node.closest('#siteSearchResults'))return;
   const text=(node.textContent||'').trim();if(text.length<3)return;
-  items.push({title:text.slice(0,150),text:text+' '+(node.getAttribute('aria-label')||'')+' '+(node.getAttribute('data-words')||''),url:node.tagName==='A'?node.href:'',type:'محتوى من الموقع',elementId:node.id||'',node});
+  items.push({title:text.slice(0,150),text:text+' '+(node.getAttribute('aria-label')||'')+' '+(node.getAttribute('data-words')||''),url:node.tagName==='A'&&node.hostname!==location.hostname?node.href:'',type:'محتوى من الموقع',elementId:node.id||'',category:node.dataset.category||'',node});
  });
  cards.forEach(card=>items.push({title:card.querySelector('h3')?.textContent||'مجال',text:card.textContent+' '+card.dataset.words,type:'مجال',category:card.dataset.category}));
  Object.entries(categoryInfo).forEach(([key,value])=>items.push({title:value[0],text:[value[0],value[1],...(value[2]||[])].join(' '),type:'مجال',category:key}));
@@ -456,10 +456,10 @@ function filterCards(){
   const excerpt=document.createElement('p');excerpt.textContent=(item.text||'').replace(/\s+/g,' ').slice(0,220);row.append(excerpt);
   const action=document.createElement('button');action.type='button';action.className='search-result-action';action.textContent=item.url?'فتح الرابط':item.category?'فتح المجال':item.province?'عرض المحافظة':'عرض القسم';
   action.addEventListener('click',()=>{
-   if(item.url){window.open(item.url,'_blank','noopener,noreferrer');return;}
    if(item.category&&window.navigateAwon){window.navigateAwon({type:'category',key:item.category});return;}
    if(item.province){window.navigateAwon&&window.navigateAwon({type:'provinces'});const card=[...document.querySelectorAll('.province-card')].find(el=>normalizeSearchText(el.textContent).includes(normalizeSearchText(item.province)));if(card)card.click();return;}
-   if(item.elementId){const node=document.getElementById(item.elementId);if(node){node.hidden=false;node.scrollIntoView({behavior:'smooth',block:'center'});return;}}
+   if(item.url){window.open(item.url,'_blank','noopener,noreferrer');return;}
+   if(item.elementId){const node=document.getElementById(item.elementId);if(node){window.navigateAwon&&window.navigateAwon({type:'home'});node.hidden=false;node.scrollIntoView({behavior:'smooth',block:'center'});return;}}
    window.navigateAwon&&window.navigateAwon({type:'home'});
   });
   row.append(action);searchResults.append(row);
