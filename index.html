@@ -224,7 +224,7 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 .s-tools{background-image:url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=78")}
 .s-community{background-image:url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=78")}
 .s-health{background-image:url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=78")}
-.s-finance{background-image:url("https://images.unsplash.com/photo-146 경제?auto=format&fit=crop&w=800&q=78")}
+.s-finance{background-image:url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=78")}
 .s-tech{background-image:url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=78")}
 .s-culture{background-image:url("https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=800&q=78")}
 .s-home{background-image:url("https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=800&q=78")}
@@ -360,11 +360,11 @@ body.awon-fast-scroll .logo-core{animation-play-state:paused!important}
 (function(){
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  document.querySelectorAll('.service-title-image').forEach(img=>{
-  img.onerror=()=>{const card=img.closest('.service');img.remove();if(card)card.classList.add('image-fallback')};
+  img.onerror=()=>{const card=img.closest('.service');if(card)card.classList.add('image-fallback')};
   img.onload=()=>{const card=img.closest('.service');if(card)card.classList.remove('image-fallback')};
  });
  document.querySelectorAll('.subservice-photo img').forEach(img=>{
-  img.onerror=()=>{img.remove();const wrap=img.closest('.subservice-photo');if(wrap)wrap.classList.add('photo-fallback')};
+  img.onerror=()=>{const wrap=img.closest('.subservice-photo');if(wrap)wrap.classList.add('photo-fallback')};
  });
  /* Province images keep their existing two-source recovery handler. */
  if(reduce)return;
