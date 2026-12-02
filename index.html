@@ -1406,27 +1406,50 @@ document.getElementById('year').textContent=new Date().getFullYear();
   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
  }
 })();
-</script><script id="awon-robust-image-fallback-v28">
+</script><script id="awon-image-recovery-v29">
 (function(){
- const fallback='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#326b91"/><stop offset="1" stop-color="#07172d"/></linearGradient></defs><rect width="800" height="420" rx="30" fill="url(#a)"/><circle cx="610" cy="120" r="220" fill="#fff" opacity=".08"/><circle cx="610" cy="120" r="160" fill="none" stroke="#f4c65e" stroke-opacity=".5" stroke-width="3"/><path d="M0 340 Q180 260 360 360 T800 300 V420 H0Z" fill="#020c1c" opacity=".45"/><path d="M80 90h8v120h-8z" fill="#f4c65e"/></svg>');
- function recover(img,container,cls){
-  if(!img)return;
-  img.onerror=function(){img.onerror=null;img.src=fallback;if(container&&cls)container.classList.add(cls);};
-  if(img.complete&&img.naturalWidth===0)img.onerror();
+ const categoryPhotos={
+  ai:'1677442136019-21780ecad995',education:'1503676260728-1c00da094a0b',citizen:'1486406146926-c627a92ad1ab',
+  work:'1521737711867-e3b97375f902',tools:'1498050108023-c5249f4df085',community:'1529156069898-49953e39b3ac',
+  health:'1576091160399-112ba8d25d1d',finance:'1554224155-6726b3ff858f',technology:'1677442136019-21780ecad995',
+  culture:'1513364776144-60967b0f800f',daily:'1600607687939-ce8a6c25118c',travel:'1500530855697-b586d89ba3ee',
+  business:'1497366754035-f200968a6e72',environment:'1470071459604-3b5ec3a7fe05'
+ };
+ function svgArt(title,subtitle,c1,c2,kind){
+  const clean=x=>String(x||'').replace(/[&<>\\"']/g,'').slice(0,55);
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><rect width="800" height="420" fill="url(#bg)"/><circle cx="650" cy="85" r="55" fill="#fff" opacity=".2"/><path d="M0 300L160 205 280 280 440 150 800 300V420H0Z" fill="#06152b" opacity=".5"/><path d="M260 300V190H540V300M220 190L400 95 580 190M340 300V220H460V300" fill="none" stroke="#f5d78b" stroke-width="12" stroke-linejoin="round" opacity=".9"/><text x="400" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="35" font-weight="700" fill="#fff">'+clean(title)+'</text><text x="400" y="390" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#e5f3ff">'+clean(subtitle)+'</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ }
+ function setFallback(img,container,cls,title,subtitle,c1,c2){
+  img.onerror=null;
+  img.src=svgArt(title,subtitle,c1,c2);
+  if(container&&cls)container.classList.add(cls);
  }
  document.querySelectorAll('.service[data-category]').forEach(card=>{
   let img=card.querySelector('.service-title-image');
   if(!img){img=document.createElement('img');img.className='service-title-image';img.alt='';img.setAttribute('aria-hidden','true');img.loading='lazy';img.decoding='async';card.prepend(img);}
-  recover(img,card,'image-fallback');
+  const key=card.dataset.category||'';
+  if(!img.getAttribute('src'))img.src='https://images.unsplash.com/photo-'+(categoryPhotos[key]||'1524504388940-b1c1722653e1')+'?auto=format&fit=crop&w=900&q=80';
+  img.onerror=function(){setFallback(img,card,'image-fallback',card.querySelector('.service-title')?.textContent||card.textContent.trim(), 'عَون • مجال عراقي', '#326b91','#07172d');};
+  if(img.complete&&img.naturalWidth===0)img.onerror();
  });
- document.querySelectorAll('.subservice-photo').forEach(wrap=>{
-  let img=wrap.querySelector('img');
-  if(!img){img=document.createElement('img');img.alt='صورة توضيحية للخدمة';img.loading='lazy';img.decoding='async';wrap.append(img);}
-  recover(img,wrap,'photo-fallback');
+ document.querySelectorAll('.subservice-photo img').forEach(img=>{
+  const wrap=img.closest('.subservice-photo');
+  img.onerror=function(){setFallback(img,wrap,'photo-fallback',img.alt||'خدمة من عَون','دليل وخدمات','#315e86','#07172d');};
+  if(!img.getAttribute('src'))img.onerror();
+  else if(img.complete&&img.naturalWidth===0)img.onerror();
  });
  document.querySelectorAll('.province-photo img').forEach(img=>{
-  if(img.src.startsWith('data:image/svg+xml'))return;
-  img.addEventListener('error',function(){if(img.dataset.awonFallback)return;img.dataset.awonFallback='1';img.src=fallback;img.parentElement.classList.add('photo-unavailable');},{once:true});
+  const card=img.closest('.province-card'),wrap=img.parentElement;
+  if(img.src.startsWith('data:image/svg+xml')&&img.dataset.provinceFallback==='1')return;
+  img.onerror=function(){
+   img.dataset.provinceFallback='1';
+   const name=card?.querySelector('strong')?.textContent||img.alt||'محافظة عراقية';
+   const landmark=card?.querySelector('.province-landmark')?.textContent||'معلم من العراق';
+   const c1=card?.style.getPropertyValue('--p1')||'#367c9e',c2=card?.style.getPropertyValue('--p2')||'#07172d';
+   setFallback(img,wrap,'photo-unavailable','محافظة '+name,landmark,c1,c2);
+  };
+  if(img.complete&&img.naturalWidth===0)img.onerror();
  });
 })();
 </script><script id="awon-favorites-feature-v1">
