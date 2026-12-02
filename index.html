@@ -469,7 +469,18 @@ footer{border-top-color:#75f0e01d;background:linear-gradient(180deg,transparent,
 .awon-date-count{color:#9df4e8;font-weight:800;font-size:18px;display:block;margin:6px 0}
 @media(max-width:700px){.awon-path-planner select,.awon-path-planner input,.awon-date-tracker input{font-size:16px}}
 </style>
-</head>
+<style id="awon-usability-layer">
+.awon-search-help{margin:12px 0 20px;padding:14px 15px;border:1px solid #65dce82b;border-radius:16px;background:linear-gradient(130deg,#0d2945dd,#07182ddd);box-shadow:0 8px 24px #0002}
+.awon-search-help>p{margin:0 0 10px;color:#d8e7f5;font-size:12px;line-height:1.8}.awon-search-help strong{color:#f2d58f}
+.awon-quick-links{display:flex;flex-wrap:wrap;gap:8px}
+.awon-quick-links button{min-height:38px;padding:8px 13px;border-radius:11px;border:1px solid #6ce0e53a;background:#102f4c;color:#e8f5ff;font:inherit;font-size:12px;cursor:pointer;transition:background .16s,border-color .16s}
+.awon-quick-links button:hover,.awon-quick-links button:focus-visible{background:#17415d;border-color:#f0cb75;outline:2px solid #f0cb7540;outline-offset:2px}
+.awon-search-hint{margin-top:10px;color:#9fb8ce;font-size:10px;line-height:1.8}
+#siteSearchResults .search-result-action{min-height:40px;padding-inline:14px}
+#search{min-height:48px}
+@media(max-width:600px){.awon-search-help{padding:12px}.awon-quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.awon-quick-links button{min-width:0;padding:8px 6px;font-size:11px}.awon-search-hint{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.awon-quick-links button{transition:none}}
+</style></head>
 <body>
 <div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
  <div class="awon-intro-inner">
@@ -523,7 +534,16 @@ footer{border-top-color:#75f0e01d;background:linear-gradient(180deg,transparent,
  <p class="directory-footnote">الدليل قيد التوسعة والتدقيق المستمر. وجود رابط هنا لا يعني أن عَون جهة حكومية أو تمثل المؤسسة.</p>
 </section>
 <section class="section wrap" id="services"><div class="section-head"><div class="eyebrow">بوابتك إلى مجالات الحياة</div><h2>كل مجال إله مكانه بعَون</h2><p>من الدراسة والمعاملات إلى المشاريع والثقافة… اختار اللي يفيدك، وإحنا نرتّبلك الطريق.</p></div>
-<div class="searchbar">⌕ <input id="search" type="search" placeholder="ابحث عن أي كلمة داخل عَون..." aria-label="بحث شامل في جميع أقسام وخدمات عَون"></div><div id="siteSearchResults" class="site-search-results" hidden aria-live="polite"></div>
+<div class="searchbar">⌕ <input id="search" type="search" placeholder="ابحث عن أي كلمة داخل عَون..." aria-label="بحث شامل في جميع أقسام وخدمات عَون"></div><div id="siteSearchResults" class="site-search-results" hidden aria-live="polite"></div><div class="awon-search-help" aria-label="طرق الوصول السريع">
+<p><strong>تريد توصل بسرعة؟</strong> اكتب كلمة من طلبك، أو اختار اختصار من هنا.</p>
+<div class="awon-quick-links">
+<button type="button" data-awon-search="معاملات المواطن">معاملات المواطن</button>
+<button type="button" data-awon-search="المدارس والتعليم">الدراسة والتعليم</button>
+<button type="button" data-awon-search="وظائف وفرص">العمل والفرص</button>
+<button type="button" data-awon-search="المؤسسات العراقية">المؤسسات الرسمية</button>
+<button type="button" data-awon-search="محافظات العراق">محافظات العراق</button>
+<button type="button" data-awon-search="أدوات عون">الأدوات المجانية</button>
+</div><div class="awon-search-hint">١. ابحث أو اختار مجال · ٢. افتح الخدمة · ٣. استخدم «رجوع» حتى ترجع خطوة</div></div>
 <div class="cards" id="cards">
 <a class="service s-ai" data-category="ai" id="ai" data-words="المساعد الذكي اسأل سؤال جواب مساعد" href="#category-view"><div class="symbol">✧</div><h3>المساعد الذكي</h3><p>اسأل، افهم، وخلي المساعد يعينك توصل للمعلومة.</p><span class="go">←</span></a>
 <a class="service s-edu" data-category="education" id="education" data-words="التعليم المعرفة تعلم كتب دورات" href="#category-view"><div class="symbol">▱</div><h3>التعليم والمعرفة</h3><p>تعلّم، اكتشف، وطور معلوماتك خطوة بخطوة.</p><span class="go">←</span></a>
@@ -1519,4 +1539,12 @@ let list=[];try{list=JSON.parse(localStorage.getItem('awon_shopping_v1')||'[]')}
 $('awBuyAdd').onclick=()=>{let name=$('awBuyName').value.trim(),price=+$('awBuyPrice').value;if(!name||price<0||!Number.isFinite(price))return;$('awBuyName').value='';$('awBuyPrice').value='';list.push({name,price,done:false});persist();render()};$('awBuyClear').onclick=()=>{list=[];persist();render()};render();
 $('awFocusSave').onclick=()=>{let task=$('awFocusTask').value.trim(),m=+$('awFocusMinutes').value,b=+$('awFocusBreak').value;if(!task||m<5||m>180||b<1||b>60){$('awFocusOut').textContent='أدخل مهمة ومدداً ضمن الحدود الموضحة.';return}let v={task,m,b};try{localStorage.setItem('awon_focus_plan_v1',JSON.stringify(v))}catch{}$('awFocusOut').textContent='الخطة: '+task+' — '+m+' دقيقة تركيز ثم '+b+' دقائق استراحة. هذا تخطيط وليس مؤقتاً أو تنبيهاً بالخلفية.'};
 let visit='';$('awVisitBuild').onclick=()=>{let q=$('awVisitQuestions').value.split('\n').map(x=>x.trim()).filter(Boolean),d=$('awVisitDocs').value.split('\n').map(x=>x.trim()).filter(Boolean);visit='تحضير: '+($('awVisitPlace').value.trim()||'موعد')+'\nأسئلة:\n'+(q.map((x,i)=>(i+1)+'. '+x).join('\n')||'راجع ما تريد الاستفسار عنه')+'\nقائمة التحقق:\n'+(d.map(x=>'□ '+x).join('\n')||'□ تحقق من المتطلبات الرسمية');$('awVisitOut').textContent=visit};$('awVisitCopy').onclick=async()=>{if(!visit)return;try{await navigator.clipboard.writeText(visit);$('awVisitOut').textContent='تم النسخ.'}catch{$('awVisitOut').textContent=visit}};
-})();</script></body></html>
+})();</script><script id="awon-search-usability">
+(()=>{const input=document.getElementById('search');if(!input)return;
+document.querySelectorAll('[data-awon-search]').forEach(button=>button.addEventListener('click',()=>{
+ input.value=button.getAttribute('data-awon-search')||'';input.dispatchEvent(new Event('input',{bubbles:true}));input.focus({preventScroll:true});input.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+}));
+const results=document.getElementById('siteSearchResults');
+if(results){const clear=document.createElement('button');clear.type='button';clear.className='search-result-action';clear.textContent='مسح البحث والعودة لكل المجالات';clear.style.cssText='display:block;margin:10px auto 2px';clear.addEventListener('click',()=>{input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));input.focus({preventScroll:true})});const observer=new MutationObserver(()=>{if(!results.hidden&&results.childElementCount&&!results.contains(clear))results.append(clear)});observer.observe(results,{childList:true});}
+})();
+</script></body></html>
