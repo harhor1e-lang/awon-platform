@@ -363,7 +363,7 @@ window.addEventListener('resize',()=>{
 const search=document.getElementById('search'),cards=[...document.querySelectorAll('.service')];function filterCards(){const q=search.value.trim().toLowerCase();cards.forEach(c=>c.hidden=!(c.innerText+' '+c.dataset.words).toLowerCase().includes(q))}search.addEventListener('input',filterCards);
 document.getElementById('heroSearch').addEventListener('submit',e=>{e.preventDefault();search.value=document.getElementById('heroQuery').value;filterCards();document.getElementById('services').scrollIntoView({behavior:'smooth'})});
 const categoryInfo={
-ai:['المساعد الذكي','اسأل عَون، اطلب شرحاً أو مساعدة في ترتيب أفكارك. هذه الخدمات يجري تجهيزها وربطها قبل إتاحتها.',['اسأل عَون','شرح وتبسيط','كتابة وصياغة']],
+ai:['المساعد الذكي','روابط مساعدة جاهزة للاستخدام، مع توضيح أن المساعد المباشر داخل موقع عَون يحتاج ربطاً تقنياً إضافياً.',['فتح مساعد محادثة','شرح وتبسيط','كتابة وصياغة']],
 education:['التعليم والمعرفة','مساحة للتعلم والمهارات والمصادر التعليمية.',['مكتبة تعليمية','اختبارات تفاعلية','تعلم المهارات']],
 citizen:['دليل المواطن العراقي','أدلة المعاملات والمؤسسات مع اعتماد المصادر الرسمية عند النشر.',['دليل الدوائر والمؤسسات','دليل المعاملات','النماذج والطلبات']],
 work:['العمل والفرص','فرص العمل والتدريب وتطوير المهارات بعد التحقق من المصدر.',['فرص العمل','التدريب والتطوير','السيرة الذاتية']],
