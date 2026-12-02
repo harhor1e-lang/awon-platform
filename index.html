@@ -360,9 +360,7 @@ body.awon-fast-scroll .logo-core{animation-play-state:paused!important}
  document.querySelectorAll('.subservice-photo img').forEach(img=>{
   img.onerror=()=>{img.remove();const wrap=img.closest('.subservice-photo');if(wrap)wrap.classList.add('photo-fallback')};
  });
- document.querySelectorAll('.province-photo img').forEach(img=>{
-  img.onerror=()=>{const wrap=img.closest('.province-photo');if(wrap)wrap.classList.add('photo-unavailable')};
- });
+ /* Province images keep their existing two-source recovery handler. */
  if(reduce)return;
  let frame=0,release;
  window.addEventListener('scroll',()=>{
