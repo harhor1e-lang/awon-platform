@@ -2,3 +2,16 @@
 /* Search result and expanded local tools */
 .search-result-heading{font-family:'Noto Kufi Arabic',sans-serif;font-size:16px;margin:24px 0 12px;color:#e7d39f}.tools-box{display:grid;gap:17px}.tool-panel{padding:18px;border:1px solid #ffffff18;border-radius:17px;background:linear-gradient(145deg,#102437,#0c1b2a)}.tool-panel h4{font-size:14px;margin:0 0 13px;color:#e8d6a6}.tool-panel textarea,.tool-panel input{width:100%;min-width:0;padding:12px;border:1px solid #ffffff20;border-radius:11px;background:#081827;color:#edf4f7;outline:none}.tool-panel textarea:focus,.tool-panel input:focus{border-color:#79dfd277;box-shadow:0 0 0 3px #79dfd21a}.tool-hint{font-size:10px;color:#8eabba;margin:8px 0}.tool-result{min-height:24px;font-size:12px;color:#83dfd1;margin:12px 0 0}.tool-result.negative{color:#efae9f}.tool-grid-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tool-grid-inputs label{display:grid;gap:6px;font-size:10px;color:#9bb0bf}.tool-grid-inputs input{font-size:12px}
 @media(max-width:600px){.tool-panel{padding:14px}.tool-grid-inputs{grid-template-columns:1fr 1fr}.search-result-heading{font-size:14px}}
+/* Developer social contacts */
+.developer-contact{display:flex;align-items:center;gap:13px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#102638,#0b1b29);transition:transform .22s,border-color .22s,background .22s}
+.developer-contact:hover{transform:translateY(-3px);border-color:#ffffff38}
+.developer-contact-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:14px;background:#ffffff12;color:#f4f7fb;font-size:24px;font-weight:700;font-family:Arial,sans-serif}
+.developer-contact-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.developer-contact-copy strong{font-size:14px;color:var(--text)}
+.developer-contact-copy small{font-size:10px;color:var(--muted);line-height:1.7}
+.developer-contact-wa{border-color:#25d36666;background:linear-gradient(110deg,#123f30,#0d2a26)}
+.developer-contact-wa .developer-contact-icon{background:#25d366;color:#07351f;box-shadow:0 0 22px #25d36625}
+.developer-contact-fb .developer-contact-icon{background:#1877f2}
+.developer-contact-tt .developer-contact-icon{background:#111;border:1px solid #ffffff35;text-shadow:2px 2px #25f4ee,-2px -2px #fe2c55}
+.developer-contact-tg .developer-contact-icon{background:#229ed9}
+@media(max-width:620px){.developer-contact{padding:14px}.developer-contact-icon{flex-basis:42px;width:42px;height:42px}}
