@@ -152,3 +152,19 @@ footer{background:linear-gradient(145deg,#eaf3fa,#f7fbff);border-color:#d5e4ef}f
 @media(max-width:850px){.developer-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:440px){.developer-links{gap:10px}.developer-links .dev-social{min-height:58px;padding:10px;border-radius:14px;gap:8px}.social-icon{width:33px;height:33px;flex-basis:33px}.social-icon svg{width:21px;height:21px}.social-label{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.developer-links .dev-social,.developer-links .dev-social:before{transition:none}.developer-links .dev-social:hover,.developer-links .dev-social:active{transform:none}}
+
+
+/* Compact, official-brand contact buttons */
+.developer-links .dev-social{min-height:48px;padding:8px 10px;gap:8px;border:0;border-radius:13px;color:#fff;box-shadow:0 4px 0 var(--social-depth),0 8px 16px #18344a20;transform:translateY(0);background:var(--social-brand)}
+.developer-links .dev-social.facebook{--social-brand:linear-gradient(135deg,#1877f2,#0866ff);--social-depth:#0b56c7}
+.developer-links .dev-social.tiktok{--social-brand:linear-gradient(135deg,#25252b,#08080a);--social-depth:#000}
+.developer-links .dev-social.telegram{--social-brand:linear-gradient(135deg,#37b5ed,#229ed9);--social-depth:#147eaf}
+.developer-links .dev-social.whatsapp{--social-brand:linear-gradient(135deg,#25d366,#128c48);--social-depth:#08783a;border:0;color:#fff;background:var(--social-brand);box-shadow:0 4px 0 var(--social-depth),0 8px 16px #13883f25}
+.developer-links .social-icon{width:29px;height:29px;flex-basis:29px;border-radius:9px;background:#ffffff20;color:#fff;box-shadow:inset 0 1px #ffffff50;transform:none}
+.developer-links .social-icon svg{width:17px;height:17px}
+.developer-links .social-label{font-size:11px;color:#fff}
+.developer-links .social-label small{font-size:9px;color:#ffffffd9}
+.developer-links .social-arrow{font-size:10px;color:#ffffffd9}
+.developer-links .dev-social:hover{transform:translateY(-3px) scale(1.015);border:0;box-shadow:0 7px 0 var(--social-depth),0 15px 22px #18344a28}
+.developer-links .dev-social:active{transform:translateY(2px) scale(.98);box-shadow:0 2px 0 var(--social-depth),0 4px 10px #18344a20}
+@media(max-width:440px){.developer-links .dev-social{min-height:44px;padding:7px 8px;gap:6px}.developer-links .social-icon{width:26px;height:26px;flex-basis:26px}.developer-links .social-icon svg{width:16px;height:16px}.developer-links .social-label{font-size:10px}}
