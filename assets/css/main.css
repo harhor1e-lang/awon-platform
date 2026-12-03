@@ -15,3 +15,5 @@
 .developer-contact-tt .developer-contact-icon{background:#111;border:1px solid #ffffff35;text-shadow:2px 2px #25f4ee,-2px -2px #fe2c55}
 .developer-contact-tg .developer-contact-icon{background:#229ed9}
 @media(max-width:620px){.developer-contact{padding:14px}.developer-contact-icon{flex-basis:42px;width:42px;height:42px}}
+
+.developer-info a,.developer-info button{display:none!important}.developer-contact-icon svg{display:block;width:25px;height:25px;overflow:visible}.developer-contact-tt .developer-contact-icon{background:#080808}.developer-contact-tg .developer-contact-icon{color:#fff}
