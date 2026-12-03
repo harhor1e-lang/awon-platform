@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081522"><meta name="description" content="عَون — منصة عراقية لخدمة الجميع، تجمع المعرفة والخدمات والأدوات والدليل المحلي.">
+<title>عَون — منصة عراقية لخدمة الجميع</title>
+<link rel="icon" href="./icon.svg"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/main.css?v=1">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="topbar"><a class="brand" href="./" aria-label="عَون الرئيسية"><span class="brand-symbol">ع</span><span><b>عَون</b><small>منصة عراقية لخدمة الجميع</small></span></a><button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button><nav id="mainNav"><a href="#areas">المجالات</a><a href="#governorates">المحافظات</a><a href="#institutions">دليل المؤسسات</a><button data-open="assistant">المساعد الذكي</button></nav></header>
+<main id="home">
+<section class="hero reveal">
+<div class="hero-tag"><span class="live-dot"></span> مساحة عراقية تجمع الطريق والمعلومة</div>
+<h1>كل طريق تحتاجه،<br><em>تلقاه بعَون.</em></h1>
+<p>من التعليم والخدمات إلى المعرفة والفرص والأدوات اليومية — مجالات واضحة، وروابط بوجهتها الصحيحة.</p>
+<div class="hero-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="ابحث عن مجال، خدمة، محافظة أو مؤسسة…" autocomplete="off"><button id="searchClear" aria-label="مسح البحث">×</button></div>
+<div class="hero-actions"><a class="primary-btn" href="#areas">استكشف المجالات <span>↙</span></a><button class="quiet-btn" data-open="directory">دليل الجهات العراقية <span>↗</span></button></div>
+<div class="hero-meta"><span>19 محافظة عراقية</span><span>مجالات متعددة</span><span>مصادر وروابط خارجية</span></div>
+<div class="hero-orbit" aria-hidden="true"><div class="orbit-ring r1"></div><div class="orbit-ring r2"></div><div class="orbit-ring r3"></div><div class="orbit-core">عَون</div><b class="orbit-point p1">معلومة</b><b class="orbit-point p2">خدمة</b><b class="orbit-point p3">فرصة</b></div>
+</section>
+<section class="section" id="areas"><div class="section-heading"><div><span class="eyebrow">01 / YOUR PATH</span><h2>بوابتك إلى مجالات الحياة</h2><p>كل مجال إله مكانه بعَون. اختار اللي يفيدك، وإحنا نرتّبلك الطريق.</p></div><span class="section-index">01</span></div><div class="area-grid" id="areaGrid"></div></section>
+<section class="section province-section" id="governorates"><div class="section-heading"><div><span class="eyebrow">02 / IRAQ MAP</span><h2>محافظات العراق الـ19</h2><p>تعرّف على المحافظة، معلمها، وروابطها المحلية المتاحة.</p></div><span class="section-index">02</span></div><div class="province-grid" id="provinceGrid"></div></section>
+<section class="section directory-section" id="institutions"><div class="section-heading"><div><span class="eyebrow">03 / PUBLIC DIRECTORY</span><h2>دليل المؤسسات العراقية</h2><p>وزارات وهيئات وبوابات عامة، مرتبة لتوصل للجهة المختصة.</p></div><span class="section-index">03</span></div><div class="directory-tools"><input id="directorySearch" type="search" placeholder="ابحث باسم المؤسسة أو اختصاصها…"><div class="filter-pills" id="directoryFilters"></div></div><div class="institution-grid" id="institutionGrid"></div><button class="load-more" id="directoryMore" hidden>عرض المزيد</button></section>
+<section class="section tools-section"><div class="section-heading"><div><span class="eyebrow">04 / EVERYDAY TOOLS</span><h2>أدوات تساعدك يومياً</h2><p>مساحة بسيطة للتخطيط والكتابة والحساب، بدون تعقيد.</p></div><span class="section-index">04</span></div><div class="tool-grid"><button class="tool-card" data-open="tools"><span class="tool-icon">✳</span><b>مركز الأدوات</b><small>حاسبة، ملاحظات، وقوائم محلية</small><span class="arrow">↗</span></button><button class="tool-card" data-open="assistant"><span class="tool-icon">⌘</span><b>المساعد الذكي</b><small>اسأل، رتّب فكرتك، وابحث داخل عَون</small><span class="arrow">↗</span></button><button class="tool-card" data-open="developer"><span class="tool-icon">↗</span><b>تواصل المطوّر</b><small>معلومات التواصل والملاحظات عن المنصة</small><span class="arrow">↗</span></button></div></section>
+<footer><div class="footer-brand"><span class="brand-symbol">ع</span><b>عَون</b></div><p>منصة عراقية لخدمة الجميع — الوصول للمعلومة يبدأ بخطوة واضحة.</p><div class="footer-links"><a href="#areas">المجالات</a><a href="#governorates">المحافظات</a><a href="#institutions">المؤسسات</a><button data-open="developer">المطوّر</button></div><small>الروابط تفتح المواقع الخارجية. عَون دليل وصول، وليست جهة حكومية.</small></footer>
+</main>
+<div class="view-layer" id="viewLayer" aria-hidden="true"><div class="view-panel"><div class="view-head"><button id="viewBack" aria-label="رجوع">←</button><div><small id="viewKicker">AWON / VIEW</small><h2 id="viewTitle">المجال</h2></div><button id="viewClose" aria-label="إغلاق">×</button></div><div class="view-content" id="viewContent"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./assets/js/app.js?v=1"></script><script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</body></html>
