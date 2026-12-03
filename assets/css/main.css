@@ -129,3 +129,26 @@ footer{background:linear-gradient(145deg,#eaf3fa,#f7fbff);border-color:#d5e4ef}f
 @keyframes devCardIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:640px){.developer-info summary{width:100%;justify-content:center}.developer-card{border-radius:17px}.developer-links>*{flex:1 1 auto;justify-content:center}.developer-card-top{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.developer-card{animation:none}.developer-info summary,.developer-links a{transition:none}}
+
+/* Brand-led, tactile 3D social buttons */
+.developer-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px;perspective:900px}
+.developer-links .dev-social{position:relative;display:flex;align-items:center;gap:10px;min-width:0;min-height:62px;padding:12px 13px;border:1px solid #d6e5ef;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#f2f8fc 72%,#e8f2f9 100%);color:#284d6b;text-decoration:none;box-shadow:0 7px 0 #d9e5ed,0 12px 25px #496d8a16,inset 0 1px #fff;transform:translateY(0) rotateX(0);transform-style:preserve-3d;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;overflow:hidden}
+.developer-links .dev-social:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 15%,#ffffffb0 48%,transparent 75%);transform:translateX(-130%);transition:transform .6s}
+.developer-links .dev-social:hover{transform:translateY(-5px) rotateX(5deg) rotateY(-3deg);box-shadow:0 12px 0 #d9e5ed,0 22px 34px #496d8a24,inset 0 1px #fff;border-color:#b8d5e6}
+.developer-links .dev-social:hover:before{transform:translateX(130%)}
+.developer-links .dev-social:active{transform:translateY(2px) scale(.98);box-shadow:0 3px 0 #d9e5ed,0 7px 15px #496d8a18}
+.social-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:12px;background:#eaf2f8;box-shadow:inset 0 1px #fff,0 3px 8px #2b54721b;transform:translateZ(12px)}
+.social-icon svg{width:23px;height:23px;display:block;fill:currentColor}
+.social-label{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;min-width:0}
+.social-label small{font-size:9px;font-weight:500;color:#7890a5;direction:ltr;unicode-bidi:plaintext}
+.social-arrow{margin-inline-start:auto;color:#8aa2b5;font-size:12px;transform:translateZ(7px)}
+.dev-social.facebook .social-icon{background:linear-gradient(145deg,#e5f0ff,#c8ddfa);color:#1877f2}
+.dev-social.tiktok .social-icon{background:linear-gradient(145deg,#f0f1f5,#dfe2ea);color:#111}
+.dev-social.telegram .social-icon{background:linear-gradient(145deg,#e1f4ff,#c3e8fb);color:#229ed9}
+.dev-social.whatsapp{border-color:#b9e4c6;background:linear-gradient(145deg,#f5fff7,#e7f8ec 70%,#d9f1e1);color:#176c39;box-shadow:0 7px 0 #bfe3ca,0 12px 25px #1c9c4a18,inset 0 1px #fff}
+.dev-social.whatsapp .social-icon{background:linear-gradient(145deg,#35d366,#16a34a);color:white;box-shadow:inset 0 1px #ffffff70,0 4px 10px #13883f35}
+.dev-social.whatsapp .social-label small{color:#42865b}
+.dev-social.whatsapp:hover{border-color:#79c995;box-shadow:0 12px 0 #bfe3ca,0 22px 34px #1c9c4a25,inset 0 1px #fff}
+@media(max-width:850px){.developer-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.developer-links{gap:10px}.developer-links .dev-social{min-height:58px;padding:10px;border-radius:14px;gap:8px}.social-icon{width:33px;height:33px;flex-basis:33px}.social-icon svg{width:21px;height:21px}.social-label{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.developer-links .dev-social,.developer-links .dev-social:before{transition:none}.developer-links .dev-social:hover,.developer-links .dev-social:active{transform:none}}
