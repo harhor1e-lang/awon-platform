@@ -24,3 +24,13 @@
 @keyframes mapScan{0%{transform:translateY(-105%)}55%,100%{transform:translateY(105%)}}
 @media(max-width:640px){.map-wrap:before{inset:11% 6%;box-shadow:0 0 0 18px #7fe9e008,0 0 0 38px #7fe9e006}.map-wrap:after{animation-duration:7s;animation-iteration-count:1}#iraqMap .province-point text{font-size:9.2px}}
 @media(prefers-reduced-motion:reduce){.map-wrap:after,#iraqMap .province-shape,#iraqMap .province-point text,#iraqMap .province-point .halo{animation:none!important;stroke-dashoffset:0!important;opacity:1!important;transform:none!important}}
+
+/* Gold square identity and authentic landmark-photo styling */
+.pulse-core{width:clamp(142px,22vw,190px);height:clamp(142px,22vw,190px);border-radius:20px 20px 20px 5px;transform:rotate(-3deg);background:linear-gradient(145deg,#f5e3b2,#d5ad65 48%,#a87937);border:1px solid #fff0c7;box-shadow:0 16px 50px #d5ad6536,0 0 0 8px #d5ad6510,inset 0 1px #fff9d7;position:relative}
+.pulse-core:before{content:"";position:absolute;inset:9px;border:1px solid #76532758;border-radius:13px 13px 13px 3px}
+.pulse-core b{font:700 clamp(20px,3vw,27px) 'Noto Kufi Arabic';color:#102031;letter-spacing:0;text-align:center;line-height:1.8;max-width:140px}
+.orbit-label{display:none}
+.map-top .map-identity{display:inline-flex;align-items:center;gap:8px;color:#f0d79d}
+.map-identity i{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:linear-gradient(145deg,#f0dca9,#a77a3c);color:#142334;font-style:normal;font-weight:800}
+.province-detail .landmark-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:1px solid #d8bd7a7a;margin:14px 0 8px;background:#0b1b29}
+.province-detail .photo-caption{font-size:10px;color:#d8bd7a;line-height:1.8}
