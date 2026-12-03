@@ -1053,13 +1053,13 @@ environment:[
  });
 })();
 
-<style id="awon-infinite-life-areas-v1">
+const expansionStyle=document.createElement('style');expansionStyle.id='awon-infinite-life-areas-v1';expansionStyle.textContent=`
 .service.s-expanded{background:linear-gradient(145deg,color-mix(in srgb,var(--expanded-tone) 82%,#06152d),#07172e 92%)!important;border-color:color-mix(in srgb,var(--expanded-tone) 65%,#ffffff35)!important}
 .service.s-expanded .symbol{font:700 20px "Aref Ruqaa",serif;color:#f3d995;background:linear-gradient(145deg,#f3d99525,#55e3f015);border-color:#f3d99577;text-shadow:0 0 12px #f3d99555}
 .service.s-expanded:after{background:linear-gradient(180deg,#04112608,#041126cc 85%)}
 .service.s-expanded p{max-width:29ch}
 @media(max-width:700px){.service.s-expanded{min-height:174px;padding:17px 10px}.service.s-expanded h3{font-size:13px}.service.s-expanded p{font-size:10px;line-height:1.75}}
-</style>
+`;document.head.append(expansionStyle);
 function addIraqiTitlePhoto(card,title,category,description=''){
  const textKey=(String(title||'')+' '+String(description||'')).toLocaleLowerCase('ar');
  const topics=[
