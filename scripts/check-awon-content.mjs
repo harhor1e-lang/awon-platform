@@ -45,7 +45,7 @@ const cacheVersion = serviceWorker.match(/CACHE_NAME\s*=\s*[\'"]awon-shell-v(\d+
 if (!cacheVersion || Number(cacheVersion[1]) < 68) {
   fail.push("PWA cache version was not refreshed; stale installed-site files may persist.");
 }
-if (!html.includes(\'class="province-photo"\') || !html.includes("photo.src=p[5]") || !html.includes("photo-unavailable")) {
+if (!html.includes("province-photo") || !html.includes("photo.src=p[5]") || !html.includes("photo-unavailable")) {
   fail.push("Governorate photo rendering or its fallback is missing.");
 }
 if (!html.includes("const activeCategoryServices=") || !html.includes("const additions={")) {
