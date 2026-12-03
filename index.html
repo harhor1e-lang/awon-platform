@@ -955,6 +955,111 @@ environment:[
 ]
 };
 
+
+/* Awon expansion: new life areas, preserving all original categories and entries. */
+(()=>{
+ const additions={
+ transportation:{info:['النقل والتنقّل','طرق ومواصلات وسفر داخل العراق؛ نوجّهك للمصادر الرسمية ولا نخترع أوقاتاً أو حجوزات.',['النقل العام والطرق','السكك والرحلات','خدمات المركبات']],services:[
+ {title:'وزارة النقل العراقية',desc:'الموقع الرسمي للوزارة وأخبار النقل.',url:'https://www.motrans.gov.iq/'},
+ {title:'الشركة العامة للسكك الحديدية',desc:'معلومات النقل بالقطارات والخدمات المنشورة.',url:'https://www.scr.gov.iq/'},
+ {title:'بوابة أور: النقل والبنى التحتية',desc:'ابحث عن خدمات النقل والمركبات والسكن المنشورة حكومياً.',url:'https://ur.gov.iq/index/all-cats/'},
+ {title:'دليل المؤسسات والنقل',desc:'ابحث عن الجهات المحلية وشركات النقل المدرجة في الدليل.',action:'directory'}]},
+ utilities:{info:['الكهرباء والماء والخدمات البلدية','منافذ الشكاوى والخدمات المحلية ومصادر الماء والكهرباء؛ تختلف الخدمات حسب المحافظة.',['الكهرباء والماء','البلديات والنظافة','الشكاوى المحلية']],services:[
+ {title:'بوابة أور: الخدمات المحلية',desc:'استعرض الخدمات البلدية والمحلية المتاحة رسمياً.',url:'https://ur.gov.iq/index/all-cats/'},
+ {title:'شكاوى وزارة الكهرباء',desc:'بوابة الشكاوى والاستفسارات التابعة لوزارة الكهرباء.',url:'https://comp.moelc.gov.iq/'},
+ {title:'وزارة الكهرباء',desc:'الأخبار والتعليمات والمعلومات الرسمية.',url:'https://www.moelc.gov.iq/'},
+ {title:'أمانة بغداد',desc:'معلومات وخدمات العاصمة بغداد؛ بقية المحافظات عبر دوائرها المحلية.',url:'https://www.baghdad.gov.iq/'}]},
+ housing:{info:['السكن والعقار والبناء','دليل للمعلومات والجهات المتعلقة بالسكن والأراضي والبناء، وليس وسيط بيع أو ضمان عقاري.',['السكن والإسكان','العقار والأراضي','البناء والصيانة']],services:[
+ {title:'بوابة أور: السكن والبنى التحتية',desc:'ابحث عن معاملات السكن والبناء المنشورة ضمن الدليل الحكومي.',url:'https://ur.gov.iq/index/all-cats/'},
+ {title:'وزارة الإعمار والإسكان',desc:'المعلومات الرسمية عن الإسكان والإعمار.',url:'https://www.moch.gov.iq/'},
+ {title:'دليل المؤسسات المحلية',desc:'اعثر على الجهات المسؤولة في محافظتك.',action:'directory'},
+ {title:'قائمة تجهيز المنزل',desc:'أنشئ قائمة احتياجات وصيانة داخل أدوات عَون.',action:'tools',target:'addCheck'}]},
+ legal:{info:['القانون والحقوق والمعاملات','معلومات وروابط رسمية تساعدك تعرف الجهة المختصة؛ لا تُعد بديلاً عن محامٍ أو استشارة قانونية.',['القانون والحقوق','التظلمات والشكاوى','المحاكم والوثائق']],services:[
+ {title:'بوابة أور: العدل والقانون والتظلمات',desc:'استعرض الخدمات الرسمية القانونية والتظلمات.',url:'https://ur.gov.iq/index/all-cats/'},
+ {title:'وزارة العدل العراقية',desc:'الموقع الرسمي للوزارة ومعلوماتها المنشورة.',url:'https://www.moj.gov.iq/'},
+ {title:'مجلس القضاء الأعلى',desc:'المصدر الرسمي للمعلومات القضائية.',url:'https://www.hjc.iq/'},
+ {title:'دليل الجهات القانونية',desc:'ابحث عن المؤسسات الرسمية ضمن دليل عَون.',action:'directory'}]},
+ family:{info:['الأسرة والأحوال الشخصية','خدمات ومعلومات تخص الأسرة والوثائق والدعم الاجتماعي مع احترام الخصوصية.',['الأحوال الشخصية','دعم الأسرة','كبار السن والرعاية']],services:[
+ {title:'بوابة أور: الأفراد والأحوال الشخصية',desc:'خدمات رسمية تخص الأفراد والأحوال الشخصية.',url:'https://ur.gov.iq/index/all-cats/'},
+ {title:'وزارة العمل والشؤون الاجتماعية',desc:'معلومات الرعاية الاجتماعية والخدمات المعلنة.',url:'https://molsa.gov.iq/'},
+ {title:'دليل الخدمات الصحية والاجتماعية',desc:'ابحث عن الجهات المسجلة في دليل عَون.',action:'directory'},
+ {title:'قائمة أوراق ومراجعة',desc:'رتّب المستمسكات والتذكيرات على جهازك.',action:'tools',target:'addCheck'}]},
+ food:{info:['الغذاء والتسوّق والأسواق','موارد تساعدك في التسوق اليومي ومعرفة الجهات الرقابية؛ لا نعرض أسعاراً لحظية من دون مصدر.',['التسوق والأسواق','سلامة الغذاء','التموين والمنتجات']],services:[
+ {title:'وزارة التجارة العراقية',desc:'الأخبار والتعليمات والمعلومات الرسمية عن التجارة والتموين.',url:'https://mot.gov.iq/'},
+ {title:'بوابة أور: الخدمات والتموين',desc:'ابحث عن الخدمات الرسمية المتعلقة بالأفراد والتجارة.',url:'https://ur.gov.iq/index/all-cats/'},
+ {title:'وزارة الصحة: التوعية الغذائية',desc:'مصادر صحية عامة من الجهة الرسمية.',url:'https://moh.gov.iq/'},
+ {title:'قائمة التسوق',desc:'أنشئ قائمة تسوق واحتياجات تحفظ محلياً ضمن أدوات عَون.',action:'tools',target:'quickNote'}]},
+ sports:{info:['الرياضة والشباب والأنشطة','روابط الأنشطة والمرافق والفرص الشبابية الرسمية، مع دليل للجهات الرياضية.',['الرياضة والأندية','الشباب والفعاليات','اللياقة الآمنة']],services:[
+ {title:'وزارة الشباب والرياضة',desc:'الإعلانات والأنشطة والجهات الرياضية الرسمية.',url:'https://moys.gov.iq/'},
+ {title:'بوابة أور: الشباب والرياضة والثقافة',desc:'استعرض الخدمات الحكومية ضمن هذا المجال.',url:'https://ur.gov.iq/index/all-cats/'},
+ {title:'دليل الجهات والنوادي',desc:'ابحث عن المؤسسات والجهات المدرجة في دليل عَون.',action:'directory'},
+ {title:'خطط نشاطك',desc:'استخدم المهام والملاحظات لتنظيم نشاط أو فعالية.',action:'tools',target:'addTask'}]},
+ agriculture:{info:['الزراعة والمياه والثروة الحيوانية','مصادر رسمية وإرشادات عامة للقطاع الزراعي والري والبيئة الريفية.',['الزراعة والري','المياه والثروة الحيوانية','المزارع والمشاريع']],services:[
+ {title:'وزارة الزراعة العراقية',desc:'المعلومات والإعلانات الزراعية الرسمية.',url:'https://zeraa.gov.iq/'},
+ {title:'وزارة الموارد المائية',desc:'الأخبار والمعلومات الرسمية المتعلقة بالمياه.',url:'https://mowr.gov.iq/'},
+ {title:'بوابة أور: الزراعة والري',desc:'ابحث عن الخدمات الزراعية والري المنشورة.',url:'https://ur.gov.iq/index/all-cats/'},
+ {title:'دليل الجهات الزراعية',desc:'ابحث عن المؤسسات ذات العلاقة ضمن دليل عَون.',action:'directory'}]},
+ media:{info:['الإعلام والأخبار والمعلومة','مساحة للوصول إلى المصادر الرسمية، وفهم الأخبار والتحقق منها قبل مشاركتها.',['الأخبار الرسمية','البيانات والإعلانات','التحقق من المعلومات']],services:[
+ {title:'وكالة الأنباء العراقية',desc:'الأخبار والبيانات المنشورة من وكالة الأنباء الرسمية.',url:'https://ina.iq/'},
+ {title:'شبكة الإعلام العراقي',desc:'المؤسسة الإعلامية العامة ومحتواها الرسمي.',url:'https://imn.iq/'},
+ {title:'المؤسسات العراقية',desc:'افتح دليل الجهات لمتابعة المصادر الرسمية.',action:'directory'},
+ {title:'أدوات الكتابة والتلخيص',desc:'استفد من الأدوات المتاحة داخل عَون لتنظيم النصوص.',action:'tools',target:'textInput'}]},
+ accessibility:{info:['الإتاحة والدعم وذوو الإعاقة','نوجّه إلى الجهات والخدمات المنشورة لدعم الوصول والمشاركة، ونراعي سهولة استخدام الموقع.',['الدعم والرعاية','إمكانية الوصول','الخدمات الاجتماعية']],services:[
+ {title:'بوابة أور: ذوو الاحتياجات الخاصة',desc:'استعرض الخدمات الحكومية المخصصة لهذه الفئة.',url:'https://ur.gov.iq/index/all-cats/'},
+ {title:'وزارة العمل والشؤون الاجتماعية',desc:'مصدر رسمي لخدمات الرعاية والدعم الاجتماعي.',url:'https://molsa.gov.iq/'},
+ {title:'دليل الجهات الصحية والاجتماعية',desc:'ابحث عن المؤسسات المتاحة في دليل عَون.',action:'directory'},
+ {title:'إعدادات سهولة الاستخدام',desc:'كبّر الخط من إعدادات جهازك، واستخدم البحث والتنقل بلوحة المفاتيح عند توفرها.'}]},
+ documents:{info:['المستندات والنماذج والملفات','أدوات لإنشاء وتنظيم مستنداتك محلياً وروابط للمعاملات الرسمية؛ لا نطلب رفع مستمسكاتك الخاصة.',['النماذج والطلبات','ملفات PDF','السيرة الذاتية والمراسلات']],services:[
+ {title:'بوابة أور: الاستمارات والخدمات',desc:'تحقق من النموذج الرسمي ومتطلبات المعاملة من مصدرها.',url:'https://ur.gov.iq/'},
+ {title:'إنشاء سيرة ذاتية',desc:'استخدم أداة السيرة الذاتية الموجودة داخل عَون.',action:'tools',target:'makeCV'},
+ {title:'أدوات النصوص والملفات',desc:'افتح الأدوات المتاحة للتحرير والتنظيم.',action:'tools',target:'textInput'},
+ {title:'قائمة المستمسكات',desc:'أنشئ قائمة تجهيز محلية على جهازك.',action:'tools',target:'addCheck'}]},
+ volunteering:{info:['التطوع والمبادرات والخدمة المجتمعية','اكتشف جهات ومبادرات رسمية أو موثقة، وخطط مشاركة آمنة ومفيدة.',['التطوع والمبادرات','المنظمات غير الحكومية','المشاركة المجتمعية']],services:[
+ {title:'دائرة المنظمات غير الحكومية',desc:'الموقع الرسمي للجهة المختصة بالمنظمات غير الحكومية.',url:'https://ngoao.gov.iq/'},
+ {title:'وزارة الشباب والرياضة',desc:'المبادرات والأنشطة الشبابية الرسمية.',url:'https://moys.gov.iq/'},
+ {title:'دليل الجهات والمبادرات',desc:'ابحث عن الجهات المدرجة في دليل عَون.',action:'directory'},
+ {title:'اكتب مبادرتك',desc:'دوّن الفكرة والهدف والخطوات ضمن أدوات التخطيط.',action:'tools',target:'quickNote'}]},
+ shopping:{info:['الشراء والخدمات المنزلية','دليل عام للتسوق والخدمات اليومية. لا نعرض متاجر أو أسعاراً غير موثقة ولا نجري عمليات دفع داخل عَون.',['الاحتياجات اليومية','الصيانة والخدمات','التخطيط للشراء']],services:[
+ {title:'وزارة التجارة',desc:'المعلومات الرسمية المتعلقة بالتجارة وحماية المستهلك عند نشرها.',url:'https://mot.gov.iq/'},
+ {title:'دليل المؤسسات المحلية',desc:'ابحث عن الجهات المحلية والخدمات المسجلة في الدليل.',action:'directory'},
+ {title:'قائمة المشتريات',desc:'أنشئ قائمة مشترياتك واحفظها محلياً.',action:'tools',target:'quickNote'},
+ {title:'حاسبة الميزانية',desc:'خطط للمصروفات من خلال أداة الميزانية.',action:'tools',target:'calcBudget'}]},
+ local:{info:['خدمات منطقتك ومحافظتك','ابدأ بمحافظتك ثم ابحث عن الجهات والخدمات المتاحة؛ لا نعرض بيانات لحظية غير مؤكدة.',['دواوين المحافظات','الدوائر المحلية','المرافق والخدمات']],services:[
+ {title:'محافظات العراق الثماني عشرة',desc:'افتح صفحة المحافظات والروابط المتاحة لكل محافظة.',action:'provinces'},
+ {title:'دليل المؤسسات العراقية',desc:'ابحث باسم الجهة أو نوعها.',action:'directory'},
+ {title:'بوابة أور الحكومية',desc:'دليل الخدمات الإلكترونية والمعلوماتية الرسمي.',url:'https://ur.gov.iq/'},
+ {title:'ابحث عن خدمة',desc:'استخدم البحث الشامل أعلى الصفحة للوصول إلى المجال أو الخدمة.',action:'info'}]},
+ science:{info:['العلوم والابتكار والبحث','مصادر علمية وتعليمية وفرص تطوير المعرفة والمهارات.',['العلوم والبحث','الابتكار والتقنية','المصادر التعليمية']],services:[
+ {title:'وزارة التعليم العالي والبحث العلمي',desc:'المعلومات الرسمية عن الجامعات والبحث والدراسات.',url:'https://mohesr.gov.iq/'},
+ {title:'المكتبة الرقمية والبحث',desc:'ابدأ من بوابات الجامعات والمؤسسات المدرجة في دليل عَون.',action:'directory'},
+ {title:'تعلم البرمجة والعلوم',desc:'افتح المصادر والأدوات التعليمية ضمن عَون.',action:'tools',target:'textInput'},
+ {title:'وزارة العلوم والتكنولوجيا',desc:'ابحث عن الجهة والخدمات الحالية عبر بوابة أور الرسمية.',url:'https://ur.gov.iq/'}]}
+ };
+ const cards=document.getElementById('cards');
+ const colors=['#155d85','#2c5978','#467d6e','#6b4b8c','#8b6332','#365e9d','#356d82','#685d91'];
+ Object.entries(additions).forEach(([key,value],i)=>{
+  categoryInfo[key]=value.info;
+  activeCategoryServices[key]=value.services;
+  if(!cards||cards.querySelector('[data-category="'+key+'"]'))return;
+  const a=document.createElement('a');a.className='service s-expanded';a.dataset.category=key;
+  a.dataset.words=(value.info.join(' ')+' '+value.services.map(x=>x.title+' '+x.desc).join(' ')).slice(0,2200);
+  a.href='#category-view';a.id='awon-area-'+key;
+  a.style.setProperty('--expanded-tone',colors[i%colors.length]);
+  const symbol=document.createElement('div');symbol.className='symbol';symbol.textContent='عَون';
+  const h=document.createElement('h3');h.textContent=value.info[0];
+  const p=document.createElement('p');p.textContent=value.info[1];
+  const go=document.createElement('span');go.className='go';go.textContent='←';
+  a.append(symbol,h,p,go);cards.append(a);
+ });
+})();
+
+<style id="awon-infinite-life-areas-v1">
+.service.s-expanded{background:linear-gradient(145deg,color-mix(in srgb,var(--expanded-tone) 82%,#06152d),#07172e 92%)!important;border-color:color-mix(in srgb,var(--expanded-tone) 65%,#ffffff35)!important}
+.service.s-expanded .symbol{font:700 20px "Aref Ruqaa",serif;color:#f3d995;background:linear-gradient(145deg,#f3d99525,#55e3f015);border-color:#f3d99577;text-shadow:0 0 12px #f3d99555}
+.service.s-expanded:after{background:linear-gradient(180deg,#04112608,#041126cc 85%)}
+.service.s-expanded p{max-width:29ch}
+@media(max-width:700px){.service.s-expanded{min-height:174px;padding:17px 10px}.service.s-expanded h3{font-size:13px}.service.s-expanded p{font-size:10px;line-height:1.75}}
+</style>
 function addIraqiTitlePhoto(card,title,category,description=''){
  const textKey=(String(title||'')+' '+String(description||'')).toLocaleLowerCase('ar');
  const topics=[
