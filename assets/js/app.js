@@ -66,25 +66,32 @@ function provincesView(){const c=document.createElement('div');const grid=docume
 function assistantView(){const c=document.createElement('div');c.className='assistant-box';c.innerHTML='<h3>مساعد عَون</h3><p>يساعدك بالبحث داخل مجالات ودليل عَون وصياغة الخطوات. اتصال نموذج توليدي خارجي غير مفعّل حالياً، لذلك ما راح أوهمك أن المحادثة مربوطة بنموذج مباشر.</p><textarea id="askAwon" rows="3" placeholder="اكتب سؤالك عن خدمات المنصة…"></textarea><button id="askBtn">ابحث داخل عَون</button><div class="chat-answer" id="answerAwon" hidden></div>';openView('المساعد الذكي','AWON / ASSISTANT',c);c.querySelector('#askBtn').onclick=()=>{const q=norm(c.querySelector('#askAwon').value),answer=c.querySelector('#answerAwon');answer.hidden=false;const matches=[];allCategories.forEach(k=>{const name=labels[k]||k;if(norm(name+' '+servicesFor(k).map(x=>x.title+' '+x.desc).join(' ')).includes(q)&&q)matches.push(name)});answer.textContent=q?(matches.length?'المجالات الأقرب لطلبك: '+matches.slice(0,8).join('، ')+'. افتح المجال من الصفحة الرئيسية للاطلاع على الروابط.':'ما ظهر تطابق مباشر. جرّب اسم خدمة أو مؤسسة محددة، أو استخدم البحث أعلى الموقع.'):'اكتب سؤالك أولاً.'}}
 function developerView(){
  const c=document.createElement('div');c.className='service-list developer-grid';
- c.append(card('عن عَون','منصة عراقية مستقلة لخدمة الجميع، تجمع المجالات والخدمات والمصادر في مكان واحد.'));
- c.append(card('مطور المنصة','علي مصطفى عبدالله'));
- c.append(card('من بلاد ما بين النهرين','وتحديداً قلب البلاد العاصمي — بغداد.'));
- c.append(card('الدراسة','الدراسة الإعدادية'));
+ const info=(title,desc)=>{const el=document.createElement('article');el.className='service-item developer-info';const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=desc;el.append(h,p);return el};
+ c.append(info('عن عَون','منصة عراقية مستقلة لخدمة الجميع، تجمع المجالات والخدمات والمصادر في مكان واحد.'));
+ c.append(info('مطور المنصة','علي مصطفى عبدالله'));
+ c.append(info('من بلاد ما بين النهرين','وتحديداً قلب البلاد العاصمي — بغداد.'));
+ c.append(info('الدراسة','الدراسة الإعدادية'));
  const links=[
-  ['واتساب','تواصل مباشر عبر واتساب','https://wa.me/9647772299636','wa','واتساب'],
-  ['فيسبوك','صفحة المطوّر على فيسبوك','https://www.facebook.com/share/1AL14844Dg/','fb','Facebook'],
-  ['تيك توك','حساب المطوّر على تيك توك','https://www.tiktok.com/@q8aq8i','tt','TikTok'],
-  ['تيليجرام','حساب المطوّر على تيليجرام','https://t.me/Q8AQ8A','tg','Telegram']
+  ['واتساب','تواصل مباشر عبر واتساب','https://wa.me/9647772299636','wa'],
+  ['فيسبوك','صفحة المطوّر على فيسبوك','https://www.facebook.com/share/1AL14844Dg/','fb'],
+  ['تيك توك','حساب المطوّر على تيك توك','https://www.tiktok.com/@q8aq8i','tt'],
+  ['تيليجرام','حساب المطوّر على تيليجرام','https://t.me/Q8AQ8A','tg']
  ];
- links.forEach(([title,desc,url,kind,iconLabel])=>{
+ const logos={
+  wa:'<path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.5.9.9-3.4-.2-.4A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.0-.5-.2.3-.7.9-.9 1.1-.2.2-.4.2-.7.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.5.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.1 3.3 5.1 4.5.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.2-.3-.3-.6-.4Z"/>',
+  fb:'<path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.9H7v3.1h2.8v8Z"/>',
+  tt:'<path fill="#25F4EE" d="M15.7 3h3.1c.2 2.1 1.4 3.8 3.2 4.8v3.3a9.4 9.4 0 0 1-3.2-1.7v6.8a6.7 6.7 0 1 1-6.7-6.7c.5 0 1 .1 1.5.2v3.4a3.4 3.4 0 1 0 1.8 3V3Z"/><path fill="#FE2C55" d="M13.7 5.1v3.2a9.5 9.5 0 0 1-2.1-.4v6.5a6.7 6.7 0 0 1-6.7 6.7 6.6 6.6 0 0 1-4.1-1.4 6.7 6.7 0 0 0 11-5V8.2c.6.3 1.3.5 2 .5V5.1Z"/><path fill="#fff" d="M16.8 3h2c.2 2.1 1.4 3.8 3.2 4.8v2.7a9.3 9.3 0 0 1-5.2-4.4V15a4.8 4.8 0 1 1-4.8-4.8c.4 0 .7 0 1.1.1v2.8a2 2 0 1 0 1.1 1.9V3h2.6Z"/>',
+  tg:'<path fill="currentColor" d="M23.4 4.6 19.9 21c-.3 1.2-1 1.5-2 .9l-5.5-4.1-2.7 2.6c-.3.3-.5.5-1 .5l.4-5.6 10.2-9.2c.4-.4-.1-.6-.6-.2L6.1 14.1.7 12.4c-1.2-.4-1.2-1.2.3-1.8L22 2.3c1-.4 1.9.2 1.4 2.3Z"/>'
+ };
+ links.forEach(([title,desc,url,kind])=>{
   const a=document.createElement('a');a.className='developer-contact developer-contact-'+kind;
   a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',title+' — '+desc);
   const icon=document.createElement('span');icon.className='developer-contact-icon';icon.setAttribute('aria-hidden','true');
-  const glyph={wa:'◉',fb:'f',tt:'♪',tg:'➤'}[kind];icon.textContent=glyph;
-  const text=document.createElement('span');text.className='developer-contact-copy';
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('role','presentation');svg.innerHTML=logos[kind];icon.append(svg);
+  const copy=document.createElement('span');copy.className='developer-contact-copy';
   const strong=document.createElement('strong');strong.textContent=title;
   const small=document.createElement('small');small.textContent=desc;
-  text.append(strong,small);a.append(icon,text);c.append(a);
+  copy.append(strong,small);a.append(icon,copy);c.append(a);
  });
  openView('التواصل مع مطور المنصة','AWON / DEVELOPER',c);
 }
