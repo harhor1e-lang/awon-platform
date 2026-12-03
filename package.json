@@ -1,0 +1,1 @@
+{"name":"awon-platform","private":true,"type":"module","scripts":{"check":"node scripts/validate.mjs","syntax":"node --check assets/js/app.js && node --check assets/js/data/catalog.js"}}
