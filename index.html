@@ -1798,7 +1798,14 @@ document.getElementById('year').textContent=new Date().getFullYear();
   });
  }
  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  window.addEventListener('load',()=>{
+   navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    try{if(sessionStorage.getItem('awon-sw-refresh-v69')==='1')return;sessionStorage.setItem('awon-sw-refresh-v69','1');}catch{}
+    location.reload();
+   });
+   navigator.serviceWorker.register('./sw.js?v=69',{updateViaCache:'none'})
+    .then(reg=>reg.update()).catch(()=>{});
+  });
  }
 })();
 </script><script id="awon-image-recovery-v29">
