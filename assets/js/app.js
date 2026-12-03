@@ -57,7 +57,7 @@ function getLandmark(i){
    const score=landmarkTerms[i].reduce((n,term)=>n+(title.includes(term)?(term.length>5?4:2):0),0);
    const unsuitable=/\b(map|logo|flag|coat of arms|collage|poster|drawing|diagram|location map)\b/i.test(title);
    return {page,title,score,unsuitable,key:title.replace(/\.[a-z0-9]{2,5}$/i,"").trim()};
-  }).filter(x=>!x.unsuitable&&!usedLandmarkFiles.has(x.key)&&x.score>=2).sort((a,b)=>b.score-a.score);
+  }).filter(x=>!x.unsuitable&&!usedLandmarkFiles.has(x.key)&&x.score>=4).sort((a,b)=>b.score-a.score);
   const chosen=ranked[0];if(!chosen)return null;
   usedLandmarkFiles.add(chosen.key);
   return landmarkImages[i]={url:chosen.page.imageinfo[0].thumburl,title:chosen.page.title.replace(/^File:/,"").replace(/_/g," ")};
