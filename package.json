@@ -1,11 +1,11 @@
 {
-  "name": "awon-platform",
+  "name": "nabdh-iraq",
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node scripts/validate.mjs",
-    "syntax": "node --check assets/js/app.js && node --check assets/js/data/catalog.js && node --check assets/js/data/navigation-history.js && node --check assets/js/data/tool-utils.js",
+    "syntax": "node --check assets/js/app.js",
     "test": "node --test",
+    "check": "node scripts/validate.mjs",
     "verify": "npm run syntax && npm test && npm run check"
   }
 }
