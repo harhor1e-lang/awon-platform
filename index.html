@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06152d">
+<meta name="theme-color" content="#151a1e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="عَون">
@@ -835,7 +835,7 @@ function setMenuOpen(open){
  menu.classList.toggle('open',open);
  menuBtn.setAttribute('aria-expanded',String(open));
  menuBtn.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');
- menuBtn.textContent=open?'✕':'☰';
+ menuBtn.textContent=open?'✕':'⋮';
 }
 menuBtn.addEventListener('click',()=>setMenuOpen(!menu.classList.contains('open')));
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));
@@ -1331,7 +1331,46 @@ document.getElementById('makeCV').addEventListener('click',()=>{
  const esc=s=>s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const section=(heading,value)=>value?'<section><h2>'+heading+'</h2><p>'+esc(value).replace(/\\n/g,'<br>')+'</p></section>':'';
  const skillList=skills?'<section><h2>المهارات</h2><p>'+esc(skills).split(',').map(x=>x.trim()).filter(Boolean).join(' · ')+'</p></section>':'';
- const html='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>السيرة الذاتية - '+esc(name)+'</title><style>body{font-family:Arial,sans-serif;color:#182438;margin:0;padding:38px;line-height:1.9}header{border-bottom:3px solid #b68a35;padding-bottom:15px}h1{margin:0;color:#122c4d;font-size:30px}header p{margin:4px 0;color:#65748a}h2{font-size:16px;color:#8c6827;border-bottom:1px solid #ddd;padding-bottom:5px}section{margin-top:22px}p{white-space:normal}@media print{body{padding:18mm}}</style><body><header><h1>'+esc(name)+'</h1><p>'+esc(title)+'</p><p>'+[email,phone].filter(Boolean).map(esc).join(' | ')+'</p></header>'+section('التعليم والمؤهلات',education)+section('الخبرات والمشاريع',experience)+skillList+'</body></html>';
+ const html='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>السيرة الذاتية - '+esc(name)+'</title><style>body{font-family:Arial,sans-serif;color:#182438;margin:0;padding:38px;line-height:1.9}header{border-bottom:3px solid #b68a35;padding-bottom:15px}h1{margin:0;color:#122c4d;font-size:30px}header p{margin:4px 0;color:#65748a}h2{font-size:16px;color:#8c6827;border-bottom:1px solid #ddd;padding-bottom:5px}section{margin-top:22px}p{white-space:normal}@media print{body{padding:18mm}}</style><body><header><h1>'+esc(name)+'</h1><p>'+esc(title)+'</p><p>'+[email,phone].filter(Boolean).map(esc).join(' | ')+'</p></header>'+section('التعليم والمؤهلات',education)+section('الخبرات والمشاريع',experience)+skillList+'
+<style id="awon-full-audit-visual-consistency-v1">
+/* Final consistency layer: Iraqi flag accents, unified surfaces, no stacked legacy palettes. */
+:root{
+ --navy:#11171c!important;--navy2:#20292f!important;
+ --gold:#f4f4ef!important;--gold2:#fff!important;
+ --cyan:#a6c3ad!important;--white:#f6f6f1!important;
+ --muted:#c7cbc7!important;--line:#ffffff20!important;
+ --awon-red:#c92a3a;--awon-green:#188342;
+}
+html,body{background:#11171c!important;color:#f6f6f1!important}
+body{background-image:radial-gradient(ellipse at 12% 8%,#26323955,transparent 35%),linear-gradient(155deg,#11171c,#171f24 55%,#10161b)!important;background-attachment:scroll!important}
+.topbar{background:#171f27!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid #c92a3a44!important;box-shadow:0 5px 18px #0003!important}
+.brand-name,.brand-mark,.logo-core .word,.section-head h2,.category-top h2{color:#f4f4ef!important}
+.brand-mark{border-color:#c92a3a66!important;box-shadow:inset 0 0 0 1px #18834233,0 5px 16px #0003!important}
+.hero{background:radial-gradient(ellipse at 50% 42%,#30383b 0,#20292f 44%,#11171c 88%)!important}
+.hero:before{background:linear-gradient(0deg,#11171c 0%,#11171c08 55%,#11171c30),linear-gradient(90deg,#11171ccc,transparent 32%,transparent 68%,#11171ccc)!important}
+.hero-grid{background-image:linear-gradient(#f4f4ef12 1px,transparent 1px),linear-gradient(90deg,#f4f4ef12 1px,transparent 1px)!important;opacity:.16!important}
+.hero-search button,.account .join,.tool-btn:not(.secondary),.install-app-btn{background:linear-gradient(120deg,#d8ddd7,#f4f4ef)!important;color:#171d21!important;border:1px solid #18834255!important;box-shadow:0 5px 14px #0003!important}
+.tool-btn.secondary,.category-top button{background:#20292f!important;color:#f4f4ef!important;border:1px solid #ffffff26!important}
+.service{background-color:#1b2429!important;border-color:#ffffff24!important}
+.service:after{background:linear-gradient(180deg,#11171c18 0%,#11171c80 46%,#11171cf2 100%)!important}
+.service-title-image{opacity:.58!important;filter:saturate(.78) contrast(1.04)!important}
+.service:hover,.service:focus-visible{border-color:#c92a3a88!important;box-shadow:0 14px 30px #0005,0 0 0 1px #18834222!important}
+.service.s-expanded{background:linear-gradient(145deg,#252e33,#151c21 92%)!important;border-color:#ffffff28!important}
+.service.s-expanded .symbol{color:#f4f4ef!important}
+.subservice,.tool-box,.province-info,.site-search-result,.citizen-hub-card{background:#1b2429!important;border-color:#ffffff24!important;box-shadow:0 8px 22px #0003!important}
+.subservice h3,.tool-box h3{color:#f4f4ef!important}
+.subservice-photo{border-color:#c92a3a38!important}
+.province-card{background:#1b2429!important;border-color:#c92a3a42!important}
+.province-card:nth-child(3n){border-color:#18834255!important}
+.province-card.active{border-color:#188342!important;box-shadow:0 0 0 1px #18834255,0 12px 24px #0004!important}
+.province-card:before{background:linear-gradient(110deg,#c92a3a20,transparent 42%,#1883421b)!important}
+.hero-badges span,.float-chip{background:#20292f!important;border-color:#ffffff24!important;backdrop-filter:none!important}
+.topbar nav a.active:after{background:#c92a3a!important;box-shadow:0 0 8px #c92a3a35!important}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #a6c3ad!important;outline-offset:3px}
+@media(max-width:700px){.topbar{background:#171f27!important}.service-title-image{opacity:.52!important}.hero{background-attachment:scroll!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}}
+</style>
+</body></html>';
  const w=window.open('','_blank');if(!w){alert('اسمح بفتح النافذة المنبثقة حتى تطبع السيرة أو تحفظها PDF.');return}w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),350);
 });
 const imageInput=document.getElementById('imageFile'),quality=document.getElementById('imageQuality');
