@@ -555,7 +555,18 @@ body.awon-assistant-open{overflow:hidden!important}
 @keyframes assistantMessageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:600px){.assistant-shell{padding:0 15px 12px}.assistant-head{height:68px}.assistant-back,.assistant-new{padding:8px 10px}.assistant-back span,.assistant-new span{font-size:11px}.assistant-brand{gap:7px}.assistant-brand-mark{width:36px;height:36px;font-size:26px}.assistant-brand b{font-size:13px}.assistant-brand small{font-size:9px}.assistant-visual{height:158px;border-radius:20px;margin-bottom:18px}.assistant-orb{width:67px;height:67px}.assistant-orb span{font-size:37px}.assistant-welcome{padding:17px 0 22px}.assistant-welcome-copy{font-size:12px}.assistant-prompts{grid-template-columns:1fr;gap:8px}.assistant-prompts button{min-height:48px;padding:11px 14px}.assistant-chat{gap:13px}.assistant-bubble{font-size:13px;padding:11px 13px}.assistant-compose-foot{font-size:9px}.assistant-compose-foot span:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){.assistant-message{animation:none!important}.assistant-prompts button{transition:none!important}}
-</style></head>
+</style><style id="awon-iraqi-identity-navigation-v1">
+:root{--navy:#111820;--navy2:#202a32;--gold:#f2f2ed;--gold2:#fff;--cyan:#d4d8d3;--white:#f8f8f5;--muted:#c9cfcc;--line:#ffffff28}
+body{background:#10171d!important}
+.topbar{background:#171f27!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid #c3c8c233!important;box-shadow:0 5px 20px #0003!important}
+.brand-name,.brand-mark,.logo-core .word{color:#f5f5f0!important}
+.menu#menuBtn{display:grid!important;place-items:center;position:fixed!important;top:calc(10px + env(safe-area-inset-top))!important;left:12px!important;right:auto!important;z-index:3000!important;width:44px!important;height:44px!important;padding:0!important;border:1px solid #e4e7e155!important;border-radius:13px!important;background:#1a252e!important;color:#fff!important;font-size:25px!important;line-height:1!important;box-shadow:0 8px 24px #0005!important}
+.topbar .nav{padding-left:54px}
+.service.s-expanded .symbol{display:none!important}
+.service.s-expanded .service-title-image{object-position:center!important}
+@media(max-width:700px){.topbar{background:#171f27!important}.menu#menuBtn{top:calc(8px + env(safe-area-inset-top))!important;left:10px!important}.nav{padding-left:52px!important}}
+</style>
+</head>
 <body>
 <div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
  <div class="awon-intro-inner">
@@ -573,7 +584,7 @@ body.awon-assistant-open{overflow:hidden!important}
 <header class="topbar"><div class="wrap nav">
 <a class="brand" href="#home"><span class="brand-mark">ع</span><span><span class="brand-name">عَون</span></span></a>
 <nav id="menu"><a class="active" href="#home">الرئيسية</a><a href="#ai">المساعد الذكي</a><a href="#education">التعليم</a><a href="#citizen">دليل المواطن</a><a href="#work">العمل</a><a href="#tools">الأدوات</a><a href="#community">المجتمع</a><a href="#institutions" id="institutionsNav">المؤسسات</a><button class="install-app-btn" id="installAppBtn" type="button" hidden>تثبيت عَون</button></nav>
-<div class="account"><a href="#account">تسجيل الدخول</a><a class="join" href="#account">إنشاء حساب</a></div><button class="menu" id="menuBtn" type="button" aria-label="فتح القائمة" aria-controls="menu" aria-expanded="false">☰</button>
+<div class="account"><a href="#account">تسجيل الدخول</a><a class="join" href="#account">إنشاء حساب</a></div><button class="menu" id="menuBtn" type="button" aria-label="فتح القائمة" aria-controls="menu" aria-expanded="false">⋮</button>
 </div></header>
 <main id="home">
 <section class="hero"><div class="hero-grid"></div><div class="city"></div>
@@ -1035,8 +1046,18 @@ environment:[
  {title:'تعلم البرمجة والعلوم',desc:'افتح المصادر والأدوات التعليمية ضمن عَون.',action:'tools',target:'textInput'},
  {title:'وزارة العلوم والتكنولوجيا',desc:'ابحث عن الجهة والخدمات الحالية عبر بوابة أور الرسمية.',url:'https://ur.gov.iq/'}]}
  };
- const cards=document.getElementById('cards');
+ /* Iraq-first sources, tourism & citizen discovery hubs */
+additions.shopping.services.unshift({title:'مسواگ — متجر عراقي إلكتروني',desc:'تسوّق إلكتروني من منصة عراقية؛ تحقق من البائع وسياسة الاستبدال قبل الطلب.',url:'https://miswag.com/'},{title:'مسواگ هايبرماركت — بغداد',desc:'موقع الهايبرماركت الرسمي ومعلومات الفرع والتواصل.',url:'https://meswaghypermarket.com/'});
+additions.food.services.unshift({title:'مسواگ — المنتجات والأقسام',desc:'تصفح أقسام المنتجات والتسوّق الإلكتروني العراقي.',url:'https://miswag.com/'},{title:'مسواگ هايبرماركت',desc:'معلومات المتجر والأقسام وعنوانه في بغداد.',url:'https://meswaghypermarket.com/'});
+for(const k of ['shopping','food','agriculture','transportation','utilities','local','science','media']) additions[k].services=additions[k].services.filter(x=>!String(x.title).includes('بوابة أور'));
+additions.media.services.unshift({title:'ترند البحث في العراق — Google Trends',desc:'استكشف عمليات البحث الرائجة في العراق؛ المؤشر متغير حسب الوقت وليس تحققاً من الخبر.',url:'https://trends.google.com/trends/trendingsearches/daily?geo=IQ'},{title:'وكالة الأنباء العراقية',desc:'الأخبار والبيانات المنشورة من وكالة الأنباء العراقية.',url:'https://ina.iq/'},{title:'شبكة الإعلام العراقي',desc:'المؤسسة الإعلامية العامة وقنواتها الرسمية.',url:'https://imn.iq/'});
+additions.media.services=additions.media.services.filter(x=>!String(x.title).includes('بوابة أور'));
+additions.tourism={info:['السياحة والطبيعة والآثار العراقية','دليل من شمال العراق إلى جنوبه: جبال وبحيرات وأهوار ومدن تاريخية ومواقع دينية. تحقق من الوصول وحالة المكان قبل الرحلة.',['الوجهات الطبيعية','الآثار والتراث','السياحة الدينية']],services:[{title:'وزارة السياحة والآثار العراقية',desc:'المصدر الرسمي للوجهات والخدمات السياحية.',url:'https://tourism.gov.iq/ar/'},{title:'Visit Iraq — دليل الوجهات',desc:'دليل مصوّر للوجهات العراقية والطبيعة والتراث.',url:'https://www.visitiraq.iq/'},{title:'بحيرة دوكان — السليمانية',desc:'بحيرة وخزان على الزاب الصغير في محافظة السليمانية؛ تتغير الضفاف حسب المنسوب.',url:'https://visitiraq.co/places/dukan-lake'},{title:'بحيرة دربنديخان — السليمانية',desc:'بحيرة جبلية قرب دربنديخان؛ تأكد من نقاط الوصول المتاحة.',url:'https://visitiraq.co/places/darbandikhan-lake'},{title:'المواقع المقدسة — العتبة الحسينية',desc:'معلومات رسمية عن المواقع والخدمات الدينية التابعة للعتبة.',url:'https://imamhussain.gov.iq/english/holysites'},{title:'ابحث عن وجهة عراقية',desc:'ابحث باسم البحيرة أو الأثر أو المدينة من البحث العام في عَون.',action:'info'}]};
+additions.religious={info:['المواقع الدينية والزيارات','دليل للعتبات والمساجد والمزارات من الموصل وسامراء وبغداد إلى النجف وكربلاء والجنوب.',['العتبات والمراقد','المساجد والمزارات','دليل الزائر']],services:[{title:'العتبة الحسينية المقدسة',desc:'الموقع الرسمي وخدمات الزائرين.',url:'https://imamhussain.gov.iq/'},{title:'العتبة العباسية المقدسة',desc:'الموقع الرسمي للعتبة العباسية وأخبارها.',url:'https://alkafeel.net/'},{title:'العتبة العلوية المقدسة',desc:'المعلومات الرسمية عن مرقد الإمام علي وخدمات الزائرين.',url:'https://www.imamali.net/'},{title:'وزارة السياحة والآثار',desc:'المصدر الرسمي للوجهات التراثية والدينية.',url:'https://tourism.gov.iq/ar/'}]};
+additions.publicHelp={info:['مساعدة المواطن والإرشادات','دليل مبسّط للخطوات والمستمسكات والجهة المختصة؛ عَون لا ينفذ معاملات حكومية ولا يطلب مستمسكاتك الخاصة.',['المعاملات والوثائق','إرشادات يومية','المؤسسات والمساعدة']],services:[{title:'دليل الخدمات الحكومية',desc:'ابحث عن الخدمة ومتطلباتها في البوابة الحكومية الرسمية.',url:'https://ur.gov.iq/'},{title:'وزارة العمل والشؤون الاجتماعية',desc:'الرعاية والخدمات الاجتماعية المنشورة من الوزارة.',url:'https://molsa.gov.iq/'},{title:'وزارة الصحة العراقية',desc:'المعلومات والخدمات الصحية الرسمية.',url:'https://moh.gov.iq/'},{title:'دليل المؤسسات العراقية',desc:'ابحث عن الجهة المختصة قبل مراجعتها.',action:'directory'}]};
+const cards=document.getElementById('cards');
  const colors=['#155d85','#2c5978','#467d6e','#6b4b8c','#8b6332','#365e9d','#356d82','#685d91'];
+ const hotlineCard=document.getElementById('iraqNumbers');if(cards&&hotlineCard)cards.prepend(hotlineCard);
  Object.entries(additions).forEach(([key,value],i)=>{
   categoryInfo[key]=value.info;
   activeCategoryServices[key]=value.services;
@@ -1045,7 +1066,7 @@ environment:[
   a.dataset.words=(value.info.join(' ')+' '+value.services.map(x=>x.title+' '+x.desc).join(' ')).slice(0,2200);
   a.href='#category-view';a.id='awon-area-'+key;
   a.style.setProperty('--expanded-tone',colors[i%colors.length]);
-  const symbol=document.createElement('div');symbol.className='symbol';symbol.textContent='عَون';
+  const symbol=document.createElement('div');symbol.className='symbol';symbol.textContent='';symbol.setAttribute('aria-hidden','true');
   const h=document.createElement('h3');h.textContent=value.info[0];
   const p=document.createElement('p');p.textContent=value.info[1];
   const go=document.createElement('span');go.className='go';go.textContent='←';
@@ -1071,7 +1092,10 @@ function addIraqiTitlePhoto(card,title,category,description=''){
   [/بيئ|زراع|ماء|طاقة|نخيل|نهر|ري|طقس|مناخ|تلوث|استدام/,'1470071459604-3b5ec3a7fe05'],
   [/ثقاف|إعلام|فن|تراث|مكتبة|قراءة|متحف|شعر|أدب|موسيقى|تصميم/,'1513364776144-60967b0f800f'],
   [/بيت|أسرة|عائلة|يومي|منزل|سكن|أثاث|صيانة|طبخ/,'1600607687939-ce8a6c25118c'],
-  [/سياح|سفر|تنقل|مكان|عراق|أثر|تاريخ|فندق|رحلة|طريق|نقل|سيارة/,'1500530855697-b586d89ba3ee'],
+  [/تسوق|شراء|هايبر|متجر|سوق|منتج|مشتريات|خضار|غذاء|ماركت/,'1542838132-92c53300491e'],
+  [/بحيرة|شلال|هور|اهوار|جبل|طبيعة|سياح|سفر|تنقل|مكان|عراق|أثر|تاريخ|فندق|رحلة|طريق|نقل|سيارة/,'1470770841072-f978cf4d019e'],
+  [/ديني|مقدس|عتبة|مرقد|مسجد|زيارة|مزار|حسينية|عباسية|علوية/,'1564769625905-50e8e5f8c0f0'],
+  [/ترند|رائج|خبر|اعلام|صحافة|وكالة|تلفزيون/,'1504711434969-e33886168f5c'],
   [/تقني|حاسب|برمج|ذكاء|أداة|رقمي|إنترنت|اتصال|شبكة|هاتف|بيانات|معلومات|ابتكار/,'1677442136019-21780ecad995'],
   [/مجتمع|تعاون|تطوع|مبادرة|جمعية|مساعدة|دعم|خدمة عامة/,'1529156069898-49953e39b3ac'],
   [/رياض|كرة|لياقة|نشاط|ملعب|بطولة|لاعب/,'1517649763962-0c623066013b'],
@@ -1092,11 +1116,11 @@ function addIraqiTitlePhoto(card,title,category,description=''){
    home:'1600607687939-ce8a6c25118c',travel:'1500530855697-b586d89ba3ee',sports:'1517649763962-0c623066013b',
    provinces:'1500530855697-b586d89ba3ee',directory:'1486406146926-c627a92ad1ab'
   };
-  photoId=fallback[category]||'1524504388940-b1c1722653e1';
+  photoId=fallback[category]||'1470770841072-f978cf4d019e';
  }
  const wrap=document.createElement('div');wrap.className='subservice-photo';
  const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.width=640;img.height=220;img.alt='صورة توضيحية مرتبطة بعنوان '+title;img.src='https://images.unsplash.com/photo-'+photoId+'?auto=format&fit=crop&w=800&q=82';
- img.onerror=()=>{wrap.classList.add('photo-fallback');img.style.display='none';img.alt='';};wrap.append(img);card.prepend(wrap);
+ img.onerror=()=>{wrap.classList.add('photo-fallback');img.style.display='none';img.alt='';wrap.style.background='linear-gradient(135deg,#183f60,#07172d)';};wrap.append(img);card.prepend(wrap);
 }
 function openCategory(key){
  if(key==="ai"){window.navigateAwon&&window.navigateAwon({type:"assistant"});return;}
@@ -1701,7 +1725,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   work:'1521737711867-e3b97375f902',tools:'1498050108023-c5249f4df085',community:'1529156069898-49953e39b3ac',
   health:'1576091160399-112ba8d25d1d',finance:'1554224155-6726b3ff858f',technology:'1677442136019-21780ecad995',
   culture:'1513364776144-60967b0f800f',daily:'1600607687939-ce8a6c25118c',travel:'1500530855697-b586d89ba3ee',
-  business:'1497366754035-f200968a6e72',environment:'1470071459604-3b5ec3a7fe05'
+  business:'1497366754035-f200968a6e72',environment:'1470071459604-3b5ec3a7fe05',transportation:'1494515843206-f3117d3f51b7',utilities:'1497366754035-f200968a6e72',housing:'1600607687939-ce8a6c25118c',family:'1511895426328-dc8714191300',food:'1542838132-92c53300491e',sports:'1517649763962-0c623066013b',agriculture:'1500382017468-9049fed747ef',media:'1504711434969-e33886168f5c',accessibility:'1517841905240-472988babdf9',documents:'1455390582262-044cdead277a',volunteering:'1529156069898-49953e39b3ac',shopping:'1542838132-92c53300491e',local:'1480714378408-67cf0d13bc1b',science:'1532094349884-543bc11b234d',tourism:'1470770841072-f978cf4d019e',religious:'1564769625905-50e8e5f8c0f0',publicHelp:'1486406146926-c627a92ad1ab'
  };
  function svgArt(title,subtitle,c1,c2,kind){
   const clean=x=>String(x||'').replace(/[&<>\\"']/g,'').slice(0,55);
