@@ -168,3 +168,24 @@ footer{background:linear-gradient(145deg,#eaf3fa,#f7fbff);border-color:#d5e4ef}f
 .developer-links .dev-social:hover{transform:translateY(-3px) scale(1.015);border:0;box-shadow:0 7px 0 var(--social-depth),0 15px 22px #18344a28}
 .developer-links .dev-social:active{transform:translateY(2px) scale(.98);box-shadow:0 2px 0 var(--social-depth),0 4px 10px #18344a20}
 @media(max-width:440px){.developer-links .dev-social{min-height:44px;padding:7px 8px;gap:6px}.developer-links .social-icon{width:26px;height:26px;flex-basis:26px}.developer-links .social-icon svg{width:16px;height:16px}.developer-links .social-label{font-size:10px}}
+
+
+/* Small developer identity toggle + compact colorful contact icons */
+.developer-info{border-top:0;padding-top:12px}
+.developer-info summary{width:fit-content;min-height:42px;padding:9px 15px;border-radius:13px;background:linear-gradient(135deg,#fff,#eaf4fb);box-shadow:0 5px 0 #d5e4ef,0 9px 18px #476b8814;font-size:12px}
+.developer-info summary:hover{transform:translateY(-2px)}
+.developer-card{max-width:720px;padding:18px;border-radius:18px}
+.developer-card h3{margin:10px 0 7px;font-size:21px}
+.developer-bio{font-size:12px;line-height:1.9}
+.developer-skills{gap:6px;margin-top:12px}
+.developer-skills span{padding:5px 9px;font-size:9px}
+.developer-links{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin-top:14px;perspective:700px}
+.developer-links .dev-social{flex:0 0 auto;width:42px;min-width:42px;height:42px;min-height:42px;padding:0;justify-content:center;gap:0;border-radius:12px;box-shadow:0 3px 0 var(--social-depth),0 7px 12px #18344a1c;transform-style:preserve-3d}
+.developer-links .social-icon{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:#ffffff24;box-shadow:inset 0 1px #ffffff55;transform:translateZ(8px)}
+.developer-links .social-icon svg{width:17px;height:17px}
+.developer-links .social-label,.developer-links .social-arrow{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.developer-links .dev-social:hover{transform:translateY(-3px) rotateX(8deg) rotateY(-7deg);box-shadow:0 6px 0 var(--social-depth),0 13px 20px #18344a28}
+.developer-links .dev-social:active{transform:translateY(2px) scale(.96)}
+.developer-links .dev-social.whatsapp{background:linear-gradient(135deg,#25d366,#128c48);color:#fff}
+@media(max-width:640px){.developer-info summary{width:fit-content;justify-content:flex-start}.developer-card{padding:15px}.developer-links{gap:9px}.developer-links .dev-social{width:39px;min-width:39px;height:39px;min-height:39px}.developer-links .social-icon{width:24px;height:24px;flex-basis:24px}.developer-links .social-icon svg{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){.developer-links .dev-social{transform:none!important}}
