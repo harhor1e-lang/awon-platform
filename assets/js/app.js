@@ -45,7 +45,10 @@ function renderGeoMap(geo){
   const g=svg("g",{class:"province-point","data-index":i,tabindex:0,role:"button","aria-label":"محافظة "+p[0]},pointLayer),f=byIso.get(p[5]);
   if(f){const path=svg("path",{class:"province-shape",d:polygonPath(ringsOf(f.geometry),b)},g);try{const length=path.getTotalLength();path.style.setProperty("--path-length",length);path.style.strokeDasharray=length;path.style.strokeDashoffset=length;path.style.animationDelay=(i*38)+"ms"}catch{}}
   const [x,y]=project(p[2],p[1],b);
-  svg("circle",{class:"halo",cx:x,cy:y,r:10},g);svg("circle",{class:"dot",cx:x,cy:y,r:3.2},g);
+  svg("circle",{class:"halo",cx:x,cy:y,r:14},g);
+  const thumb=svg("image",{class:"province-landmark-thumb",x:x-10,y:y-10,width:20,height:20,preserveAspectRatio:"xMidYMid slice"},g);
+  getLandmark(i).then(photo=>{if(photo&&thumb.isConnected){thumb.setAttribute("href",photo.url);thumb.style.opacity="1";}});
+  svg("circle",{class:"dot",cx:x,cy:y,r:2.3},g);
   const right=x>mapW*.65,t=svg("text",{x:x+(right?-8:8),y:y-6,"text-anchor":right?"end":"start"},g);t.textContent=p[0];
   g.onclick=()=>showProvince(i);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showProvince(i)}};
   const btn=document.createElement("button");btn.className="mini-province";btn.textContent=p[0];btn.onclick=()=>showProvince(i);quick.append(btn);
