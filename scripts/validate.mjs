@@ -10,7 +10,7 @@ check(new Set(institutions.map(x=>x.n)).size===institutions.length,'Duplicate in
 for(const x of institutions)check((x.u||'').startsWith('https://')||(x.u||'').startsWith('http://'),'Institution missing URL: '+x.n);
 const count=[...Object.values(activeCategoryServices),...Object.values(additions).map(x=>x.services||[])].reduce((n,a)=>n+a.length,0);
 check(count>100,'Service catalog unexpectedly small: '+count);
-for(const path of ['index.html','assets/css/main.css','assets/js/app.js','assets/js/data/catalog.js','manifest.webmanifest','sw.js','icon.svg'])check(existsSync(new URL('../'+path,import.meta.url)),'Missing file: '+path);
+for(const path of ['index.html','assets/css/main.css','assets/js/app.js','assets/js/data/catalog.js','assets/js/data/navigation-history.js','assets/js/data/tool-utils.js','manifest.webmanifest','sw.js','icon.svg'])check(existsSync(new URL('../'+path,import.meta.url)),'Missing file: '+path);
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 check(html.includes('محافظات العراق الـ19'),'Governorate section missing');
 check(!html.includes('ابدأ رحلتك'),'Intro CTA must not return');
