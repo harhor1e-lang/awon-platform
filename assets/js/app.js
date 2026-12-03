@@ -1,4 +1,4 @@
-import {provinces,institutions,activeCategoryServices,additions} from '../js/data/catalog.js';
+import {provinces,institutions,activeCategoryServices,additions} from './data/catalog.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const labels={ai:'المساعد الذكي',education:'التعليم والمعرفة',work:'العمل والفرص',community:'المجتمع والمبادرات',numbers:'أرقام وخدمات سريعة',health:'الصحة والعافية',finance:'المال والأعمال',technology:'التقنية والابتكار',culture:'الثقافة والإبداع',daily:'الحياة اليومية',travel:'السفر والتنقل',business:'المشاريع والتجارة',environment:'البيئة والاستدامة',shopping:'التسوق والخدمات',food:'الغذاء والاحتياجات',agriculture:'الزراعة والثروة الحيوانية',transportation:'النقل والمواصلات',utilities:'الخدمات العامة',local:'خدمات المحافظات',science:'العلوم والبحث',media:'الإعلام والمعلومات',tourism:'السياحة والآثار',religious:'المواقع الدينية',publicHelp:'مساعدة المواطن'};
 const symbols=['✧','⌁','↗','◈','＋','♡','₊','⌘','✳','◉','⌖','▤','♧','▱','◇','♧','⇄','⌁','⌂','∴','◍','⌘','✦','◎'];
