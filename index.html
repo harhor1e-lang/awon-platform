@@ -594,9 +594,6 @@ body{background:#10171d!important}
 .service.image-fallback .service-title-image{object-fit:cover!important}
 .subservice-photo.photo-fallback{background:linear-gradient(140deg,#252f34,#11181d)!important}
 .subservice-photo.photo-fallback:after{content:"عَون • صورة توضيحية للمجال";color:#e8e9e4!important}
-</style><style id="awon-visibility-recovery-v1">
-/* Recovery guard: native hidden state must win over component display rules. */
-.awon-platform-recovery-v1 [hidden], [hidden]{display:none!important}
 </style></head>
 <body>
 <div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
@@ -636,7 +633,7 @@ body{background:#10171d!important}
  </div><p class="citizen-hub-note">عَون دليل للوصول إلى الجهات، وليست جهة حكومية. تأكد من متطلبات ورسوم كل معاملة داخل الموقع الرسمي قبل التقديم.</p>
 </section>
 <section class="province-section wrap" id="iraqProvinces">
- <div class="province-heading"><span class="province-kicker">خريطة الانتماء</span><h2>محافظات العراق الـ19</h2><p>من الشمال للجنوب… اكتشف محافظات بلدنا، واضغط على أي مجسّم حتى تشوف معلوماتها وروابطها المتاحة.</p></div>
+ <div class="province-heading"><span class="province-kicker">خريطة الانتماء</span><h2>محافظات العراق الـ18</h2><p>من الشمال للجنوب… اكتشف محافظات بلدنا، واضغط على أي مجسّم حتى تشوف معلوماتها وروابطها المتاحة.</p></div>
  <div class="province-stage" id="provinceStage" aria-label="محافظات العراق"></div>
  <div class="province-info" id="provinceInfo" aria-live="polite"><span class="province-info-mark">عراقنا</span><strong>أهلاً بيك بدليل المحافظات</strong><p>اختار محافظة من المجسّمات أعلاه حتى تظهر معلوماتها.</p></div>
 </section>
@@ -1381,43 +1378,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:700px){.topbar{background:#171f27!important}.service-title-image{opacity:.52!important}.hero{background-attachment:scroll!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}}
 </style>
-<!-- Awon visibility + province recovery guard -->
-<style id="awon-hard-recovery-css">
-#provinceStage.awon-recovery-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.awon-recovery-province{appearance:none;display:flex;flex-direction:column;gap:8px;min-height:118px;padding:16px;border:1px solid #ffffff28;border-radius:18px;background:linear-gradient(140deg,#25363c,#151e24);color:#f4f4ef;text-align:right;cursor:pointer}
-.awon-recovery-province strong{font-size:1.12rem;color:#f3d58b}
-.awon-recovery-province span{font-size:.85rem;opacity:.8}
-@media(min-width:760px){#provinceStage.awon-recovery-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style>
-<script id="awon-hard-recovery-v1">
-(function(){
- const byId=id=>document.getElementById(id);
- function restore(){
-  ['hero','iraqProvinces','services','about','trust'].forEach(id=>{const el=byId(id);if(el)el.hidden=false;});
-  const stage=byId('provinceStage');
-  if(stage&&!stage.querySelector('.province-card,.awon-recovery-province')){
-   const data=[
-    ['بغداد','https://www.baghdad.gov.iq/'],['نينوى','https://ninava.gov.iq/'],['البصرة','https://basra.gov.iq/'],['أربيل','https://www.erbil.gov.krd/'],
-    ['السليمانية','https://slemani.gov.krd/ar/pageDetail.php?secID=86'],['دهوك','https://duhok.gov.krd/ar'],['حلبجة','https://gov.krd/'],['كركوك','https://www.kirkuk.gov.iq/'],
-    ['صلاح الدين','https://www.salahaldeen.gov.iq/sd/?lang=ar'],['ديالى','https://diyala.gov.iq/'],['الأنبار','https://anbar.iq/'],['بابل','http://babel.gov.iq/'],
-    ['كربلاء','https://karbala.gov.iq/'],['النجف','https://najaf.gov.iq/'],['القادسية','https://diwaniya.gov.iq/'],['المثنى','https://muthana.gov.iq/'],
-    ['ذي قار','https://thiqar.gov.iq/'],['ميسان','https://maysan.gov.iq/'],['واسط','https://wasit.gov.iq/']
-   ];
-   stage.classList.add('awon-recovery-grid');
-   data.forEach(([name,url],i)=>{
-    const a=document.createElement('a');a.className='awon-recovery-province';a.href=url;a.target='_blank';a.rel='noopener noreferrer';
-    const n=document.createElement('span');n.textContent='العراق • '+String(i+1).padStart(2,'0');
-    const title=document.createElement('strong');title.textContent=name;
-    const link=document.createElement('span');link.textContent='موقع المحافظة الرسمي ↗';
-    a.append(n,title,link);stage.append(a);
-   });
-  }
-  const cards=byId('cards');if(cards)cards.hidden=false;
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});else restore();
- window.addEventListener('pageshow',restore);
-})();
-<\/script>
 </body></html>';
  const w=window.open('','_blank');if(!w){alert('اسمح بفتح النافذة المنبثقة حتى تطبع السيرة أو تحفظها PDF.');return}w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),350);
 });
@@ -1530,17 +1490,17 @@ document.getElementById('clearChecks').addEventListener('click',()=>{checks=[];s
   ["السليمانية","#c17ce9","#67358b","https://slemani.gov.krd/ar/pageDetail.php?secID=86","بحيرة دوكان","https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Dukan%20Lake%20-%20Sulymania%20Iraq.jpg/900px-Dukan%20Lake%20-%20Sulymania%20Iraq.jpg","https://commons.wikimedia.org/wiki/File:Dukan_Lake_-_Sulymania_Iraq.jpg"],
   ["دهوك","#65b9a2","#185b53","https://duhok.gov.krd/ar","جسر دلال في زاخو","https://gov.krd/media/8220/dalal-1.jpeg","https://gov.krd/momt/activities/news-and-press-releases/2021/october/%D9%88%DB%95%D8%B2%DB%8C%D8%B1%DB%8C-%D8%B4%D8%A7%D8%B1%DB%95%D9%88%D8%A7%D9%86%DB%8C-%D9%88-%DA%AF%DB%95%D8%B4%D8%AA%D9%88%DA%AF%D9%88%D8%B2%D8%A7%D8%B1-%D8%B3%DB%95%D8%B1%D8%AF%D8%A7%D9%86%DB%8C-%D9%BE%D8%B1%D8%AF%DB%8C-%D8%AF%DB%95%D9%84%D8%A7%D9%84%DB%8C-%D9%83%D8%B1%D8%AF/"],
   ["حلبجة","#65b9a2","#185b53","https://presidency.gov.krd/en/president-nechirvan-barzani-congratulates-the-people-of-halabja","نصب حلبجة التذكاري","https://commons.wikimedia.org/wiki/Special:FilePath/Halabja_Martyrs_Monument.jpg?width=900","https://commons.wikimedia.org/wiki/File:Halabja_Martyrs_Monument.jpg"],
-  ["كركوك","#df9a5c","#7b4325","https://www.kirkuk.gov.iq/","قلعة كركوك","https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Kirkuk%20Citadel%2C%20Kirkuk%2C%20Iraq.jpg/900px-Kirkuk%20Citadel%2C%20Kirkuk%2C%20Iraq.jpg","https://commons.wikimedia.org/wiki/File:Kirkuk_Citadel,_Kirkuk,_Iraq.jpg"],
+  ["كركوك","#df9a5c","#7b4325","","قلعة كركوك","https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Kirkuk%20Citadel%2C%20Kirkuk%2C%20Iraq.jpg/900px-Kirkuk%20Citadel%2C%20Kirkuk%2C%20Iraq.jpg","https://commons.wikimedia.org/wiki/File:Kirkuk_Citadel,_Kirkuk,_Iraq.jpg"],
   ["صلاح الدين","#d5b95b","#70551c","https://www.salahaldeen.gov.iq/sd/?lang=ar","مئذنة الملوية في سامراء","https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Great%20Mosque%20of%20Samarra%20-%20Dec%2027%2C%202017%2001.jpg/900px-Great%20Mosque%20of%20Samarra%20-%20Dec%2027%2C%202017%2001.jpg","https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Samarra_-_Dec_27,_2017_01.jpg"],
   ["ديالى","#78c97c","#28613b","https://diyala.gov.iq/","جسر الوند في خانقين","https://commons.wikimedia.org/wiki/Special:FilePath/%D8%AC%D8%B3%D8%B1_%D8%A7%D9%84%D9%88%D9%86%D8%AF_%D8%A7%D9%84%D8%A3%D8%AB%D8%B1%D9%8A_%D9%81%D9%8A_%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%AE%D8%A7%D9%86%D9%82%D9%8A%D9%86.jpg?width=900","https://commons.wikimedia.org/wiki/File:%D8%AC%D8%B3%D8%B1_%D8%A7%D9%84%D9%88%D9%86%D8%AF_%D8%A7%D9%84%D8%A3%D8%AB%D8%B1%D9%8A_%D9%81%D9%8A_%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%AE%D8%A7%D9%86%D9%82%D9%8A%D9%86.jpg"],
-  ["الأنبار","#7ca9d9","#294c80","https://anbar.iq/","نواعير هيت","https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Hit%20Waterwheels%2001.jpg/900px-Hit%20Waterwheels%2001.jpg","https://commons.wikimedia.org/wiki/File:Hit_Waterwheels_01.jpg"],
-  ["بابل","#d9799b","#813b5b","http://babel.gov.iq/","بوابة عشتار","https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Ishtar%20or%20Babylon%20Gate.jpg/900px-Ishtar%20or%20Babylon%20Gate.jpg","https://commons.wikimedia.org/wiki/File:Ishtar_or_Babylon_Gate.jpg"],
+  ["الأنبار","#7ca9d9","#294c80","","نواعير هيت","https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Hit%20Waterwheels%2001.jpg/900px-Hit%20Waterwheels%2001.jpg","https://commons.wikimedia.org/wiki/File:Hit_Waterwheels_01.jpg"],
+  ["بابل","#d9799b","#813b5b","","بوابة عشتار","https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Ishtar%20or%20Babylon%20Gate.jpg/900px-Ishtar%20or%20Babylon%20Gate.jpg","https://commons.wikimedia.org/wiki/File:Ishtar_or_Babylon_Gate.jpg"],
   ["كربلاء","#e7a45c","#87491e","https://karbala.gov.iq/","مرقد الإمام الحسين","https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Imam%20Husayn%20Shrine%20%28karbala%29.jpg/900px-Imam%20Husayn%20Shrine%20%28karbala%29.jpg","https://commons.wikimedia.org/wiki/File:Imam_Husayn_Shrine_(karbala).jpg"],
   ["النجف","#c6b36a","#6b5925","https://najaf.gov.iq/","مرقد الإمام علي","https://upload.wikimedia.org/wikipedia/commons/0/05/Imam_Ali_Shrine%2C_Najaf.jpg","https://commons.wikimedia.org/wiki/File:Imam_Ali_Shrine,_Najaf.jpg"],
-  ["القادسية","#67b9bd","#205d66","https://diwaniya.gov.iq/","آثار مدينة نيبور","https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D9%86%D9%8A%D8%A8%D9%88%D8%B1%20%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82.jpg/900px-%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D9%86%D9%8A%D8%A8%D9%88%D8%B1%20%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82.jpg","https://commons.wikimedia.org/wiki/File:%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D9%86%D9%8A%D8%A8%D9%88%D8%B1_%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9_%D9%81%D9%8A_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82.jpg"],
+  ["القادسية","#67b9bd","#205d66","","آثار مدينة نيبور","https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D9%86%D9%8A%D8%A8%D9%88%D8%B1%20%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82.jpg/900px-%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D9%86%D9%8A%D8%A8%D9%88%D8%B1%20%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82.jpg","https://commons.wikimedia.org/wiki/File:%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D9%86%D9%8A%D8%A8%D9%88%D8%B1_%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9_%D9%81%D9%8A_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82.jpg"],
   ["المثنى","#a7bd70","#53672b","https://muthana.gov.iq/","بحيرة ساوة","https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Sawa%20lake%20Iraq%20%28cropped%29.jpg/900px-Sawa%20lake%20Iraq%20%28cropped%29.jpg","https://commons.wikimedia.org/wiki/File:Sawa_lake_Iraq_(cropped).jpg"],
   ["ذي قار","#dc8a64","#7d3d2b","https://thiqar.gov.iq/","زقورة أور","https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Ziggurat%20of%20Ur.jpg/900px-Ziggurat%20of%20Ur.jpg","https://commons.wikimedia.org/wiki/File:Ziggurat_of_Ur.jpg"],
-  ["ميسان","#6daed1","#285b82","https://maysan.gov.iq/","أهوار الحويزة","https://commons.wikimedia.org/wiki/Special:FilePath/Hawizeh_Marshes_-_Oct_2013_01.jpg?width=900","https://commons.wikimedia.org/wiki/File:Hawizeh_Marshes_-_Oct_2013_01.jpg"],
+  ["ميسان","#6daed1","#285b82","","أهوار الحويزة","https://commons.wikimedia.org/wiki/Special:FilePath/Hawizeh_Marshes_-_Oct_2013_01.jpg?width=900","https://commons.wikimedia.org/wiki/File:Hawizeh_Marshes_-_Oct_2013_01.jpg"],
   ["واسط","#b38be0","#573b82","https://wasit.gov.iq/","سدة الكوت","https://commons.wikimedia.org/wiki/Special:FilePath/2019-03-28_Kut_barrage_Wassit_Iraq_Tigris.jpg?width=900","https://commons.wikimedia.org/wiki/File:2019-03-28_Kut_barrage_Wassit_Iraq_Tigris.jpg"]
  ];
  const stage=document.getElementById('provinceStage'),info=document.getElementById('provinceInfo');
@@ -1780,7 +1740,7 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
  function goBackAwon(){if(history.state&&history.state.awonApp)history.back();else renderAwonView({type:"home"});}
  window.navigateAwon=navigateAwon;window.goBackAwon=goBackAwon;
  history.replaceState({awonApp:true,view:{type:"home"},scrollY:window.scrollY},"",location.href);
- /* Explicitly restore the landing page on a fresh load; previous navigation code hid it without an initial render. */
+ /* Restore the complete landing page on first load. */
  renderAwonView({type:"home"});
  window.addEventListener("popstate",e=>{
   const state=e.state&&e.state.awonApp?e.state:{view:{type:"home"},scrollY:0};
@@ -2141,5 +2101,4 @@ body.awon-assistant-open #assistantView.awon-assistant{box-sizing:border-box!imp
  #assistantView .assistant-stage-signal{display:none!important}
 }
 </style>
-
 </body></html>
