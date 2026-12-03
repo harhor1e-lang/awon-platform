@@ -120,7 +120,7 @@ footer{background:linear-gradient(145deg,#eaf3fa,#f7fbff);border-color:#d5e4ef}f
 .developer-card h3{font:700 clamp(20px,3vw,27px) 'Noto Kufi Arabic';color:#173b58;margin:16px 0 9px}
 .developer-bio{max-width:760px;color:#536f89;font-size:13px;line-height:2.05;margin:0}
 .developer-skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.developer-skills span{padding:7px 11px;border:1px solid #d0e3ee;border-radius:999px;background:#fffbd;color:#42627c;font-size:10px}
+.developer-skills span{padding:7px 11px;border:1px solid #d0e3ee;border-radius:999px;background:#fff;color:#42627c;font-size:10px}
 .developer-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
 .developer-links a,.dev-contact{display:inline-flex;align-items:center;gap:5px;padding:9px 13px;border:1px solid #d1e3ee;border-radius:12px;background:#fff;color:#176f91;font-size:11px;text-decoration:none;transition:transform .2s,border-color .2s}
 .developer-links a:hover{transform:translateY(-2px);border-color:#91c6dc}
