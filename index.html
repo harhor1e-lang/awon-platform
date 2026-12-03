@@ -1869,4 +1869,24 @@ body.awon-assistant-open #assistantView.awon-assistant{box-sizing:border-box!imp
 @media(max-width:600px){#assistantView .assistant-identity-stage{min-height:82px;margin:8px auto 5px;padding:9px 12px;border-radius:18px;gap:10px}#assistantView .assistant-stage-art{flex-basis:60px;width:60px;height:60px}#assistantView .stage-core{width:39px;height:39px;font-size:30px;border-radius:13px 13px 13px 4px}#assistantView .stage-orbit{inset:6px}#assistantView .orbit-b{inset:2px 9px}#assistantView .orbit-c{inset:12px -1px}#assistantView .assistant-stage-copy strong{font-size:16px}#assistantView .assistant-stage-copy small{font-size:10px}#assistantView .assistant-stage-signal{top:8px;left:10px;font-size:7px}}
 @media(prefers-reduced-motion:reduce){#assistantView .stage-orbit{animation:none!important}}
 </style>
+<style id="awon-assistant-header-identity-spacing-v4">
+/* Keep back/new controls in a dedicated header row; identity starts below it. */
+#assistantView .assistant-shell{display:flex!important;flex-direction:column!important;min-height:100dvh!important}
+#assistantView .assistant-head{position:relative!important;top:auto!important;z-index:30!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:8px!important;flex:0 0 68px!important;height:68px!important;min-height:68px!important;width:100%!important;margin:0!important;padding:0 2px!important;overflow:visible!important}
+#assistantView .assistant-back{grid-column:1!important;justify-self:start!important;position:relative!important;z-index:2!important;min-width:0!important;max-width:100%!important;margin:0!important;white-space:nowrap!important}
+#assistantView .assistant-brand{grid-column:2!important;justify-self:center!important;position:relative!important;z-index:1!important;min-width:0!important;max-width:min(44vw,230px)!important;margin:0!important;white-space:nowrap!important}
+#assistantView .assistant-new{grid-column:3!important;justify-self:end!important;position:relative!important;z-index:2!important;min-width:0!important;margin:0!important;white-space:nowrap!important}
+#assistantView .assistant-identity-stage{position:relative!important;inset:auto!important;z-index:1!important;clear:both!important;box-sizing:border-box!important;flex:0 0 auto!important;width:100%!important;margin:12px auto 8px!important;transform:none!important;translate:none!important}
+#assistantView .assistant-welcome{position:relative!important;z-index:0!important;margin-top:0!important;padding-top:12px!important}
+@media(max-width:600px){
+ #assistantView .assistant-head{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;gap:5px!important;padding-inline:0!important}
+ #assistantView .assistant-back,#assistantView .assistant-new{padding:8px 9px!important;min-height:38px!important;font-size:12px!important;border-radius:12px!important}
+ #assistantView .assistant-brand{gap:6px!important;max-width:43vw!important}
+ #assistantView .assistant-brand-mark{width:34px!important;height:34px!important;font-size:25px!important}
+ #assistantView .assistant-brand b{font-size:12px!important}
+ #assistantView .assistant-brand small{display:none!important}
+ #assistantView .assistant-identity-stage{margin:10px auto 6px!important}
+ #assistantView .assistant-stage-signal{display:none!important}
+}
+</style>
 </body></html>
