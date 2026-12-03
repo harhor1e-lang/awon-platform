@@ -37,8 +37,8 @@ const landmarkAssets=[
  {name:"Qadisiyah",description:"Nippur archaeological site in Qadisiyah",url:"https://commons.wikimedia.org/wiki/Special:FilePath/%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D9%86%D9%81%D8%B1%20%D8%A7%D9%84%D8%A7%D8%AB%D8%B1%D9%8A%D8%A9.jpg?width=1000"},
  {name:"Muthanna",description:"Lake and landscape in southern Iraq",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Lake100154.jpg?width=1000"},
  {name:"Dhi Qar",description:"Euphrates landscape in Dhi Qar",url:"https://commons.wikimedia.org/wiki/Special:FilePath/20151228-Euphrates%209283.jpg?width=1000"},
- {name:"Maysan",description:"Hawizeh marshes in Maysan",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Hawizeh%20Marshes.jpg?width=1000"},
- {name:"Wasit",description:"Tigris river in Kut",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Kut%20Tigris.jpg?width=1000"},
+ {name:"Maysan",description:"Hawizeh marshes in Maysan",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Hawizeh%20Marshes%20-%20Oct%202013%2001.jpg?width=1000"},
+ {name:"Wasit",description:"Tigris river in Kut",url:"https://commons.wikimedia.org/wiki/Special:FilePath/2019-03-28%20Kut%20barrage%20Wassit%20Iraq%20Tigris.jpg?width=1000"},
  {name:"Basra",description:"Basra bridge and river",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Bridge%20of%20Basra%201.jpg?width=1000"},
 ];
 function getLandmark(i){return Promise.resolve(landmarkAssets[i]||null)}
