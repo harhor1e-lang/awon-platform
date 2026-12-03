@@ -1285,7 +1285,7 @@ function openCategory(key){
  };
  document.querySelectorAll('.service[data-category]').forEach(card=>{
   if(card.querySelector('.service-title-image'))return;
-  const id=photos[card.dataset.category]||'1524504388940-b1c1722653e1';
+  const id=photos[card.dataset.category]||'1470770841072-f978cf4d019e';
   const img=document.createElement('img');
   img.className='service-title-image';img.alt='';img.setAttribute('aria-hidden','true');
   img.loading='lazy';img.decoding='async';img.width=800;img.height=500;
@@ -1773,7 +1773,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   let img=card.querySelector('.service-title-image');
   if(!img){img=document.createElement('img');img.className='service-title-image';img.alt='';img.setAttribute('aria-hidden','true');img.loading='lazy';img.decoding='async';card.prepend(img);}
   const key=card.dataset.category||'';
-  if(!img.getAttribute('src'))img.src='https://images.unsplash.com/photo-'+(categoryPhotos[key]||'1524504388940-b1c1722653e1')+'?auto=format&fit=crop&w=900&q=80';
+  if(!img.getAttribute('src'))img.src='https://images.unsplash.com/photo-'+(categoryPhotos[key]||'1470770841072-f978cf4d019e')+'?auto=format&fit=crop&w=900&q=80';
   img.onerror=function(){setFallback(img,card,'image-fallback',card.querySelector('.service-title')?.textContent||card.textContent.trim(), 'عَون • مجال عراقي', '#326b91','#07172d');};
  });
  document.querySelectorAll('.subservice-photo img').forEach(img=>{
