@@ -594,6 +594,9 @@ body{background:#10171d!important}
 .service.image-fallback .service-title-image{object-fit:cover!important}
 .subservice-photo.photo-fallback{background:linear-gradient(140deg,#252f34,#11181d)!important}
 .subservice-photo.photo-fallback:after{content:"عَون • صورة توضيحية للمجال";color:#e8e9e4!important}
+</style><style id="awon-visibility-recovery-v1">
+/* Recovery guard: native hidden state must win over component display rules. */
+.awon-platform-recovery-v1 [hidden], [hidden]{display:none!important}
 </style></head>
 <body>
 <div class="awon-intro" id="awonIntro" role="dialog" aria-label="مرحباً بك في عَون" aria-modal="true">
@@ -633,7 +636,7 @@ body{background:#10171d!important}
  </div><p class="citizen-hub-note">عَون دليل للوصول إلى الجهات، وليست جهة حكومية. تأكد من متطلبات ورسوم كل معاملة داخل الموقع الرسمي قبل التقديم.</p>
 </section>
 <section class="province-section wrap" id="iraqProvinces">
- <div class="province-heading"><span class="province-kicker">خريطة الانتماء</span><h2>محافظات العراق الـ18</h2><p>من الشمال للجنوب… اكتشف محافظات بلدنا، واضغط على أي مجسّم حتى تشوف معلوماتها وروابطها المتاحة.</p></div>
+ <div class="province-heading"><span class="province-kicker">خريطة الانتماء</span><h2>محافظات العراق الـ19</h2><p>من الشمال للجنوب… اكتشف محافظات بلدنا، واضغط على أي مجسّم حتى تشوف معلوماتها وروابطها المتاحة.</p></div>
  <div class="province-stage" id="provinceStage" aria-label="محافظات العراق"></div>
  <div class="province-info" id="provinceInfo" aria-live="polite"><span class="province-info-mark">عراقنا</span><strong>أهلاً بيك بدليل المحافظات</strong><p>اختار محافظة من المجسّمات أعلاه حتى تظهر معلوماتها.</p></div>
 </section>
@@ -1748,6 +1751,8 @@ const grid=document.getElementById('directoryGrid'),count=document.getElementByI
  function goBackAwon(){if(history.state&&history.state.awonApp)history.back();else renderAwonView({type:"home"});}
  window.navigateAwon=navigateAwon;window.goBackAwon=goBackAwon;
  history.replaceState({awonApp:true,view:{type:"home"},scrollY:window.scrollY},"",location.href);
+ /* Explicitly restore the landing page on a fresh load; previous navigation code hid it without an initial render. */
+ renderAwonView({type:"home"});
  window.addEventListener("popstate",e=>{
   const state=e.state&&e.state.awonApp?e.state:{view:{type:"home"},scrollY:0};
   renderAwonView(state.view||{type:"home"});
