@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const html = readFileSync(join(process.cwd(), "index.html"), "utf8");
+const serviceWorker = readFileSync(join(process.cwd(), "sw.js"), "utf8");
 const fail = [];
 const provinceStart = html.indexOf("const provinces=[", html.indexOf("// دليل المحافظات والمؤسسات العراقية"));
 const provinceEnd = html.indexOf("\n ];", provinceStart);
@@ -40,6 +41,13 @@ if (institutionStart < 0 || institutionEnd < 0) {
   if (new Set(entries).size !== entries.length) fail.push("Duplicate institution names found in the canonical directory.");
   if (emptyOfficial.length) fail.push("Institutions with empty official URLs: " + emptyOfficial.join(", "));
 }
+const cacheVersion = serviceWorker.match(/CACHE_NAME\s*=\s*[\'"]awon-shell-v(\d+)[\'"]/);
+if (!cacheVersion || Number(cacheVersion[1]) < 68) {
+  fail.push("PWA cache version was not refreshed; stale installed-site files may persist.");
+}
+if (!html.includes(\'class="province-photo"\') || !html.includes("photo.src=p[5]") || !html.includes("photo-unavailable")) {
+  fail.push("Governorate photo rendering or its fallback is missing.");
+}
 if (!html.includes("const activeCategoryServices=") || !html.includes("const additions={")) {
   fail.push("Core service catalogs are missing.");
 }
@@ -48,4 +56,4 @@ if (fail.length) {
   for (const item of fail) console.error(" - " + item);
   process.exit(1);
 }
-console.log("Awon content audit passed: 19 governorates, complete province image/link fields, intro rule, and institution directory.");
+console.log("Awon content audit passed: 19 governorates, photo rendering/fallback, current PWA cache, intro rule, and institution directory.");
