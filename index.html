@@ -606,7 +606,7 @@ body{background:#10171d!important}
   <h1 class="awon-intro-title">عَون</h1>
   <p class="awon-intro-tagline">كل ما تحتاجه… أقرب وأسهل</p>
   <p class="awon-intro-detail">معرفة • خدمات • فرص • أدوات رقمية</p>
-  <button class="awon-intro-enter" id="awonIntroEnter" type="button">انتر <span aria-hidden="true">←</span></button>
+  
   <span class="awon-intro-foot">معاً نفتح أبواب الإمكانيات</span>
  </div>
  <div class="awon-intro-progress" aria-hidden="true"></div>
@@ -790,26 +790,17 @@ body{background:#10171d!important}
 <footer><div class="wrap foot"><span>© <span id="year"></span> منصة عَون — جميع الحقوق محفوظة</span><span>من العراق .. لكل الناس</span><button type="button" class="developer-footer-link" id="developerNav"><span>مطور المنصة</span></button></div></footer>
 <script>(function(){
  const intro=document.getElementById('awonIntro');
- const enter=document.getElementById('awonIntroEnter');
- if(!intro||!enter)return;
+ if(!intro)return;
  let closed=false;
- function onIntroKey(event){if(event.key==='Escape'){event.preventDefault();closeIntro();}}
  function closeIntro(){
   if(closed)return;
   closed=true;
-  document.removeEventListener('keydown',onIntroKey);
   intro.classList.add('is-leaving');
-  window.setTimeout(()=>{
-   intro.hidden=true;
-   intro.setAttribute('aria-hidden','true');
-   if(intro.parentNode)intro.parentNode.removeChild(intro);
-  },360);
+  window.setTimeout(()=>{intro.hidden=true;intro.setAttribute('aria-hidden','true');intro.remove();},360);
  }
- enter.addEventListener('click',closeIntro);
- enter.addEventListener('pointerdown',closeIntro);
- document.addEventListener('keydown',onIntroKey);
- enter.focus({preventScroll:true});
- window.setTimeout(closeIntro,2400);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeIntro();},{once:true});
+ intro.addEventListener('pointerdown',closeIntro,{once:true});
+ window.setTimeout(closeIntro,1900);
 })();
 
 /* Navigation fallback: protect core category and province navigation from optional-script failures. */
@@ -2149,4 +2140,79 @@ body.awon-assistant-open #assistantView.awon-assistant{box-sizing:border-box!imp
  #assistantView .assistant-stage-signal{display:none!important}
 }
 </style>
+
+<script id="awon-final-navigation-and-province-recovery-v2">
+(function(){
+ "use strict";
+ const $=id=>document.getElementById(id);
+ const stage=$("provinceStage");
+ const provinceRows=[
+ ["بغداد","طاق كسرى","https://www.baghdad.gov.iq/"],["نينوى","الحدباء والجامع النوري","https://ninava.gov.iq/"],["البصرة","شط العرب","https://basra.gov.iq/"],["أربيل","قلعة أربيل","https://www.erbil.gov.krd/"],["السليمانية","بحيرة دوكان","https://slemani.gov.krd/"],["دهوك","جسر دلال","https://duhok.gov.krd/ar"],["حلبجة","النصب التذكاري","https://presidency.gov.krd/"],["كركوك","قلعة كركوك","https://www.kirkuk.gov.iq/"],["صلاح الدين","مئذنة سامراء","https://www.salahaldeen.gov.iq/"],["ديالى","خانقين","https://diyala.gov.iq/"],["الأنبار","نواعير هيت","https://anbar.iq/"],["بابل","آثار بابل","http://babel.gov.iq/"],["كربلاء","المدينة القديمة","https://karbala.gov.iq/"],["النجف","المدينة القديمة","https://najaf.gov.iq/"],["القادسية","آثار نيبور","https://diwaniya.gov.iq/"],["المثنى","بحيرة ساوة","https://muthana.gov.iq/"],["ذي قار","زقورة أور","https://thiqar.gov.iq/"],["ميسان","أهوار الحويزة","https://maysan.gov.iq/"],["واسط","سدة الكوت","https://wasit.gov.iq/"]
+ ];
+ if(stage&&!stage.querySelector(".province-card")){
+  provinceRows.forEach((p,i)=>{
+   const card=document.createElement("button");card.type="button";card.className="province-card";
+   card.style.setProperty("--p1",["#d7b35d","#57b7d0","#42c9a2","#8b8af0"][i%4]);card.style.setProperty("--p2","#102b4c");
+   card.innerHTML='<span class="province-number">IRAQ • '+String(i+1).padStart(2,"0")+'</span><span class="province-orb" aria-hidden="true"></span><span class="province-landmark"></span><strong></strong>';
+   card.querySelector(".province-landmark").textContent=p[1];card.querySelector("strong").textContent=p[0];
+   card.addEventListener("click",()=>openProvince(p));
+   stage.append(card);
+  });
+ }
+ function openProvince(p){
+  const detail=$("provinceDetailView"),title=$("provinceDetailTitle"),content=$("provinceDetailContent");
+  if(title)title.textContent="محافظة "+p[0];
+  if(content){content.replaceChildren();const card=document.createElement("article");card.className="institution-card";
+   const h=document.createElement("h3");h.textContent="محافظة "+p[0];const d=document.createElement("p");d.textContent="معلم معروف: "+p[1];
+   const a=document.createElement("a");a.className="primary-link";a.href=p[2];a.target="_blank";a.rel="noopener noreferrer";a.textContent="الموقع الرسمي للمحافظة ↗";card.append(h,d,a);content.append(card);}
+  show("province");
+ }
+ const mainSections=["hero","citizenHub","iraqProvinces","services","about","category-view","working-tools","directoryView","provinceDetailView","developerView","assistantView"];
+ function show(type,key){
+  mainSections.forEach(id=>{const el=$(id);if(el)el.hidden=true;});
+  document.body.classList.toggle("awon-page-open",type==="category");
+  document.body.classList.toggle("awon-assistant-open",type==="assistant");
+  if(type==="home"){["hero","citizenHub","iraqProvinces","services","about"].forEach(id=>{const el=$(id);if(el)el.hidden=false;});}
+  else if(type==="category"){
+   const view=$("category-view");if(view)view.hidden=false;
+   if(key==="ai"){show("assistant");return;}
+   try{if(typeof window.openCategory==="function")window.openCategory(key);}catch(err){}
+   if(view)view.hidden=false;
+   const fallback=$("categoryContent");
+   if(fallback&&!fallback.children.length){
+    const items=(typeof activeCategoryServices!=="undefined"&&activeCategoryServices[key])||[];
+    items.forEach(item=>{const box=document.createElement("article");box.className="subservice";const h=document.createElement("h3");h.textContent=item.title||"خدمة";const p=document.createElement("p");p.textContent=item.desc||"";box.append(h,p);if(item.url){const a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=item.label||"فتح الرابط ↗";box.append(a);}fallback.append(box);});
+   }
+  }else if(type==="directory"){const el=$("directoryView");if(el)el.hidden=false;}
+  else if(type==="developer"){const el=$("developerView");if(el)el.hidden=false;}
+  else if(type==="assistant"){const el=$("assistantView");if(el)el.hidden=false;}
+  else if(type==="province"){const el=$("provinceDetailView");if(el)el.hidden=false;}
+  else if(type==="provinces"){const el=$("iraqProvinces");if(el)el.hidden=false;}
+  const target=type==="category"?$("category-view"):type==="directory"?$("directoryView"):type==="developer"?$("developerView"):type==="assistant"?$("assistantView"):type==="province"?$("provinceDetailView"):type==="provinces"?$("iraqProvinces"): $("home");
+  if(target)target.scrollIntoView({behavior:"auto",block:"start"});
+ }
+ window.navigateAwon=function(view){const v=view||{type:"home"};try{history.pushState({awonRecovery:true,view:v,scrollY:window.scrollY},"");}catch(e){}show(v.type||"home",v.key);};
+ window.goBackAwon=function(){history.back();};
+ window.addEventListener("popstate",e=>{const v=e.state&&e.state.view||{type:"home"};show(v.type||"home",v.key);});
+ document.addEventListener("click",function(e){
+  const service=e.target.closest(".service[data-category]");
+  if(service){e.preventDefault();e.stopImmediatePropagation();window.navigateAwon({type:"category",key:service.dataset.category});return;}
+  const province=e.target.closest(".province-card");
+  if(province&&stage&&stage.contains(province)&&!province.dataset.recoveryCard){/* Existing cards keep their original richer detail handler. */}
+  const nav=e.target.closest("#menu a[href]");
+  if(nav){
+   const href=nav.getAttribute("href");
+   const routes={"#ai":["category","ai"],"#education":["category","education"],"#citizen":["category","citizen"],"#work":["category","work"],"#tools":["category","tools"],"#community":["category","community"],"#institutions":["directory"],"#home":["home"]};
+   if(routes[href]){e.preventDefault();e.stopImmediatePropagation();const r=routes[href];window.navigateAwon({type:r[0],key:r[1]});}
+  }
+ },true);
+ ["backHome","categoryBack","assistantBack","directoryBack","developerBack","provinceDetailBack"].forEach(id=>{const b=$(id);if(b)b.addEventListener("click",e=>{e.preventDefault();window.goBackAwon();});});
+ const brand=document.querySelector(".brand");if(brand)brand.addEventListener("click",e=>{e.preventDefault();window.navigateAwon({type:"home"});});
+ const developer=$("developerNav");if(developer)developer.addEventListener("click",()=>window.navigateAwon({type:"developer"}));
+ const institution=$("institutionsNav");if(institution)institution.addEventListener("click",e=>{e.preventDefault();window.navigateAwon({type:"directory"});});
+ if(stage)stage.querySelectorAll(".province-card").forEach(card=>{if(card.dataset.recoveryCard==="1")return;});
+ // On fresh load force the original landing components visible and the independent panels closed.
+ show("home");
+})();
+</script>
 </body></html>
