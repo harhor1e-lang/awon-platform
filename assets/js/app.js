@@ -1,24 +1,5 @@
 const provinces=[
-["نينوى",172,142,"الموصل","المدينة القديمة"],
-["دهوك",256,90,"دهوك","جبال كردستان"],
-["أربيل",319,126,"أربيل","قلعة أربيل"],
-["السليمانية",383,166,"السليمانية","المدينة الجبلية"],
-["حلبجة",425,205,"حلبجة","طبيعة كردستان"],
-["كركوك",326,210,"كركوك","قلعة كركوك"],
-["الأنبار",112,302,"الرمادي","امتداد الفرات"],
-["صلاح الدين",227,252,"تكريت","نهر دجلة"],
-["ديالى",373,270,"بعقوبة","بساتين ديالى"],
-["بغداد",302,326,"بغداد","العاصمة العراقية"],
-["بابل",270,378,"الحلة","آثار بابل"],
-["كربلاء",190,390,"كربلاء","المدينة المقدسة"],
-["النجف",176,450,"النجف","مدينة النجف"],
-["القادسية",250,467,"الديوانية","أرض القادسية"],
-["المثنى",299,546,"السماوة","بادية السماوة"],
-["ذي قار",369,483,"الناصرية","أهوار الجنوب"],
-["ميسان",438,405,"العمارة","أهوار ميسان"],
-["واسط",375,348,"الكوت","ضفاف دجلة"],
-["البصرة",439,536,"البصرة","شط العرب"]
-];
+["نينوى",36.335,43.1189,"الموصل","المدينة القديمة","IQ-NI"],["دهوك",36.867,42.95,"دهوك","جبال كردستان","IQ-DA"],["أربيل",36.1912,44.0119,"أربيل","قلعة أربيل","IQ-AR"],["السليمانية",35.5571,45.4351,"السليمانية","المدينة الجبلية","IQ-SU"],["حلبجة",35.1787,45.9864,"حلبجة","طبيعة كردستان","IQ-HL"],["كركوك",35.4681,44.3922,"كركوك","قلعة كركوك","IQ-KI"],["الأنبار",33.428,43.294,"الرمادي","امتداد الفرات","IQ-AN"],["صلاح الدين",34.61,43.68,"تكريت","نهر دجلة","IQ-SD"],["ديالى",33.75,44.65,"بعقوبة","بساتين ديالى","IQ-DI"],["بغداد",33.3152,44.3661,"بغداد","العاصمة العراقية","IQ-BG"],["بابل",32.6161,44.0253,"الحلة","آثار بابل","IQ-BB"],["كربلاء",32.616,44.0249,"كربلاء","المدينة المقدسة","IQ-KA"],["النجف",32.0003,44.3355,"النجف","مدينة النجف","IQ-NA"],["القادسية",31.992,44.926,"الديوانية","أرض القادسية","IQ-QA"],["المثنى",31.316,45.28,"السماوة","بادية السماوة","IQ-MU"],["ذي قار",31.0439,46.2573,"الناصرية","أهوار الجنوب","IQ-DQ"],["ميسان",31.8356,47.1456,"العمارة","أهوار ميسان","IQ-MA"],["واسط",32.4907,45.831,"الكوت","ضفاف دجلة","IQ-WA"],["البصرة",30.5085,47.7804,"البصرة","شط العرب","IQ-BA"]];
 const sources=[
 {name:"وكالة الأنباء العراقية",type:"وكالة رسمية",desc:"الأخبار الوطنية والتصريحات المنشورة.",url:"https://ina.iq/"},
 {name:"شبكة الإعلام العراقي",type:"إعلام عام",desc:"قنوات ومؤسسات شبكة الإعلام العراقي.",url:"https://imn.iq/"},
@@ -37,8 +18,14 @@ const feeds=[
 {title:"أخبار ومصادر بغداد",desc:"بوابات المؤسسات المحلية والمصادر الوطنية الخاصة بالعاصمة.",kind:"local",prov:"بغداد",source:"بوابة أور",url:"https://ur.gov.iq/"},
 {title:"صوت المحافظات",desc:"من هنا تبدأ متابعة المصدر المحلي، مع التحقق من تاريخ النشر والجهة.",kind:"local",prov:"all",source:"شبكة الإعلام العراقي",url:"https://imn.iq/"}
 ];
-const pointLayer=document.querySelector("#provincePoints"),quick=document.querySelector("#provinceQuick"),select=document.querySelector("#newsProvince");
-provinces.forEach((p,i)=>{const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.classList.add("province-point");g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label","محافظة "+p[0]);g.dataset.index=i;const halo=document.createElementNS(g.namespaceURI,"circle");halo.setAttribute("class","halo");halo.setAttribute("cx",p[1]);halo.setAttribute("cy",p[2]);halo.setAttribute("r","13");const dot=document.createElementNS(g.namespaceURI,"circle");dot.setAttribute("class","dot");dot.setAttribute("cx",p[1]);dot.setAttribute("cy",p[2]);dot.setAttribute("r","5");const text=document.createElementNS(g.namespaceURI,"text");text.setAttribute("x",p[1]+9);text.setAttribute("y",p[2]+4);text.textContent=p[0];g.append(halo,dot,text);g.addEventListener("click",()=>showProvince(i));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showProvince(i)}});pointLayer.append(g);const b=document.createElement("button");b.className="mini-province";b.textContent=p[0];b.onclick=()=>showProvince(i);quick.append(b);const o=document.createElement("option");o.value=p[0];o.textContent=p[0];select.append(o)});
+const mapSvg=document.querySelector("#iraqMap"),pointLayer=document.querySelector("#provincePoints"),quick=document.querySelector("#provinceQuick"),select=document.querySelector("#newsProvince");
+const NS="http://www.w3.org/2000/svg",mapW=520,mapH=620,lonFactor=Math.cos(33.5*Math.PI/180);
+function project(lon,lat,b){const x=lon*lonFactor,y=lat,s=Math.min((mapW-38)/(b.maxX-b.minX),(mapH-38)/(b.maxY-b.minY));return[(mapW-(b.maxX-b.minX)*s)/2+(x-b.minX)*s,(mapH-(b.maxY-b.minY)*s)/2+(b.maxY-y)*s]}
+function ringsOf(g){return g.type==="Polygon"?g.coordinates:g.type==="MultiPolygon"?g.coordinates.flat():[]}
+function polygonPath(rings,b){return rings.map(r=>r.map((p,i)=>{const [x,y]=project(p[0],p[1],b);return(i?"L":"M")+x.toFixed(2)+","+y.toFixed(2)}).join("")+"Z").join("")}
+function svg(tag,attrs,parent){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.append(e);return e}
+function renderGeoMap(geo){const coords=geo.features.flatMap(f=>ringsOf(f.geometry).flat()).filter(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1])).map(p=>[p[0]*lonFactor,p[1]]);const b={minX:Math.min(...coords.map(p=>p[0])),maxX:Math.max(...coords.map(p=>p[0])),minY:Math.min(...coords.map(p=>p[1])),maxY:Math.max(...coords.map(p=>p[1]))};pointLayer.innerHTML="";const byIso=new Map(geo.features.map(f=>[f.properties.shapeISO,f]));provinces.forEach((p,i)=>{const g=svg("g",{class:"province-point","data-index":i,tabindex:0,role:"button","aria-label":"محافظة "+p[0]},pointLayer),f=byIso.get(p[5]);if(f)svg("path",{class:"province-shape",d:polygonPath(ringsOf(f.geometry),b)},g);const [x,y]=project(p[2],p[1],b);svg("circle",{class:"halo",cx:x,cy:y,r:8},g);svg("circle",{class:"dot",cx:x,cy:y,r:3.2},g);const right=x>mapW*.65,t=svg("text",{x:x+(right?-8:8),y:y-5,"text-anchor":right?"end":"start"},g);t.textContent=p[0];g.onclick=()=>showProvince(i);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showProvince(i)}};const btn=document.createElement("button");btn.className="mini-province";btn.textContent=p[0];btn.onclick=()=>showProvince(i);quick.append(btn);const o=document.createElement("option");o.value=p[0];o.textContent=p[0];select.append(o)});mapSvg.setAttribute("viewBox","0 0 "+mapW+" "+mapH)}
+fetch("./data/iraq-adm1.geojson").then(r=>{if(!r.ok)throw Error("geo");return r.json()}).then(renderGeoMap).catch(()=>{pointLayer.innerHTML='<text x="260" y="300" text-anchor="middle" fill="#f0dca9">تعذر تحميل بيانات الخريطة</text>';toast("تعذر تحميل الخريطة الجغرافية؛ تأكد من اكتمال النشر.")});
 function showProvince(i){const p=provinces[i],panel=document.querySelector("#provincePanel");pointLayer.querySelectorAll(".province-point").forEach(el=>el.classList.toggle("selected",Number(el.dataset.index)===i));panel.innerHTML="";const wrap=document.createElement("div");wrap.className="province-detail";wrap.innerHTML='<div class="detail-head"><span class="kicker">IRAQ / GOVERNORATE</span><span class="governorate-no">محافظة '+String(i+1).padStart(2,"0")+'</span></div><h3>'+p[0]+'</h3><p>مركز المحافظة: '+p[3]+'<br>معلم محلي: '+p[4]+'</p><div class="detail-actions"><a href="https://ur.gov.iq/" target="_blank" rel="noopener">الخدمات الحكومية ↗</a><button id="filterThis">أخبار المحافظة</button><button id="saveThis">☆ حفظ المحافظة</button><a href="https://ina.iq/" target="_blank" rel="noopener">الأخبار العراقية ↗</a></div><div class="detail-note">الدليل المحلي يتوسع بإضافة روابط الديوان والجامعات والمستشفيات والمصادر الرسمية الخاصة بكل محافظة بعد التحقق منها.</div>';panel.append(wrap);wrap.querySelector("#filterThis").onclick=()=>{select.value=p[0];document.querySelector("#newsSection").scrollIntoView({behavior:"smooth"});renderNews()};wrap.querySelector("#saveThis").onclick=()=>{let saved=[];try{saved=JSON.parse(localStorage.getItem("nabdh-favorites")||"[]")}catch{}if(!saved.includes(p[0]))saved.push(p[0]);try{localStorage.setItem("nabdh-favorites",JSON.stringify(saved));toast("انحفظت "+p[0]+" ضمن محافظاتك المفضلة")}catch{toast("تعذر الحفظ على هذا الجهاز")}}}
 function drawSources(){const grid=document.querySelector("#sourceGrid");sources.forEach(s=>{const a=document.createElement("article");a.className="source-card";a.innerHTML='<span class="source-type">'+s.type+'</span><b>'+s.name+'</b><p>'+s.desc+'</p><a href="'+s.url+'" target="_blank" rel="noopener noreferrer">فتح المصدر ↗</a>';grid.append(a)})}
 let activeKind="all";document.querySelectorAll("#newsChips button").forEach(b=>b.onclick=()=>{activeKind=b.dataset.kind;document.querySelectorAll("#newsChips button").forEach(x=>x.classList.toggle("active",x===b));renderNews()});
