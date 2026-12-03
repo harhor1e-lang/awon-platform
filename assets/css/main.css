@@ -34,3 +34,6 @@
 .map-identity i{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:linear-gradient(145deg,#f0dca9,#a77a3c);color:#142334;font-style:normal;font-weight:800}
 .province-detail .landmark-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:1px solid #d8bd7a7a;margin:14px 0 8px;background:#0b1b29}
 .province-detail .photo-caption{font-size:10px;color:#d8bd7a;line-height:1.8}
+
+.province-landmark-thumb{opacity:0;transition:opacity .45s;pointer-events:none;clip-path:circle(48% at 50% 50%);filter:drop-shadow(0 0 3px #f0d79d);}
+.province-point.selected .province-landmark-thumb{filter:drop-shadow(0 0 6px #fff0c5);}
