@@ -2,33 +2,30 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#081522"><meta name="description" content="عَون — منصة عراقية لخدمة الجميع، تجمع المعرفة والخدمات والأدوات والدليل المحلي.">
-<title>عَون — منصة عراقية لخدمة الجميع</title>
-<link rel="icon" href="./icon.svg"><link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#091522"><meta name="description" content="نبض العراق — خريطة المحافظات، أخبار ومصادر عراقية في تطبيق واحد.">
+<title>نبض العراق | خريطة البلد وأخباره</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/main.css?v=4">
+<link rel="stylesheet" href="./assets/css/main.css?v=1">
 </head>
 <body>
-<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
-<header class="topbar"><a class="brand" href="./" aria-label="عَون الرئيسية"><span class="brand-symbol">ع</span><span><b>عَون</b><small>منصة عراقية لخدمة الجميع</small></span></a><button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button><nav id="mainNav"><a href="#areas">المجالات</a><a href="#governorates">المحافظات</a><a href="#institutions">دليل المؤسسات</a><button data-open="assistant">المساعد الذكي</button></nav></header>
-<main id="home">
-<section class="hero reveal">
-<div class="hero-tag"><span class="live-dot"></span> مساحة عراقية تجمع الطريق والمعلومة</div>
-<h1>كل طريق تحتاجه،<br><em>تلقاه بعَون.</em></h1>
-<p>من التعليم والخدمات إلى المعرفة والفرص والأدوات اليومية — مجالات واضحة، وروابط بوجهتها الصحيحة.</p>
-<div class="hero-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="ابحث عن مجال، خدمة، محافظة أو مؤسسة…" autocomplete="off"><button id="searchClear" aria-label="مسح البحث">×</button></div>
-<div class="hero-actions"><a class="primary-btn" href="#areas">استكشف المجالات <span>↙</span></a><button class="quiet-btn" data-open="directory">دليل الجهات العراقية <span>↗</span></button></div>
-<div class="hero-meta"><span>19 محافظة عراقية</span><span>مجالات متعددة</span><span>مصادر وروابط خارجية</span></div>
-<div class="hero-orbit" aria-hidden="true"><div class="orbit-ring r1"></div><div class="orbit-ring r2"></div><div class="orbit-ring r3"></div><div class="orbit-core">عَون</div><b class="orbit-point p1">معلومة</b><b class="orbit-point p2">خدمة</b><b class="orbit-point p3">فرصة</b></div>
-</section>
-<section class="section" id="areas"><div class="section-heading"><div><span class="eyebrow">01 / YOUR PATH</span><h2>بوابتك إلى مجالات الحياة</h2><p>كل مجال إله مكانه بعَون. اختار اللي يفيدك، وإحنا نرتّبلك الطريق.</p></div><span class="section-index">01</span></div><div class="area-grid" id="areaGrid"></div></section>
-<section class="section province-section" id="governorates"><div class="section-heading"><div><span class="eyebrow">02 / IRAQ MAP</span><h2>محافظات العراق الـ19</h2><p>تعرّف على المحافظة، معلمها، وروابطها المحلية المتاحة.</p></div><span class="section-index">02</span></div><div class="province-grid" id="provinceGrid"></div></section>
-<section class="section directory-section" id="institutions"><div class="section-heading"><div><span class="eyebrow">03 / PUBLIC DIRECTORY</span><h2>دليل المؤسسات العراقية</h2><p>وزارات وهيئات وبوابات عامة، مرتبة لتوصل للجهة المختصة.</p></div><span class="section-index">03</span></div><div class="directory-tools"><input id="directorySearch" type="search" placeholder="ابحث باسم المؤسسة أو اختصاصها…"><div class="filter-pills" id="directoryFilters"></div></div><div class="institution-grid" id="institutionGrid"></div><button class="load-more" id="directoryMore" hidden>عرض المزيد</button></section>
-<section class="section tools-section"><div class="section-heading"><div><span class="eyebrow">04 / EVERYDAY TOOLS</span><h2>أدوات تساعدك يومياً</h2><p>مساحة بسيطة للتخطيط والكتابة والحساب، بدون تعقيد.</p></div><span class="section-index">04</span></div><div class="tool-grid"><button class="tool-card" data-open="tools"><span class="tool-icon">✳</span><b>مركز الأدوات</b><small>حاسبة، ملاحظات، وقوائم محلية</small><span class="arrow">↗</span></button><button class="tool-card" data-open="assistant"><span class="tool-icon">⌘</span><b>المساعد الذكي</b><small>اسأل، رتّب فكرتك، وابحث داخل عَون</small><span class="arrow">↗</span></button><button class="tool-card" data-open="developer"><span class="tool-icon">↗</span><b>تواصل المطوّر</b><small>معلومات التواصل والملاحظات عن المنصة</small><span class="arrow">↗</span></button></div></section>
-<footer><div class="footer-brand"><span class="brand-symbol">ع</span><b>عَون</b></div><p>منصة عراقية لخدمة الجميع — الوصول للمعلومة يبدأ بخطوة واضحة.</p><div class="footer-links"><a href="#areas">المجالات</a><a href="#governorates">المحافظات</a><a href="#institutions">المؤسسات</a><button data-open="developer">المطوّر</button></div><small>الروابط تفتح المواقع الخارجية. عَون دليل وصول، وليست جهة حكومية.</small></footer>
-</main>
-<div class="view-layer" id="viewLayer" aria-hidden="true"><div class="view-panel"><div class="view-head"><button id="viewBack" aria-label="رجوع">←</button><div><small id="viewKicker">AWON / VIEW</small><h2 id="viewTitle">المجال</h2></div><button id="viewClose" aria-label="إغلاق">×</button></div><div class="view-content" id="viewContent"></div></div></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="./assets/js/app.js?v=4"></script><script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+<div class="backdrop" aria-hidden="true"></div>
+<header class="topbar"><a class="brand" href="./"><span class="logo">ن</span><span><b>نبض العراق</b><small>البلد أقرب… محافظة بمحافظة</small></span></a><button class="menu" id="menuBtn" aria-label="القائمة">☰</button><nav id="nav"><a href="#mapSection">خريطة العراق</a><a href="#newsSection">الأخبار</a><a href="#sources">المصادر</a></nav></header>
+<main>
+<section class="hero"><div class="hero-copy"><div class="eyebrow"><i></i> منصة عراقية للمعلومة المحلية</div><h1>كل محافظة إلها نبض.<br><em>والعراق يجمعنا.</em></h1><p>اختار محافظتك من الخريطة، تابع أخبارها ومصادرها، وخلي المعلومة أقرب إلك.</p><div class="hero-actions"><a class="button primary" href="#mapSection">افتح خريطة المحافظات <span>↙</span></a><a class="button secondary" href="#newsSection">تابع الأخبار <span>↗</span></a></div><div class="hero-stats"><span><b>19</b> محافظة</span><span><b>1</b> عراق يجمعنا</span><span><b>∞</b> حكايات محلية</span></div></div><div class="hero-art"><div class="pulse-ring ring1"></div><div class="pulse-ring ring2"></div><div class="pulse-ring ring3"></div><div class="pulse-core"><span>نبض</span><b>العراق</b></div><span class="orbit-label l1">معلومة موثوقة</span><span class="orbit-label l2">صوت المحافظة</span><span class="orbit-label l3">خبر محلي</span></div></section>
+<section class="section map-section" id="mapSection"><div class="section-head"><div><span class="kicker">01 — IRAQ MAP</span><h2>خريطة العراق التفاعلية</h2><p>اضغط على اسم أو نقطة المحافظة لفتح صفحتها.</p></div><div class="map-badge"><span class="live"></span> اختر محافظتك</div></div>
+<div class="map-layout"><div class="map-card"><div class="map-top"><span>العراق · المحافظات</span><span>تفاعلية</span></div><div class="map-wrap"><svg id="iraqMap" viewBox="0 0 520 650" role="group" aria-label="خريطة تفاعلية لمحافظات العراق">
+<defs><linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174b57"/><stop offset="1" stop-color="#102e42"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<path class="country" d="M155 45 L230 62 L265 35 L318 72 L363 85 L380 125 L420 147 L432 190 L460 215 L447 260 L475 295 L448 335 L464 370 L435 408 L448 450 L425 480 L437 520 L398 552 L362 570 L337 610 L300 590 L280 555 L250 532 L226 496 L200 470 L180 430 L145 410 L130 375 L105 350 L90 312 L112 270 L95 235 L125 205 L118 165 L145 130 L130 95 Z"/>
+<path class="river" d="M235 90 C210 150 245 190 230 250 S260 315 280 350 S305 420 320 490 S340 540 330 590"/><path class="river" d="M330 120 C300 170 320 210 290 260 S320 330 350 370 S365 430 390 470"/>
+<g id="provincePoints"></g></svg><div class="map-hint">الخريطة دليل بصري — أسماء المحافظات واضحة عند الضغط</div></div></div>
+<aside class="province-panel" id="provincePanel"><div class="panel-empty"><span class="mini-mark">ن</span><h3>العراق يبدأ من محافظتك</h3><p>اختار محافظة من الخريطة حتى تشوف نبضها، أخبارها، وروابط الجهات المحلية.</p><div class="province-mini-grid" id="provinceQuick"></div></div></aside></div></section>
+<section class="section news-section" id="newsSection"><div class="section-head"><div><span class="kicker">02 — LOCAL PULSE</span><h2>نبض الأخبار</h2><p>تابع المصادر العراقية، وحدد المحافظة حتى ترتّب المعلومة حسب منطقتك.</p></div><span class="section-number">02</span></div>
+<div class="news-controls"><label class="searchbox"><span>⌕</span><input id="newsSearch" type="search" placeholder="ابحث عن خبر أو مصدر…"></label><select id="newsProvince" aria-label="فلترة حسب المحافظة"><option value="all">كل العراق</option></select><div class="chips" id="newsChips"><button class="active" data-kind="all">الكل</button><button data-kind="official">رسمي</button><button data-kind="local">محلي</button><button data-kind="service">خدمات</button></div></div>
+<div class="news-grid" id="newsGrid"></div><div class="news-foot"><span>المحتوى الإخباري المباشر يحتاج مصادر/خدمة نشر موثوقة؛ هذه النسخة تعرض روابط المصادر ولا تنسب أخباراً غير متحققة.</span><a href="#sources">المصادر المعتمدة ↗</a></div></section>
+<section class="section sources-section" id="sources"><div class="section-head"><div><span class="kicker">03 — TRUSTED LINKS</span><h2>مصادر عراقية</h2><p>الوصول للمعلومة من الجهة أو المؤسسة نفسها.</p></div><span class="section-number">03</span></div><div class="source-grid" id="sourceGrid"></div></section>
+<footer><div class="footer-brand"><span class="logo">ن</span><b>نبض العراق</b></div><p>منصة مستقلة تجمع خريطة المحافظات ومداخل المصادر العراقية.</p><small>نبض العراق ليس جهة حكومية، وتبقى البيانات الرسمية لدى مصادرها الأصلية.</small></footer>
+</main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./assets/js/app.js?v=1" defer></script><script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>
