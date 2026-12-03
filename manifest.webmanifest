@@ -13,8 +13,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#030b1b",
-  "theme_color": "#06152d",
+  "background_color": "#11171c",
+  "theme_color": "#171f27",
   "categories": [
     "education",
     "utilities",
@@ -22,7 +22,7 @@
   ],
   "icons": [
     {
-      "src": "./icon.svg?v=5",
+      "src": "./icon.svg?v=6",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
