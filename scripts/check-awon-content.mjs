@@ -29,7 +29,7 @@ if (html.includes("ابدأ رحلتك") || html.includes('id="awonIntroEnter"')
   fail.push("The intro CTA was reintroduced, against the agreed design.");
 }
 const institutionStart = html.indexOf("const institutions=[");
-const institutionEnd = html.indexOf("\n ];", institutionStart);
+const institutionEnd = html.indexOf("\n];", institutionStart);
 if (institutionStart < 0 || institutionEnd < 0) {
   fail.push("Could not locate the institutions directory data.");
 } else {
