@@ -2176,7 +2176,7 @@ body.awon-assistant-open #assistantView.awon-assistant{box-sizing:border-box!imp
   else if(type==="category"){
    const view=$("category-view");if(view)view.hidden=false;
    if(key==="ai"){show("assistant");return;}
-   try{if(typeof window.openCategory==="function")window.openCategory(key);}catch(err){}
+   try{if(typeof window.openCategory==="function"){const savedNavigate=window.navigateAwon;window.navigateAwon=function(){};try{window.openCategory(key);}finally{window.navigateAwon=savedNavigate;}}}catch(err){}
    if(view)view.hidden=false;
    const fallback=$("categoryContent");
    if(fallback&&!fallback.children.length){
