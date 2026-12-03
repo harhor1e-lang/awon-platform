@@ -35,7 +35,7 @@ const allowedToolTargets = new Set(['textInput', 'makeCV', 'quickNote', 'addChec
 for (const service of services) {
   check(Boolean(service.title && String(service.title).trim()), 'Service with empty title found');
   if (service.phone) {
-    check(/^\\+?[0-9]{2,6}$/.test(String(service.phone)), 'Invalid phone contact: ' + service.title);
+    check(/^\+?[0-9]{2,6}$/.test(String(service.phone)), 'Invalid phone contact: ' + service.title);
   }
   if (service.url) {
     check(isHttpUrl(service.url), 'Invalid service URL: ' + service.title);
