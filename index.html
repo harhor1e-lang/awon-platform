@@ -1390,6 +1390,45 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:700px){.topbar{background:#171f27!important}.service-title-image{opacity:.52!important}.hero{background-attachment:scroll!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}}
 </style>
+<!-- Awon visibility + province recovery guard -->
+<style id="awon-hard-recovery-css">
+#hero[hidden],#iraqProvinces[hidden],#services[hidden],#about[hidden],#trust[hidden],#cards[hidden]{display:block!important}
+#iraqProvinces[hidden],#services[hidden],#about[hidden],#trust[hidden]{visibility:visible!important}
+#provinceStage.awon-recovery-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.awon-recovery-province{appearance:none;display:flex;flex-direction:column;gap:8px;min-height:118px;padding:16px;border:1px solid #ffffff28;border-radius:18px;background:linear-gradient(140deg,#25363c,#151e24);color:#f4f4ef;text-align:right;cursor:pointer}
+.awon-recovery-province strong{font-size:1.12rem;color:#f3d58b}
+.awon-recovery-province span{font-size:.85rem;opacity:.8}
+@media(min-width:760px){#provinceStage.awon-recovery-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<script id="awon-hard-recovery-v1">
+(function(){
+ const byId=id=>document.getElementById(id);
+ function restore(){
+  ['hero','iraqProvinces','services','about','trust'].forEach(id=>{const el=byId(id);if(el)el.hidden=false;});
+  const stage=byId('provinceStage');
+  if(stage&&!stage.querySelector('.province-card,.awon-recovery-province')){
+   const data=[
+    ['بغداد','https://www.baghdad.gov.iq/'],['نينوى','https://ninava.gov.iq/'],['البصرة','https://basra.gov.iq/'],['أربيل','https://www.erbil.gov.krd/'],
+    ['السليمانية','https://slemani.gov.krd/ar/pageDetail.php?secID=86'],['دهوك','https://duhok.gov.krd/ar'],['حلبجة','https://gov.krd/'],['كركوك','https://www.kirkuk.gov.iq/'],
+    ['صلاح الدين','https://www.salahaldeen.gov.iq/sd/?lang=ar'],['ديالى','https://diyala.gov.iq/'],['الأنبار','https://anbar.iq/'],['بابل','http://babel.gov.iq/'],
+    ['كربلاء','https://karbala.gov.iq/'],['النجف','https://najaf.gov.iq/'],['القادسية','https://diwaniya.gov.iq/'],['المثنى','https://muthana.gov.iq/'],
+    ['ذي قار','https://thiqar.gov.iq/'],['ميسان','https://maysan.gov.iq/'],['واسط','https://wasit.gov.iq/']
+   ];
+   stage.classList.add('awon-recovery-grid');
+   data.forEach(([name,url],i)=>{
+    const a=document.createElement('a');a.className='awon-recovery-province';a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+    const n=document.createElement('span');n.textContent='العراق • '+String(i+1).padStart(2,'0');
+    const title=document.createElement('strong');title.textContent=name;
+    const link=document.createElement('span');link.textContent='موقع المحافظة الرسمي ↗';
+    a.append(n,title,link);stage.append(a);
+   });
+  }
+  const cards=byId('cards');if(cards)cards.hidden=false;
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});else restore();
+ window.addEventListener('pageshow',restore);
+})();
+</script>
 </body></html>';
  const w=window.open('','_blank');if(!w){alert('اسمح بفتح النافذة المنبثقة حتى تطبع السيرة أو تحفظها PDF.');return}w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),350);
 });
