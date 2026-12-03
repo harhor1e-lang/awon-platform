@@ -21,44 +21,46 @@ const feeds=[
 const mapSvg=document.querySelector("#iraqMap"),pointLayer=document.querySelector("#provincePoints"),quick=document.querySelector("#provinceQuick"),select=document.querySelector("#newsProvince");
 const NS="http://www.w3.org/2000/svg",mapW=520,mapH=620,lonFactor=Math.cos(33.5*Math.PI/180);
 const landmarkQueries=[
-"Al Nuri Mosque old city Mosul Nineveh Iraq",
-"Gali Ali Beg waterfall Duhok Iraq",
-"Erbil Citadel Kurdistan Iraq",
-"Azmar mountain Sulaymaniyah Iraq",
-"Halabja memorial monument Iraq",
-"Kirkuk Citadel Iraq",
-"Haditha Euphrates Anbar Iraq",
-"Malwiya minaret Samarra Salah ad Din Iraq",
-"Lake Hamrin Diyala Iraq",
-"Mustansiriya school Baghdad Iraq",
-"Babylon Ishtar Gate archaeological site Iraq",
-"Imam Hussein shrine Karbala Iraq",
-"Imam Ali shrine Najaf Iraq",
-"Diwaniyah Qadisiyah Iraq city",
-"Lake Sawa Samawah Muthanna Iraq",
-"Great Ziggurat of Ur Dhi Qar Iraq",
-"Chibayish marshes Maysan Iraq",
-"Kut Tigris bridge Wasit Iraq",
-"Shatt al Arab Basra Iraq"
+"Nineveh Mosul Al Nuri mosque old city landmark Iraq",
+"Duhok Gali Ali Beg waterfall mountains landscape Iraq",
+"Erbil citadel historic landmark Kurdistan Iraq",
+"Sulaymaniyah Azmar mountain lake landscape Iraq",
+"Halabja memorial garden monument Kurdistan Iraq",
+"Kirkuk citadel historic landmark Iraq",
+"Anbar Haditha Euphrates river lake landscape Iraq",
+"Samarra Malwiya minaret archaeological landmark Iraq",
+"Diyala Hamrin lake orchards Baqubah Iraq",
+"Baghdad Tigris river Mustansiriya landmark Iraq",
+"Babylon archaeological ruins Ishtar gate Iraq",
+"Karbala Imam Hussein shrine golden dome Iraq",
+"Najaf Imam Ali shrine golden dome Iraq",
+"Diwaniyah Qadisiyah palm farms river Iraq",
+"Muthanna Samawah Sawa lake desert landscape Iraq",
+"Dhi Qar Nasiriyah Chibayish marshes water reeds Iraq",
+"Maysan Amarah Hawizeh marshes Iraq",
+"Wasit Kut Tigris river bridge Iraq",
+"Basra date palm groves dates Shatt al Arab Iraq"
 ];
 const landmarkTerms=[
-["nuri","mosul","nineveh"],["gali","beg","duhok"],["citadel","erbil"],["azmar","sulaymaniyah","sulaimaniya"],["halabja","memorial"],["kirkuk","citadel"],["haditha","anbar","euphrates"],["malwiya","samarra","salah"],["hamrin","diyala"],["mustansiriya","baghdad"],["babylon","ishtar"],["karbala","hussein"],["najaf","ali shrine"],["diwaniyah","qadisiyah"],["sawa","samawah","muthanna"],["ziggurat","ur","nasiriyah"],["chibayish","maysan","amara marsh"],["kut","wasit"],["basra","shatt al arab"]
+["mosul","nineveh","nuri"],["duhok","gali","beg"],["erbil","citadel"],["sulaymaniyah","sulaimaniya","azmar"],["halabja","memorial"],["kirkuk","citadel"],["anbar","haditha","euphrates"],["samarra","malwiya","minaret"],["diyala","hamrin","baqubah"],["baghdad","mustansiriya","tigris"],["babylon","ishtar"],["karbala","hussein","shrine"],["najaf","ali shrine"],["diwaniyah","qadisiyah","palm"],["muthanna","samawah","sawa"],["dhi qar","nasiriyah","chibayish","marsh"],["maysan","amara","hawizeh","marsh"],["wasit","kut","tigris"],["basra","date palm","dates","shatt al arab"]
 ];
 const landmarkImages=Array(provinces.length).fill(null),photoPromises=Array(provinces.length).fill(null);
 const usedLandmarkFiles=new Set();let landmarkQueue=Promise.resolve();
 function getLandmark(i){
  if(photoPromises[i])return photoPromises[i];
  photoPromises[i]=landmarkQueue.then(async()=>{try{
-  const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(landmarkQueries[i])+"&gsrnamespace=6&gsrlimit=35&prop=imageinfo&iiprop=url&iiurlwidth=1000&format=json&origin=*";
+  const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(landmarkQueries[i])+"&gsrnamespace=6&gsrlimit=60&prop=imageinfo&iiprop=url&iiurlwidth=1100&format=json&origin=*";
   const res=await fetch(url);if(!res.ok)return null;const data=await res.json();
   const candidates=Object.values(data.query?.pages||{}).filter(x=>x.imageinfo?.[0]?.thumburl&&x.imageinfo[0].url);
   const ranked=candidates.map(page=>{
    const title=page.title.replace(/^File:/,"").replace(/_/g," ").toLowerCase();
-   const score=landmarkTerms[i].reduce((n,term)=>n+(title.includes(term)?(term.length>5?4:2):0),0);
-   const unsuitable=/\b(map|logo|flag|coat of arms|collage|poster|drawing|diagram|location map)\b/i.test(title);
+   const score=landmarkTerms[i].reduce((n,term)=>n+(title.includes(term)?(term.length>7?5:3):0),0);
+   const unsuitable=/\b(map|logo|flag|coat of arms|collage|poster|diagram|location map|icon|symbol)\b/i.test(title);
    return {page,title,score,unsuitable,key:title.replace(/\.[a-z0-9]{2,5}$/i,"").trim()};
-  }).filter(x=>!x.unsuitable&&!usedLandmarkFiles.has(x.key)&&x.score>=4).sort((a,b)=>b.score-a.score);
-  const chosen=ranked[0];if(!chosen)return null;
+  }).filter(x=>!x.unsuitable&&!usedLandmarkFiles.has(x.key)).sort((a,b)=>b.score-a.score);
+  // Commons ranks search results by the full, province-specific query. If title matching is weak,
+  // use its best non-generic result rather than leaving the province image blank.
+  const chosen=ranked.find(x=>x.score>0)||ranked[0];if(!chosen)return null;
   usedLandmarkFiles.add(chosen.key);
   return landmarkImages[i]={url:chosen.page.imageinfo[0].thumburl,title:chosen.page.title.replace(/^File:/,"").replace(/_/g," ")};
  }catch{return null}});
