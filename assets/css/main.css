@@ -37,3 +37,72 @@
 
 .province-landmark-thumb{opacity:0;transition:opacity .45s;pointer-events:none;clip-path:circle(48% at 50% 50%);filter:drop-shadow(0 0 3px #f0d79d);}
 .province-point.selected .province-landmark-thumb{filter:drop-shadow(0 0 6px #fff0c5);}
+
+/* N A B D H — bright, dimensional, cinematic identity and page-wide motion */
+:root{--bg:#f4f8fc;--panel:#ffffff;--panel2:#edf4fb;--line:#d5e2ee;--text:#152a43;--muted:#657c95;--teal:#128eaa;--gold:#c99a43;--blue:#4d8ed6;--font:'IBM Plex Sans Arabic',sans-serif;color-scheme:light}
+body{background:linear-gradient(145deg,#f8fbff 0%,#edf4fb 48%,#f8faff 100%);color:var(--text)}
+.backdrop{z-index:-1;background:radial-gradient(ellipse at 82% 4%,#b9e7f255,transparent 38%),radial-gradient(ellipse at 5% 42%,#e8d4a83b,transparent 35%),linear-gradient(125deg,#f8fbff,#edf5fc)}
+.topbar{background:#f8fbffe8;border-bottom:1px solid #d6e4f0;box-shadow:0 8px 30px #557b9a0a}
+.logo{width:44px;height:44px;background:transparent;border-radius:0;box-shadow:none;color:#be8e37;display:flex;align-items:center;justify-content:center}
+.logo svg{width:42px;fill:none;stroke:#c99a43;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 6px #d2a24b45)}
+.brand b{color:#17324d}.brand small{color:#7188a0}nav{color:#4d6680}nav a:hover{color:#0b91ad}
+.hero{position:relative;background:radial-gradient(ellipse at 70% 45%,#d4edf7a8,transparent 40%);min-height:650px}
+.eyebrow,.kicker{color:#1389a6}.eyebrow i,.live{background:#21a5b9;box-shadow:0 0 12px #21a5b955}
+h1 em{color:#bb8a32;text-shadow:0 8px 30px #d5ad6530}
+.hero p,.section-head p{color:#637b95}
+.primary{background:linear-gradient(115deg,#e9c979,#c99a43);box-shadow:0 12px 28px #c99a4330;color:#23354a}
+.secondary{border-color:#cadce9;background:#ffffffc9;color:#385570}
+.hero-art{perspective:1100px;transform-style:preserve-3d}
+.brand-emblem{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(62%,280px);aspect-ratio:1.02;border-radius:38% 52% 42% 58%/52% 42% 58% 48%;background:linear-gradient(145deg,#ffffff,#e8f2fb 56%,#d5e7f5);border:1px solid #ffffff;box-shadow:18px 24px 55px #6d94b52c,-8px -8px 26px #ffffff,inset 0 0 0 1px #c8dce9;transform:rotateY(-12deg) rotateX(8deg);animation:emblemFloat 7s ease-in-out infinite}
+.brand-emblem span{font:500 clamp(23px,3vw,38px) 'Noto Kufi Arabic';color:#193d5a}
+.brand-emblem strong{font:700 clamp(28px,4vw,48px) 'Noto Kufi Arabic';color:#bd8b35;letter-spacing:-1px}
+.brand-emblem svg{width:76%;height:auto;margin-top:12px;fill:none;stroke:#149bb1;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.identity-orbit{position:absolute;border:1px solid #74b6d94a;border-radius:50%;transform-style:preserve-3d}
+.orbit-a{inset:8%;transform:rotateX(68deg) rotateZ(-20deg);box-shadow:0 0 22px #7dc5e01a}
+.orbit-b{inset:17%;transform:rotateY(65deg) rotateZ(25deg);border-color:#d5a64c65}
+.orbit-c{inset:0;transform:rotateX(70deg) rotateZ(55deg);border-style:dashed;border-color:#78b9d42e}
+.identity-caption{position:absolute;bottom:8%;font:10px ui-monospace,monospace;letter-spacing:4px;color:#6d8ba5}
+.section{border-top:1px solid #dbe7f1;padding-block:clamp(56px,8vw,104px)}
+.section-head h2{color:#17334e}
+.map-card,.province-panel{background:linear-gradient(145deg,#fff,#edf5fb);border:1px solid #d5e4ef;box-shadow:0 25px 70px #6385a51a,inset 0 1px #fff;border-radius:28px}
+.map-top{color:#58728c;border-bottom-color:#dbe7f1}
+.map-top span:last-child{color:#1595ae}
+.map-identity{font:700 14px 'Noto Kufi Arabic';color:#173b58!important;display:flex;align-items:center;gap:10px}
+.map-identity small{font:10px var(--font);color:#8197aa}
+.map-wrap{background:radial-gradient(ellipse at 45% 42%,#d8edf7 0%,#eef6fc 58%,#e8f2fa 100%);padding:18px;overflow:hidden;border-radius:0 0 25px 25px}
+.map-wrap:before{border-color:#8abed51e;box-shadow:0 0 0 24px #88bfd20a,0 0 0 58px #88bfd208}
+.map-wrap:after{background:linear-gradient(180deg,transparent,#ffffff40 49%,#ffffffb0 50%,#ffffff35 52%,transparent)}
+#iraqMap{filter:drop-shadow(0 16px 20px #47728b26)}
+#iraqMap .province-base{fill:#c8dce8;fill-opacity:.94;stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke}
+#iraqMap .province-photo-fill{opacity:0;transition:opacity .65s;filter:saturate(.9) contrast(1.02)}
+#iraqMap .province-photo-fill.photo-loaded{opacity:1}
+#iraqMap .province-outline{fill:none;stroke:#ffffffed;stroke-width:2.3;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 2px #2b587035);transition:stroke .3s,stroke-width .3s}
+#iraqMap .province-point{cursor:pointer}
+#iraqMap .province-point .province-label{font:600 10px 'IBM Plex Sans Arabic';fill:#18344d;stroke:#ffffffeb;stroke-width:3.8px;paint-order:stroke;stroke-linejoin:round;pointer-events:none;opacity:0;animation:labelRise .65s ease-out forwards;animation-delay:1.2s}
+#iraqMap .province-point:hover .province-outline,#iraqMap .province-point:focus .province-outline,#iraqMap .province-point.selected .province-outline{stroke:#c6953b;stroke-width:4;filter:drop-shadow(0 0 5px #d4a94e75)}
+#iraqMap .province-point:hover .province-photo-fill,#iraqMap .province-point.selected .province-photo-fill{filter:saturate(1.18) contrast(1.05)}
+#iraqMap .province-point .halo,#iraqMap .province-point .dot{display:none!important}
+#iraqMap .halabja-tag{font:700 9px var(--font);fill:#18344d;stroke:#fff;stroke-width:3px;paint-order:stroke}
+.province-panel{color:#17334e}.panel-empty p,.province-detail p{color:#637b95}
+.mini-mark{background:linear-gradient(145deg,#eaf5fb,#c7e1f1);border-color:#b9d9e9;color:#168da8;box-shadow:0 8px 20px #7db5d31b}
+.mini-province{background:#ffffffb8;border-color:#d5e4ef;color:#4d6680;transition:transform .25s,box-shadow .25s,border-color .25s}
+.mini-province:hover{border-color:#82bfd4;color:#137f9b;transform:translateY(-3px);box-shadow:0 10px 20px #5d9ab51a}
+.province-detail .landmark-photo{border-color:#d6b36d;box-shadow:0 16px 35px #577d9b20}
+.detail-actions a,.detail-actions button{background:#ffffffb8;border-color:#d5e4ef;color:#34546f}
+.detail-note{background:#e8f4fa;border-color:#d2e7f2;color:#55718b}
+.news-controls .searchbox,.news-controls select{background:#ffffffd9;border-color:#d4e3ee;color:#2b4c68;box-shadow:0 6px 22px #6688a40a}
+.searchbox input{color:#203c57}.searchbox span{color:#168da8}
+.chips button{background:#ffffffb8;border-color:#d5e4ef;color:#637b95}.chips button.active{border-color:#80bfd4;color:#127f9c;background:#e6f5fa}
+.news-card,.source-card{background:linear-gradient(145deg,#fff,#f0f6fb);border-color:#d7e5ef;box-shadow:0 15px 40px #557b9a10;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.news-card:hover,.source-card:hover{transform:translateY(-7px) rotateX(1deg);border-color:#a5d2e2;box-shadow:0 25px 50px #557b9a1c}
+.news-meta,.source-card .source-type{color:#1489a5}.news-card p,.source-card p{color:#647c95}.news-card a,.source-card a{color:#b48632}
+.news-foot{color:#70869c}.news-foot a{color:#168ba6}
+footer{background:linear-gradient(145deg,#eaf3fa,#f7fbff);border-color:#d5e4ef}footer p,footer small{color:#647d95}
+.toast{background:#fff;border-color:#c8e2ee;color:#244660;box-shadow:0 12px 35px #456e8b24}
+@keyframes emblemFloat{0%,100%{transform:rotateY(-12deg) rotateX(8deg) translateY(0)}50%{transform:rotateY(-5deg) rotateX(3deg) translateY(-13px)}}
+@keyframes sectionReveal{from{opacity:0;transform:translate3d(0,36px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.reveal-ready .reveal-item{opacity:0;transform:translate3d(0,34px,0) scale(.985);transition:opacity .75s ease,transform .8s cubic-bezier(.16,.72,.22,1)}
+.reveal-ready .reveal-item.in-view{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.reveal-ready .reveal-item:nth-child(3n+2){transition-delay:.08s}.reveal-ready .reveal-item:nth-child(3n){transition-delay:.15s}
+@media(max-width:640px){.hero{min-height:unset}.brand-emblem{width:58%;}.identity-caption{bottom:4%;letter-spacing:2px}.map-wrap{padding:8px}.province-panel{min-height:unset}}
+@media(prefers-reduced-motion:reduce){.brand-emblem{animation:none}.reveal-ready .reveal-item{opacity:1;transform:none;transition:none}}
