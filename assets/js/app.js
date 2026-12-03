@@ -64,7 +64,30 @@ function citizenView(){const c=document.createElement('div');c.className='servic
 function provincesView(){const c=document.createElement('div');const grid=document.createElement('div');grid.className='province-grid';provinces.forEach((p,i)=>{const b=document.createElement('button');b.className='province-card';const photo=document.createElement('div');photo.className='province-photo';const img=document.createElement('img');img.loading='lazy';img.alt=p[0]+' — '+p[4];img.referrerPolicy='no-referrer';img.src=p[5];img.onerror=()=>{if(img.dataset.retry!=='1'&&p[6]){img.dataset.retry='1';const filename=p[6].split('/wiki/File:')[1];if(filename)img.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+filename+'?width=900';else img.remove()}else img.remove()};photo.append(img);b.append(photo);const h=document.createElement('strong');h.textContent=p[0];const landmark=document.createElement('span');landmark.className='province-landmark';landmark.textContent=p[4];b.append(h,landmark);b.onclick=()=>{const detail=document.createElement('div');detail.className='service-list';detail.append(card('ديوان محافظة '+p[0],'الرابط المحلي المدرج في دليل عَون.',p[3]));detail.append(card('مصدر صورة المعلم','مصدر الصورة والترخيص.',p[6]));detail.append(card('بوابة أور','الخدمات الحكومية العامة.','https://ur.gov.iq/'));openView('محافظة '+p[0],'IRAQ / GOVERNORATE',detail)};grid.append(b)});c.append(grid);openView('محافظات العراق الـ19','AWON / IRAQ',c)}
 
 function assistantView(){const c=document.createElement('div');c.className='assistant-box';c.innerHTML='<h3>مساعد عَون</h3><p>يساعدك بالبحث داخل مجالات ودليل عَون وصياغة الخطوات. اتصال نموذج توليدي خارجي غير مفعّل حالياً، لذلك ما راح أوهمك أن المحادثة مربوطة بنموذج مباشر.</p><textarea id="askAwon" rows="3" placeholder="اكتب سؤالك عن خدمات المنصة…"></textarea><button id="askBtn">ابحث داخل عَون</button><div class="chat-answer" id="answerAwon" hidden></div>';openView('المساعد الذكي','AWON / ASSISTANT',c);c.querySelector('#askBtn').onclick=()=>{const q=norm(c.querySelector('#askAwon').value),answer=c.querySelector('#answerAwon');answer.hidden=false;const matches=[];allCategories.forEach(k=>{const name=labels[k]||k;if(norm(name+' '+servicesFor(k).map(x=>x.title+' '+x.desc).join(' ')).includes(q)&&q)matches.push(name)});answer.textContent=q?(matches.length?'المجالات الأقرب لطلبك: '+matches.slice(0,8).join('، ')+'. افتح المجال من الصفحة الرئيسية للاطلاع على الروابط.':'ما ظهر تطابق مباشر. جرّب اسم خدمة أو مؤسسة محددة، أو استخدم البحث أعلى الموقع.'):'اكتب سؤالك أولاً.'}}
-function developerView(){const c=document.createElement('div');c.className='service-list';c.append(card('عن عَون','منصة عراقية مستقلة لتنظيم الوصول إلى المعرفة والخدمات والمصادر.'));c.append(card('ملاحظات وتطوير','يمكن إرسال ملاحظاتك عبر مستودع المشروع على GitHub.','https://github.com/harhor1e-lang/awon-platform'));openView('تواصل المطوّر','AWON / CONTACT',c)}
+function developerView(){
+ const c=document.createElement('div');c.className='service-list developer-grid';
+ c.append(card('عن عَون','منصة عراقية مستقلة لخدمة الجميع، تجمع المجالات والخدمات والمصادر في مكان واحد.'));
+ c.append(card('مطور المنصة','علي مصطفى عبدالله'));
+ c.append(card('من بلاد ما بين النهرين','وتحديداً قلب البلاد العاصمي — بغداد.'));
+ c.append(card('الدراسة','الدراسة الإعدادية'));
+ const links=[
+  ['واتساب','تواصل مباشر عبر واتساب','https://wa.me/9647772299636','wa','واتساب'],
+  ['فيسبوك','صفحة المطوّر على فيسبوك','https://www.facebook.com/share/1AL14844Dg/','fb','Facebook'],
+  ['تيك توك','حساب المطوّر على تيك توك','https://www.tiktok.com/@q8aq8i','tt','TikTok'],
+  ['تيليجرام','حساب المطوّر على تيليجرام','https://t.me/Q8AQ8A','tg','Telegram']
+ ];
+ links.forEach(([title,desc,url,kind,iconLabel])=>{
+  const a=document.createElement('a');a.className='developer-contact developer-contact-'+kind;
+  a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',title+' — '+desc);
+  const icon=document.createElement('span');icon.className='developer-contact-icon';icon.setAttribute('aria-hidden','true');
+  const glyph={wa:'◉',fb:'f',tt:'♪',tg:'➤'}[kind];icon.textContent=glyph;
+  const text=document.createElement('span');text.className='developer-contact-copy';
+  const strong=document.createElement('strong');strong.textContent=title;
+  const small=document.createElement('small');small.textContent=desc;
+  text.append(strong,small);a.append(icon,text);c.append(a);
+ });
+ openView('التواصل مع مطور المنصة','AWON / DEVELOPER',c);
+}
 $$('[data-open]').forEach(b=>b.addEventListener('click',()=>({assistant:assistantView,directory:directoryView,tools:toolsView,developer:developerView}[b.dataset.open]||(()=>{}))()));
 $('#menuToggle').onclick=()=>$('#mainNav').classList.toggle('show');
 function searchView(raw){const q=norm(raw);if(!q)return;const content=document.createElement('div');
