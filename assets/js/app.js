@@ -20,16 +20,50 @@ const feeds=[
 ];
 const mapSvg=document.querySelector("#iraqMap"),pointLayer=document.querySelector("#provincePoints"),quick=document.querySelector("#provinceQuick"),select=document.querySelector("#newsProvince");
 const NS="http://www.w3.org/2000/svg",mapW=520,mapH=620,lonFactor=Math.cos(33.5*Math.PI/180);
-const landmarkQueries=["Mosul heritage old city minaret Iraq","Duhok Zawa mountain waterfall Iraq","Erbil ancient citadel Kurdistan Iraq","Sulaymaniyah Dukan lake Azmar mountain Iraq","Halabja monument Kurdistan Iraq","Kirkuk citadel old town Iraq","Anbar Haditha Euphrates Habbaniyah Iraq","Samarra Malwiya minaret Iraq","Diyala Hamrin orchards Iraq","Baghdad Mustansiriya Abbasid Iraq","Babylon Ishtar gate archaeological Iraq","Karbala Imam Hussein shrine Iraq","Najaf Imam Ali shrine golden dome Iraq","Diwaniyah Qadisiyah historical Iraq","Muthanna Samawah desert lake Iraq","Dhi Qar Ur ziggurat marshes Iraq","Maysan Chibayish marshes Iraq","Wasit Kut Tigris bridge Iraq","Basra Shatt al Arab palm groves Iraq"];
+const landmarkQueries=[
+"Al Nuri Mosque old city Mosul Nineveh Iraq",
+"Gali Ali Beg waterfall Duhok Iraq",
+"Erbil Citadel Kurdistan Iraq",
+"Azmar mountain Sulaymaniyah Iraq",
+"Halabja memorial monument Iraq",
+"Kirkuk Citadel Iraq",
+"Haditha Euphrates Anbar Iraq",
+"Malwiya minaret Samarra Salah ad Din Iraq",
+"Lake Hamrin Diyala Iraq",
+"Mustansiriya school Baghdad Iraq",
+"Babylon Ishtar Gate archaeological site Iraq",
+"Imam Hussein shrine Karbala Iraq",
+"Imam Ali shrine Najaf Iraq",
+"Diwaniyah Qadisiyah Iraq city",
+"Lake Sawa Samawah Muthanna Iraq",
+"Great Ziggurat of Ur Dhi Qar Iraq",
+"Chibayish marshes Maysan Iraq",
+"Kut Tigris bridge Wasit Iraq",
+"Shatt al Arab Basra Iraq"
+];
+const landmarkTerms=[
+["nuri","mosul","nineveh"],["gali","beg","duhok"],["citadel","erbil"],["azmar","sulaymaniyah","sulaimaniya"],["halabja","memorial"],["kirkuk","citadel"],["haditha","anbar","euphrates"],["malwiya","samarra","salah"],["hamrin","diyala"],["mustansiriya","baghdad"],["babylon","ishtar"],["karbala","hussein"],["najaf","ali shrine"],["diwaniyah","qadisiyah"],["sawa","samawah","muthanna"],["ziggurat","ur","nasiriyah"],["chibayish","maysan","amara marsh"],["kut","wasit"],["basra","shatt al arab"]
+];
 const landmarkImages=Array(provinces.length).fill(null),photoPromises=Array(provinces.length).fill(null);
+const usedLandmarkFiles=new Set();let landmarkQueue=Promise.resolve();
 function getLandmark(i){
  if(photoPromises[i])return photoPromises[i];
- photoPromises[i]=(async()=>{try{
-  const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(landmarkQueries[i])+"&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json&origin=*";
+ photoPromises[i]=landmarkQueue.then(async()=>{try{
+  const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(landmarkQueries[i])+"&gsrnamespace=6&gsrlimit=35&prop=imageinfo&iiprop=url&iiurlwidth=1000&format=json&origin=*";
   const res=await fetch(url);if(!res.ok)return null;const data=await res.json();
-  const page=Object.values(data.query?.pages||{}).find(x=>x.imageinfo?.[0]?.thumburl);
-  if(!page)return null;return landmarkImages[i]={url:page.imageinfo[0].thumburl,title:page.title.replace(/^File:/,"").replace(/_/g," ")};
- }catch{return null}})();return photoPromises[i];
+  const candidates=Object.values(data.query?.pages||{}).filter(x=>x.imageinfo?.[0]?.thumburl&&x.imageinfo[0].url);
+  const ranked=candidates.map(page=>{
+   const title=page.title.replace(/^File:/,"").replace(/_/g," ").toLowerCase();
+   const score=landmarkTerms[i].reduce((n,term)=>n+(title.includes(term)?(term.length>5?4:2):0),0);
+   const unsuitable=/\b(map|logo|flag|coat of arms|collage|poster|drawing|diagram|location map)\b/i.test(title);
+   return {page,title,score,unsuitable,key:title.replace(/\.[a-z0-9]{2,5}$/i,"").trim()};
+  }).filter(x=>!x.unsuitable&&!usedLandmarkFiles.has(x.key)&&x.score>=2).sort((a,b)=>b.score-a.score);
+  const chosen=ranked[0];if(!chosen)return null;
+  usedLandmarkFiles.add(chosen.key);
+  return landmarkImages[i]={url:chosen.page.imageinfo[0].thumburl,title:chosen.page.title.replace(/^File:/,"").replace(/_/g," ")};
+ }catch{return null}});
+ landmarkQueue=photoPromises[i].then(()=>undefined,()=>undefined);
+ return photoPromises[i];
 }
 function project(lon,lat,b){const x=lon*lonFactor,y=lat,s=Math.min((mapW-38)/(b.maxX-b.minX),(mapH-38)/(b.maxY-b.minY));return[(mapW-(b.maxX-b.minX)*s)/2+(x-b.minX)*s,(mapH-(b.maxY-b.minY)*s)/2+(b.maxY-y)*s]}
 function ringsOf(g){return g.type==="Polygon"?g.coordinates:g.type==="MultiPolygon"?g.coordinates.flat():[]}
@@ -67,7 +101,7 @@ function renderGeoMap(geo){
 
 fetch("./data/iraq-adm1.geojson").then(r=>{if(!r.ok)throw Error("geo");return r.json()}).then(renderGeoMap).catch(()=>{pointLayer.innerHTML='<text x="260" y="300" text-anchor="middle" fill="#f0dca9">تعذر تحميل بيانات الخريطة</text>';toast("تعذر تحميل الخريطة الجغرافية؛ تأكد من اكتمال النشر.")});
 function showProvince(i){const p=provinces[i],panel=document.querySelector("#provincePanel");pointLayer.querySelectorAll(".province-point").forEach(el=>el.classList.toggle("selected",Number(el.dataset.index)===i));panel.innerHTML="";const wrap=document.createElement("div");wrap.className="province-detail";wrap.innerHTML='<div class="detail-head"><span class="kicker">IRAQ / GOVERNORATE</span><span class="governorate-no">محافظة '+String(i+1).padStart(2,"0")+'</span></div><h3>'+p[0]+'</h3><p>مركز المحافظة: '+p[3]+'<br>معلم محلي: '+p[4]+'</p><div class="detail-actions"><a href="https://ur.gov.iq/" target="_blank" rel="noopener">الخدمات الحكومية ↗</a><button id="filterThis">أخبار المحافظة</button><button id="saveThis">☆ حفظ المحافظة</button><a href="https://ina.iq/" target="_blank" rel="noopener">الأخبار العراقية ↗</a></div><div class="detail-note">الدليل المحلي يتوسع بإضافة روابط الديوان والجامعات والمستشفيات والمصادر الرسمية الخاصة بكل محافظة بعد التحقق منها.</div>';panel.append(wrap);
- getLandmark(i).then(photo=>{if(!photo||!wrap.isConnected)return;const img=document.createElement("img");img.className="landmark-photo";img.src=photo.url;img.alt="معلم حقيقي من محافظة "+p[0];img.loading="lazy";const caption=document.createElement("div");caption.className="photo-caption";caption.textContent="الصورة: "+photo.title+" · ويكيميديا كومنز";wrap.insertBefore(img,wrap.querySelector(".detail-actions"));wrap.insertBefore(caption,wrap.querySelector(".detail-actions"));});
+ getLandmark(i).then(photo=>{if(!photo||!wrap.isConnected)return;const img=document.createElement("img");img.className="landmark-photo";img.src=photo.url;img.alt="معلم حقيقي من محافظة "+p[0];img.loading="lazy";wrap.insertBefore(img,wrap.querySelector(".detail-actions"));});
  wrap.querySelector("#filterThis").onclick=()=>{select.value=p[0];document.querySelector("#newsSection").scrollIntoView({behavior:"smooth"});renderNews()};wrap.querySelector("#saveThis").onclick=()=>{let saved=[];try{saved=JSON.parse(localStorage.getItem("nabdh-favorites")||"[]")}catch{}if(!saved.includes(p[0]))saved.push(p[0]);try{localStorage.setItem("nabdh-favorites",JSON.stringify(saved));toast("انحفظت "+p[0]+" ضمن محافظاتك المفضلة")}catch{toast("تعذر الحفظ على هذا الجهاز")}}}
 function drawSources(){const grid=document.querySelector("#sourceGrid");sources.forEach(s=>{const a=document.createElement("article");a.className="source-card";a.innerHTML='<span class="source-type">'+s.type+'</span><b>'+s.name+'</b><p>'+s.desc+'</p><a href="'+s.url+'" target="_blank" rel="noopener noreferrer">فتح المصدر ↗</a>';grid.append(a)})}
 let activeKind="all";document.querySelectorAll("#newsChips button").forEach(b=>b.onclick=()=>{activeKind=b.dataset.kind;document.querySelectorAll("#newsChips button").forEach(x=>x.classList.toggle("active",x===b));renderNews()});
