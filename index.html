@@ -1426,7 +1426,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});else restore();
  window.addEventListener('pageshow',restore);
 })();
-</script>
+<\/script>
 </body></html>';
  const w=window.open('','_blank');if(!w){alert('اسمح بفتح النافذة المنبثقة حتى تطبع السيرة أو تحفظها PDF.');return}w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),350);
 });
