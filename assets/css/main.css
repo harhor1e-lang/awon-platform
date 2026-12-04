@@ -274,3 +274,14 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .journey-video-shell .journey-video.is-active{opacity:1}
 .journey-video-shell .journey-video-next{z-index:2}
 @media(prefers-reduced-motion:reduce){.journey-video-shell .journey-video{transition:none!important}}
+
+/* Accessibility and performance safeguards — Nabdh Iraq */
+.province-point:focus-visible{outline:3px solid #fff0c7;outline-offset:4px;filter:drop-shadow(0 0 7px #c99a43)}
+.news-controls button:focus-visible,.mini-province:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #168ba8;outline-offset:3px}
+.journey-static{display:grid;place-items:center;min-height:clamp(220px,42vw,520px);background:radial-gradient(ellipse at 50% 20%,#d5eaf4,#eaf2f9 60%,#d9e6f1);border:1px solid #cbdce9;border-radius:24px}
+.journey-static-copy{display:grid;gap:12px;text-align:center;padding:28px;color:#18344d}
+.journey-static-copy span{font-size:11px;letter-spacing:.18em;color:#178ba5}
+.journey-static-copy strong{font-size:clamp(22px,5vw,42px);font-weight:700}
+.journey-static-copy small{color:#627b94}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-ready .reveal-item{opacity:1!important;transform:none!important}}
+@media(max-width:600px){.province-detail .landmark-photo{aspect-ratio:4/3}.journey-static{min-height:240px}}
