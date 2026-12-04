@@ -725,71 +725,24 @@ body{background-color:#101820}
 @media(prefers-reduced-motion:reduce){.hero h1,.section-head h2:after,.intro-screen,.intro-screen:before{animation:none!important}.map-card,.province-panel,.news-card,.source-card,.hotline-card,.hero-map-mark img{transition:none!important}.map-card:hover,.province-panel:hover,.news-card:hover,.source-card:hover,.hotline-card:hover,.hero-map-mark:hover img{transform:none!important}}
 
 
-/* Full-page cinematic scroll zoom: each scene breathes toward the viewer, then recedes.
-   Native view timelines only — no scroll listeners, timers, or per-frame JavaScript. */
-@supports (animation-timeline:view(block)) and (animation-range:entry 0% exit 100%){
- :is(.hero,.iraq-journey,.section,footer),
- :is(.hero-copy,.hero-art,.journey-heading,.journey-video-shell,.section-head,
-     .map-card,.province-panel,.news-controls,.news-grid>.news-card,.news-foot,
-     .source-grid>.source-card,.hotline-intro,.hotline-tools,
-     .hotline-grid>.hotline-card,.hotline-disclaimer,
-     footer>.footer-brand,footer>p,footer>small,footer>details){
-  animation-name:nabdh-cinematic-focus;
-  animation-duration:1ms;
-  animation-timing-function:linear;
-  animation-fill-mode:both;
-  animation-timeline:view(block);
-  animation-range:entry 0% exit 100%;
-  transform-origin:50% 50%;
- }
-}
-@keyframes nabdh-cinematic-focus{
- 0%{opacity:.2;transform:translate3d(0,34px,0) scale(.76);filter:saturate(.72)}
- 22%{opacity:.82;transform:translate3d(0,10px,0) scale(.91);filter:saturate(.9)}
- 48%{opacity:1;transform:translate3d(0,0,0) scale(1.045);filter:saturate(1.08)}
- 62%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:saturate(1)}
- 100%{opacity:.25;transform:translate3d(0,-28px,0) scale(.79);filter:saturate(.78)}
-}
-@media(max-width:700px){
- @supports (animation-timeline:view(block)) and (animation-range:entry 0% exit 100%){
-  :is(.hero,.iraq-journey,.section,footer),
-  :is(.hero-copy,.hero-art,.journey-heading,.journey-video-shell,.section-head,
-      .map-card,.province-panel,.news-controls,.news-grid>.news-card,.news-foot,
-      .source-grid>.source-card,.hotline-intro,.hotline-tools,
-      .hotline-grid>.hotline-card,.hotline-disclaimer,
-      footer>.footer-brand,footer>p,footer>small,footer>details){
-   animation-name:nabdh-cinematic-focus-mobile;
-  }
- }
-}
-@keyframes nabdh-cinematic-focus-mobile{
- 0%{opacity:.48;transform:translate3d(0,18px,0) scale(.88)}
- 38%{opacity:1;transform:translate3d(0,0,0) scale(1.025)}
- 62%{opacity:1;transform:translate3d(0,0,0) scale(1)}
- 100%{opacity:.48;transform:translate3d(0,-14px,0) scale(.9)}
-}
-@media(prefers-reduced-motion:reduce){
- :is(.hero,.iraq-journey,.section,footer),
- :is(.hero-copy,.hero-art,.journey-heading,.journey-video-shell,.section-head,
-     .map-card,.province-panel,.news-controls,.news-grid>.news-card,.news-foot,
-     .source-grid>.source-card,.hotline-intro,.hotline-tools,
-     .hotline-grid>.hotline-card,.hotline-disclaimer,
-     footer>.footer-brand,footer>p,footer>small,footer>details){
-  animation:none!important;transform:none!important;filter:none!important;opacity:1!important
- }
-}
-
-
-/* Smoothness-first correction: remove large scroll-linked zooms and layered GPU work.
-   Keep the cinematic color/spacing; motion is deliberately subtle and stable. */
+/* Performance guardrails without disabling the original Iraq cinematic video. */
 @supports (animation-timeline:view(block)){
- .hero-copy,.hero-art,.journey-heading,.map-section .section-head,.map-card,.province-panel,
+ .hero-copy,.hero-art,.map-section .section-head,.map-card,.province-panel,
  .news-section .section-head,.news-controls,.news-grid>*,.news-foot,
  .sources-section .section-head,.source-grid>*,.hotline-intro,.hotline-tools,
  .hotline-grid>*,.hotline-disclaimer,footer>*,
- .hero,.iraq-journey,.section,footer,.journey-video-shell,
- .news-grid>.news-card,.source-grid>.source-card,.hotline-grid>.hotline-card{
+ .hero,.section,footer,.news-grid>.news-card,.source-grid>.source-card,.hotline-grid>.hotline-card{
   animation:none!important;opacity:1!important;filter:none!important;transform:none!important
+ }
+}
+/* Restore the original scroll-linked circular Iraq video expansion. */
+@supports (animation-timeline:view(block)){
+ .iraq-journey{view-timeline-name:--iraq-journey!important;view-timeline-axis:block!important}
+ .journey-video-shell{
+  animation:iraq-journey-expand 1ms linear both!important;
+  animation-timeline:--iraq-journey!important;
+  animation-range:entry 0% exit 100%!important;
+  transform-origin:center!important;
  }
 }
 .backdrop{background-size:auto;background-position:center;transition:none}
@@ -810,6 +763,4 @@ body{background-color:#101820}
  }
  .hero h1{animation:none!important}
 }
-@media(prefers-reduced-motion:reduce){
- *{scroll-behavior:auto!important}
-}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
