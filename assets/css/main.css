@@ -317,3 +317,78 @@ body.hotlines-screen-open{overflow:hidden}
 /* Smooth focus scaling for each meaningful scroll target. */
 .scroll-zoom-focus{transform:translate3d(0,var(--scroll-focus-y,0),0) scale(var(--scroll-focus-scale,.82));transform-origin:center center;backface-visibility:hidden;will-change:transform}
 @media(prefers-reduced-motion:reduce){.scroll-zoom-focus{transform:none!important;will-change:auto}}
+
+
+/* Visual refinement — deeper Iraqi night palette, warm highlights, and restrained motion. */
+:root{
+ --bg:#071522;
+ --panel:#0d2233;
+ --panel2:#153448;
+ --line:#d9edf022;
+ --text:#f4f8fb;
+ --muted:#a9bdca;
+ --teal:#70ead7;
+ --gold:#f0cf86;
+ --blue:#83cdf7;
+}
+.backdrop{
+ background:
+  radial-gradient(ellipse at 82% 7%,#1b6a7850,transparent 38%),
+  radial-gradient(ellipse at 9% 42%,#9b71351b,transparent 34%),
+  radial-gradient(ellipse at 55% 100%,#124a5430,transparent 42%);
+}
+.topbar{box-shadow:0 10px 34px #020a1230}
+.brand .logo{box-shadow:0 0 26px #e8c77730, inset 0 1px 0 #fff8}
+.hero{position:relative;isolation:isolate}
+.hero::before{
+ content:"";position:absolute;inset:8% 4%;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 78% 50%,#1b66752a,transparent 47%);
+}
+.hero-art{filter:drop-shadow(0 24px 44px #0005)}
+.brand-emblem{
+ border:1px solid #f0cf866b;
+ box-shadow:0 0 0 12px #f0cf8608,0 0 65px #65e6d01c,inset 0 0 34px #fff1;
+}
+.identity-orbit{border-color:#83cdf72b}
+.identity-orbit.orbit-b{border-color:#f0cf8640}
+.button{
+ position:relative;overflow:hidden;
+ transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;
+}
+.button::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(110deg,transparent 25%,#fff2 48%,transparent 70%);
+ transform:translateX(-120%);transition:transform .65s ease;
+}
+.button.primary{background:linear-gradient(115deg,#f4d995,#c59a55);box-shadow:0 9px 28px #c59a5524}
+.button.secondary{border-color:#d9edf02b;background:linear-gradient(145deg,#ffffff0a,#ffffff03)}
+.section-head h2{text-shadow:0 5px 24px #0004}
+.map-card,.province-panel,.news-card,.source-card{
+ box-shadow:0 16px 42px #020a1228,inset 0 1px 0 #ffffff08;
+}
+.map-card{background:linear-gradient(145deg,#143247,#0b1c2b 72%)}
+.province-panel{background:linear-gradient(145deg,#102a3b,#091b29)}
+.news-card,.source-card{border-color:#d9edf026}
+.news-card::after,.source-card::after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ border:1px solid #ffffff08;border-radius:inherit;
+}
+.hotline-intro{border-color:#70ead744}
+footer{background:linear-gradient(180deg,#071522,#040c15)}
+@media(hover:hover) and (pointer:fine){
+ .button:hover{transform:translateY(-2px);box-shadow:0 12px 30px #65e6d020}
+ .button:hover::after{transform:translateX(120%)}
+ .news-card:hover,.source-card:hover,.hotline-card:hover{
+  border-color:#70ead76b;box-shadow:0 18px 42px #020a1240;
+ }
+}
+@media(max-width:640px){
+ .hero{padding-top:46px;padding-bottom:48px}
+ .hero-art{max-width:390px}
+ .hero-stats{gap:15px;flex-wrap:wrap}
+ .section-head h2{letter-spacing:-.35px}
+}
+@media(prefers-reduced-motion:reduce){
+ .button,.button::after,.news-card,.source-card,.hotline-card{transition:none!important}
+ .button:hover{transform:none}
+}
