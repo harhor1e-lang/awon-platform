@@ -279,7 +279,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .journey-static-copy span{font-size:11px;letter-spacing:.18em;color:#178ba5}
 .journey-static-copy strong{font-size:clamp(22px,5vw,42px);font-weight:700}
 .journey-static-copy small{color:#627b94}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-ready .reveal-item{opacity:1!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:600px){.province-detail .landmark-photo{aspect-ratio:4/3}.journey-static{min-height:240px}}
 
 /* Quick contacts directory — independent cards and mobile-first category filters */
