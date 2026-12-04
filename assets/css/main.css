@@ -778,3 +778,38 @@ body{background-color:#101820}
   animation:none!important;transform:none!important;filter:none!important;opacity:1!important
  }
 }
+
+
+/* Smoothness-first correction: remove large scroll-linked zooms and layered GPU work.
+   Keep the cinematic color/spacing; motion is deliberately subtle and stable. */
+@supports (animation-timeline:view(block)){
+ .hero-copy,.hero-art,.journey-heading,.map-section .section-head,.map-card,.province-panel,
+ .news-section .section-head,.news-controls,.news-grid>*,.news-foot,
+ .sources-section .section-head,.source-grid>*,.hotline-intro,.hotline-tools,
+ .hotline-grid>*,.hotline-disclaimer,footer>*,
+ .hero,.iraq-journey,.section,footer,.journey-video-shell,
+ .news-grid>.news-card,.source-grid>.source-card,.hotline-grid>.hotline-card{
+  animation:none!important;opacity:1!important;filter:none!important;transform:none!important
+ }
+}
+.backdrop{background-size:auto;background-position:center;transition:none}
+.map-card,.province-panel,.news-card,.source-card,.hotline-card{
+ transform:none;transition:border-color .18s ease,background-color .18s ease
+}
+.map-card:hover,.province-panel:hover,.news-card:hover,.source-card:hover,.hotline-card:hover{
+ transform:none;box-shadow:0 12px 30px #020a1225
+}
+@media(max-width:760px){
+ html{scroll-behavior:auto}
+ .map-card,.province-panel,.news-card,.source-card,.hotline-card,
+ .button,.detail-actions a,.detail-actions button,.chips button,.mini-province{
+  transition:none!important;transform:none!important
+ }
+ .map-card:hover,.province-panel:hover,.news-card:hover,.source-card:hover,.hotline-card:hover{
+  box-shadow:0 10px 24px #020a121c
+ }
+ .hero h1{animation:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *{scroll-behavior:auto!important}
+}
