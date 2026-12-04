@@ -59,8 +59,7 @@ function addCardPhoto(card,photoIndex){
  const img=document.createElement("img");img.className="card-photo";img.src=photo.url;img.alt="";img.setAttribute("aria-hidden","true");img.loading="lazy";img.decoding="async";
  img.onerror=()=>{img.remove();card.classList.add("photo-unavailable")};
  card.append(img);
- const credit=document.createElement("a");credit.className="photo-credit";credit.href=photo.page;credit.target="_blank";credit.rel="noopener noreferrer";credit.textContent="مصدر الصورة: Wikimedia Commons ↗";credit.setAttribute("aria-label","تفاصيل وترخيص الصورة على ويكيميديا كومنز");
- card.append(credit);
+
 }
 
 function getLandmark(i){return Promise.resolve(landmarkAssets[i]||null)}
