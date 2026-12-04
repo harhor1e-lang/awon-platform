@@ -221,6 +221,14 @@ nav a{padding:9px 12px;border-radius:10px;transition:background .2s,color .2s}na
 
 /* Scroll-driven Iraq film reveal: lightweight, responsive, and reduced-motion aware */
 .iraq-journey{position:relative;height:190svh;background:transparent;isolation:isolate;overflow:clip;border-top:1px solid #ffffff10;border-bottom:1px solid #ffffff10}
+/* Native view-timeline expansion keeps scroll work off the JavaScript main thread. */
+@supports (animation-timeline:view(block)){
+ .iraq-journey{view-timeline-name:--iraq-journey;view-timeline-axis:block}
+ .journey-video-shell{animation:iraq-journey-expand 1ms linear both;animation-timeline:--iraq-journey;animation-range:entry 0% exit 100%}
+ @keyframes iraq-journey-expand{from{transform:scale(1)}to{transform:scale(4.4)}}
+}
+@media(prefers-reduced-motion:reduce){.journey-video-shell{animation:none!important}}
+
 .journey-sticky{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;display:grid;place-items:center;background:var(--bg)}
 .journey-heading{position:absolute;z-index:3;top:clamp(28px,9vh,90px);right:clamp(18px,7vw,100px);max-width:480px;pointer-events:none;transition:opacity .35s,transform .35s}
 .journey-kicker{font:10px ui-monospace,monospace;letter-spacing:1.5px;color:var(--teal)}
