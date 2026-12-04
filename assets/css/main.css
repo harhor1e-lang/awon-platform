@@ -692,3 +692,6 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 
 .install-app-button{font:inherit;cursor:pointer;color:var(--teal);border:1px solid #70e2d34a;background:linear-gradient(120deg,#70e2d30c,#e6c9860c)}.install-app-button:focus-visible{outline:2px solid var(--gold,#e6c986);outline-offset:3px}.install-app-button[hidden]{display:none}
+
+/* Source directory search and topic filters */
+.source-directory-tools{display:grid;gap:12px;margin:0 0 22px}.source-search{max-width:760px}.source-filters{display:flex;gap:7px;flex-wrap:wrap}.source-filters button{border:1px solid var(--line);border-radius:30px;background:#ffffff05;padding:9px 13px;font-size:10px;color:var(--muted)}.source-filters button.active{border-color:#65e6d066;color:var(--teal);background:#65e6d010}.source-count{margin:0;font-size:10px;color:var(--muted);line-height:1.8}.source-directory-tools .searchbox{width:100%}@media(max-width:640px){.source-filters button{min-height:42px;padding:9px 11px}.source-search{max-width:100%}}
