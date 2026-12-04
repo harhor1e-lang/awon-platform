@@ -224,14 +224,14 @@ nav a{padding:9px 12px;border-radius:10px;transition:background .2s,color .2s}na
 .journey-heading h2 em{font-style:normal;color:var(--gold)}
 .journey-heading p{max-width:420px;color:#b4c7d4;font-size:13px;line-height:2;margin:0}
 .journey-video-shell{--journey-scale:1;position:relative;width:clamp(220px,34vw,350px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid #b9e7f58c;box-shadow:0 0 0 12px #ffffff08,0 25px 100px #0008,0 0 65px #69e0cf22;transform:scale(var(--journey-scale));transform-origin:center;will-change:transform;background:transparent;z-index:2}
-.journey-video-shell iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:1;transform:scale(1.34);transform-origin:center;pointer-events:none}
+.journey-video-shell .journey-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;border:0;background:#07131e;z-index:1;transform:scale(1.12);transform-origin:center;pointer-events:none}.journey-credit{position:absolute;z-index:4;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;align-items:center;color:#e7f0f5;font-size:9px;text-shadow:0 1px 8px #000;pointer-events:auto}.journey-credit a{color:#fff;text-decoration:none;border-bottom:1px solid #ffffff80;padding-bottom:2px}.journey-credit span{opacity:.8}
 
 .journey-bottom{position:absolute;z-index:3;bottom:clamp(22px,6vh,62px);right:clamp(18px,7vw,100px);left:clamp(18px,7vw,100px);display:flex;justify-content:space-between;align-items:center;gap:14px;color:#9bb3c3;font-size:11px;transition:opacity .35s}
 .journey-bottom a{color:var(--gold);border-bottom:1px solid #e6c98666;padding-bottom:4px;pointer-events:auto}
 .iraq-journey.is-expanded .journey-heading,.iraq-journey.is-expanded .journey-bottom{opacity:0;transform:translateY(12px)}
 
 @media(max-width:640px){.iraq-journey{height:175svh}.journey-sticky{min-height:520px}.journey-heading{top:7vh;right:20px;left:20px;max-width:none}.journey-heading h2{font-size:34px}.journey-heading p{font-size:12px;max-width:320px}.journey-video-shell{width:clamp(210px,62vw,300px)}.journey-bottom{right:20px;left:20px;font-size:10px}}
-@media(prefers-reduced-motion:reduce){.iraq-journey{height:auto;min-height:0}.journey-sticky{position:relative;height:auto;min-height:0;padding:45px 18px;display:flex;flex-direction:column;gap:22px}.journey-heading,.journey-bottom{position:relative;inset:auto;opacity:1!important;transform:none!important}.journey-video-shell{width:min(100%,560px);aspect-ratio:16/9;border-radius:20px;transform:none!important;will-change:auto}.journey-video-shell iframe{object-fit:contain}.journey-video-label{display:none}.journey-bottom{width:100%}}
+@media(prefers-reduced-motion:reduce){.iraq-journey{height:auto;min-height:0}.journey-sticky{position:relative;height:auto;min-height:0;padding:45px 18px;display:flex;flex-direction:column;gap:22px}.journey-heading,.journey-bottom{position:relative;inset:auto;opacity:1!important;transform:none!important}.journey-video-shell{width:min(100%,560px);aspect-ratio:16/9;border-radius:20px;transform:none!important;will-change:auto}.journey-video-shell .journey-video{object-fit:cover;transform:none}.journey-video-label{display:none}.journey-bottom{width:100%}}
 
 
 /* Nabdh Iraq — focused visual polish and low-jank interaction layer */
