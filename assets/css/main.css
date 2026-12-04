@@ -254,3 +254,17 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 @media(max-width:640px){.section{padding-inline:clamp(16px,5vw,26px)}.section-head{gap:12px}.map-badge{white-space:nowrap}.news-card,.source-card{box-shadow:0 7px 24px #020a1218}}
 @media(hover:none){.news-card:hover,.source-card:hover,.map-card:hover,.province-panel:hover{box-shadow:none;transform:none}}
 @media(prefers-reduced-motion:reduce){.map-card,.province-panel,.news-card,.source-card,.button,.detail-actions a,.detail-actions button,.mini-province,.chips button{transition:none!important}.province-point .province-shape{transition:none!important}}
+
+/* Real, title-matched photographic covers for editorial and official-source tiles */
+.news-card,.source-card{position:relative;isolation:isolate;overflow:hidden;background:#10283a}
+.news-card::before,.source-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#07182765 0%,#071827b8 48%,#071827f2 100%),linear-gradient(90deg,#07182740,#07182710)}
+.news-card .card-photo,.source-card .card-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.88;transform:scale(1.015);transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.news-card>*:not(.card-photo),.source-card>*:not(.card-photo){position:relative;z-index:2}
+.news-card .news-meta,.source-card .source-type{color:#a8f4e7;text-shadow:0 1px 8px #00101d}
+.news-card h3,.source-card b{color:#fff;text-shadow:0 2px 12px #00101d}
+.news-card p,.source-card p{color:#e2edf5;text-shadow:0 1px 8px #00101d}
+.news-card>a:not(.photo-credit),.source-card>a:not(.photo-credit){color:#ffe1a0;text-shadow:0 2px 10px #00101d}
+.photo-credit{display:block;align-self:flex-start;margin-top:3px;font-size:8px!important;color:#d2e4ef!important;opacity:.76;text-decoration:underline;text-underline-offset:3px}
+.news-card:hover .card-photo,.source-card:hover .card-photo{transform:scale(1.07);opacity:1}
+.news-card.photo-unavailable,.source-card.photo-unavailable{background:linear-gradient(145deg,#15364b,#102638)}
+@media(prefers-reduced-motion:reduce){.news-card .card-photo,.source-card .card-photo{transition:none!important;transform:none!important}}
