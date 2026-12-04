@@ -253,7 +253,7 @@ window.setTimeout(dismiss,3000);
  const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{if(entry.isIntersecting)visible.set(entry.target.id,entry.boundingClientRect.top);else visible.delete(entry.target.id)});
   if(!visible.size)return;
-  const nearest=[...visible.entries()].sort((a,b)=>Math.abs(a[1]-112)-Math.abs(b[1]-112))[0];
+  const nearest=[...visible.keys()].map(id=>[id,document.getElementById(id).getBoundingClientRect().top]).sort((a,b)=>Math.abs(a[1]-112)-Math.abs(b[1]-112))[0];
   activate(nearest[0]);
  },{root:null,rootMargin:"-100px 0px -58% 0px",threshold:[0,.12,.3]});
  sections.forEach(section=>observer.observe(section));
