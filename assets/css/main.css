@@ -316,3 +316,18 @@ body.hotlines-screen-open{overflow:hidden}
 .hotline-card .hotline-number{color:#ffe3a5}
 @media(hover:hover) and (pointer:fine){.hotline-card:hover .hotline-photo{transform:scale(1.065);opacity:.94}}
 @media(prefers-reduced-motion:reduce){.hotline-card .hotline-photo{transition:none!important;transform:none!important}}
+
+/* Cinematic scroll language across Nabdh Iraq — gentle focus zoom, not heavy parallax. */
+.scroll-cinematic{transform-origin:50% 50%;backface-visibility:hidden}
+@supports(animation-timeline:view()){
+ .scroll-cinematic{animation:site-scroll-focus linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+ @keyframes site-scroll-focus{
+  0%{transform:translate3d(0,22px,0) scale(.965)}
+  38%,62%{transform:translate3d(0,0,0) scale(1.035)}
+  100%{transform:translate3d(0,-18px,0) scale(.97)}
+ }
+}
+@supports not (animation-timeline:view()){
+ .scroll-cinematic{transform:translate3d(0,var(--cinema-y,0),0) scale(var(--cinema-scale,1))}
+}
+@media(prefers-reduced-motion:reduce){.scroll-cinematic{animation:none!important;transform:none!important}}
