@@ -101,7 +101,7 @@ select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderN
 /* Activate the embedded scenic film only near its section; scale the round window with scroll. */
 (()=>{const section=document.querySelector("#iraqJourney"),shell=document.querySelector("#journeyVideoShell"),frame=shell?.querySelector("iframe");if(!section||!shell||!frame)return;
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
- const loadFilm=()=>{if(frame.src||!frame.dataset.videoSrc)return;frame.src=frame.dataset.videoSrc};
+ const loadFilm=()=>{if(frame.getAttribute("src")||!frame.dataset.videoSrc)return;frame.src=frame.dataset.videoSrc};
  if("IntersectionObserver"in window){const filmObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){loadFilm();filmObserver.disconnect()}},{rootMargin:"220px 0px"});filmObserver.observe(section)}else loadFilm();
  if(reduced.matches)return;
  let pending=false;
