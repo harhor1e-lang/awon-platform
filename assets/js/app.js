@@ -127,3 +127,16 @@ select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderN
  const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(update)}};
  window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule,{passive:true});update();
 })();
+
+
+/* Licensed Iraq footage playlist — native HTML5 player, no YouTube embed. */
+(()=>{const video=document.querySelector("#iraqScenicVideo");if(!video)return;
+ const clips=[
+  {src:"https://www.pexels.com/download/video/36225216/",name:"دهوك — سد دهوك",credit:"Haron Mziri"},
+  {src:"https://www.pexels.com/download/video/26953477/",name:"الأهوار العراقية",credit:"Almuntadhar Faris"}
+ ];let current=0,failed=new Set();
+ const play=(index)=>{current=index;video.src=clips[index].src;video.load();const attempt=video.play();if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{});};
+ video.addEventListener("ended",()=>play((current+1)%clips.length));
+ video.addEventListener("error",()=>{failed.add(current);if(failed.size<clips.length){const next=clips.findIndex((_,i)=>!failed.has(i));if(next>=0)play(next);}});
+ play(0);
+})();
