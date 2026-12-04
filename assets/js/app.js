@@ -151,14 +151,7 @@ select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderN
  });
  if(location.hash==="#hotlinesSection")openScreen(true);
 })();
-/* Scroll expansion only; the embedded player is present immediately, not poster-lazy-loaded. */
-(()=>{const section=document.querySelector("#iraqJourney"),shell=document.querySelector("#journeyVideoShell");if(!section||!shell)return;
- if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- let pending=false;
- const update=()=>{pending=false;const rect=section.getBoundingClientRect(),range=Math.max(1,section.offsetHeight-window.innerHeight),progress=Math.max(0,Math.min(1,-rect.top/range)),diameter=shell.offsetWidth,target=Math.max(window.innerWidth,window.innerHeight)*1.18;const scale=1+(target/diameter-1)*progress;shell.style.setProperty("--journey-scale",scale.toFixed(3));};
- const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(update)}};
- window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule,{passive:true});update();
-})();
+/* Journey expansion is handled by the native CSS view timeline; no per-scroll JavaScript work. */
 
 
 /* Iraq scenic sequence: short natural-speed excerpts, rapidly crossfaded; source/license credits remain in this data. */
