@@ -20,6 +20,7 @@ const feeds=[
 ];
 const mapSvg=document.querySelector("#iraqMap"),pointLayer=document.querySelector("#provincePoints"),quick=document.querySelector("#provinceQuick"),select=document.querySelector("#newsProvince");
 const NS="http://www.w3.org/2000/svg",mapW=520,mapH=620,lonFactor=Math.cos(33.5*Math.PI/180);
+const IRAQI_PROVINCE_COLORS={"IQ-NI":"#b83a42","IQ-DA":"#28764d","IQ-AR":"#e7e2d7","IQ-SU":"#8f3039","IQ-HL":"#248b55","IQ-KI":"#c9d4cc","IQ-AN":"#a6323b","IQ-SD":"#3b8659","IQ-DI":"#eee9df","IQ-BG":"#c4474c","IQ-BB":"#216b46","IQ-KA":"#b8c8bd","IQ-NA":"#d84b50","IQ-QA":"#347c50","IQ-MU":"#e4ded2","IQ-DQ":"#982f39","IQ-MA":"#4b9464","IQ-WA":"#cbd5ce","IQ-BA":"#c13b43"};
 const landmarkAssets=[
  {name:"Nineveh",description:"Mosul Hadba minaret",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Hadba-16200v.jpg?width=1000"},
  {name:"Duhok",description:"Duhok mountain landscape",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Duhok%20mountain.jpg?width=1000"},
@@ -75,6 +76,7 @@ function renderGeoMap(geo){
  mapSvg.classList.add("map-ready");
  provinces.forEach((p,i)=>{
   const g=svg("g",{class:"province-point","data-index":i,tabindex:0,role:"button","aria-label":"محافظة "+p[0]},pointLayer),f=byIso.get(p[5]);
+   g.style.setProperty("--province-color",IRAQI_PROVINCE_COLORS[p[5]]||"#23834e");
   if(f){
    const d=polygonPath(ringsOf(f.geometry),bounds),outline=svg("path",{class:"province-shape province-base",d},g);
    const box=outline.getBBox(),clipId="province-clip-"+i;
