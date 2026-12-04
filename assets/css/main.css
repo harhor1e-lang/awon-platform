@@ -305,3 +305,14 @@ body.hotlines-screen-open{overflow:hidden}
 @keyframes hotline-screen-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.hotlines-section{padding-inline:16px}.hotlines-section .section-head{margin-top:10px}.hotline-close{margin-bottom:4px;padding:9px 13px}}
 @media(prefers-reduced-motion:reduce){.hotlines-section.is-open{animation:none}}
+
+/* Each hotline card uses a genuine photographic cover matched to the agency/service. */
+.hotline-card{position:relative;isolation:isolate;overflow:hidden;min-height:178px;background:#102638}
+.hotline-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#071522f2 0%,#071522d9 53%,#07152280 100%),linear-gradient(0deg,#071522bd,#07152216)}
+.hotline-card .hotline-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.76;transition:transform .55s ease,opacity .35s ease}
+.hotline-card>*:not(.hotline-photo){position:relative;z-index:2}
+.hotline-card .hotline-icon{background:#061725b8;border-color:#ffffff45;box-shadow:0 4px 14px #0004;backdrop-filter:blur(6px)}
+.hotline-card h3,.hotline-card p,.hotline-number,.hotline-verification{text-shadow:0 2px 10px #0009}
+.hotline-card .hotline-number{color:#ffe3a5}
+@media(hover:hover) and (pointer:fine){.hotline-card:hover .hotline-photo{transform:scale(1.065);opacity:.94}}
+@media(prefers-reduced-motion:reduce){.hotline-card .hotline-photo{transition:none!important;transform:none!important}}
