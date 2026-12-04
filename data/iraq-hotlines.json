@@ -614,5 +614,47 @@
     "title": "المصرف الوطني الإسلامي",
     "subtitle": "مصارف إسلامية",
     "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "services",
+    "number": "07806222232",
+    "title": "وزارة الموارد المائية – شكاوى الرقابة",
+    "subtitle": "ماء وموارد مائية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "07734610011",
+    "title": "وزارة الموارد المائية – شكاوى الرقابة",
+    "subtitle": "ماء وموارد مائية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "066115",
+    "title": "الدفاع المدني – أربيل",
+    "subtitle": "إقليم كردستان",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "0662230292",
+    "title": "مرور أربيل",
+    "subtitle": "إقليم كردستان",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "0662230118",
+    "title": "محافظة أربيل",
+    "subtitle": "إقليم كردستان",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "0662230647",
+    "title": "بلدية أربيل",
+    "subtitle": "إقليم كردستان",
+    "verification": "تحقق من الجهة"
   }
 ]
