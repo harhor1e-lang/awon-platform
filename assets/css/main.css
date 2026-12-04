@@ -549,3 +549,6 @@ h1,h2,h3,h4,.brand b,.footer-brand b,.map-identity,.section-head h2{font-family:
 @keyframes introMapArrive{from{opacity:0;filter:blur(8px);transform:scale(.55) rotate(-12deg)}to{opacity:1;filter:drop-shadow(0 18px 34px #000a) drop-shadow(0 0 20px #d7bd7955);}}
 @keyframes introHalo{0%,100%{transform:scale(.76);opacity:.45}50%{transform:scale(.9);opacity:1}}
 @media(prefers-reduced-motion:reduce){.intro-map{animation:none!important}.intro-screen:before{animation:none!important}}
+
+/* Empty governorate panel identity: use the real Iraq map, never a placeholder letter. */
+.mini-map-mark{display:block;width:58px;height:68px;object-fit:contain;filter:drop-shadow(0 5px 10px #173a5050);margin:0 0 2px}
