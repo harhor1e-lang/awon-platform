@@ -98,11 +98,11 @@ select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderN
  targets.forEach(el=>observer.observe(el));
 })();
 
-/* Activate the embedded scenic film only near its section; scale the round window with scroll. */
-(()=>{const section=document.querySelector("#iraqJourney"),shell=document.querySelector("#journeyVideoShell"),frame=shell?.querySelector("iframe");if(!section||!shell||!frame)return;
+/* Lazy-load the native, directly hosted Commons video; the browser's controls start playback. */
+(()=>{const section=document.querySelector("#iraqJourney"),shell=document.querySelector("#journeyVideoShell"),video=shell?.querySelector("video"),source=video?.querySelector("source");if(!section||!shell||!video||!source)return;
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
- const loadFilm=()=>{if(frame.getAttribute("src")||!frame.dataset.videoSrc)return;frame.src=frame.dataset.videoSrc};/* Keep the poster visible behind the player: iframe load alone does not prove playback started. */
- if("IntersectionObserver"in window){const filmObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){loadFilm();filmObserver.disconnect()}},{rootMargin:"220px 0px"});filmObserver.observe(section)}else loadFilm();
+ const loadFilm=()=>{if(source.src||!source.dataset.videoSrc)return;source.src=source.dataset.videoSrc;video.load()};
+ if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){loadFilm();observer.disconnect()}},{rootMargin:"260px 0px"});observer.observe(section)}else loadFilm();
  if(reduced.matches)return;
  let pending=false;
  const update=()=>{pending=false;const rect=section.getBoundingClientRect(),range=Math.max(1,section.offsetHeight-window.innerHeight),progress=Math.max(0,Math.min(1,-rect.top/range)),diameter=shell.offsetWidth,target=Math.max(window.innerWidth,window.innerHeight)*1.18;const scale=1+(target/diameter-1)*progress;shell.style.setProperty("--journey-scale",scale.toFixed(3));section.classList.toggle("is-expanded",progress>.72)};
