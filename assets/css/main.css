@@ -392,3 +392,12 @@ footer{background:linear-gradient(180deg,#071522,#040c15)}
  .button,.button::after,.news-card,.source-card,.hotline-card{transition:none!important}
  .button:hover{transform:none}
 }
+
+/* Iraq-first identity: authentic governorate silhouettes in the brand mark. */
+.logo.header-iraq-logo{width:48px;height:54px;display:grid;place-items:center;padding:3px;border-radius:13px;background:linear-gradient(145deg,#17384b,#0a1b2a);border:1px solid #e8c77755;box-shadow:0 8px 24px #020a123b,inset 0 1px 0 #ffffff16}
+.header-iraq-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.iraq-map-emblem{width:min(66%,300px);aspect-ratio:1/1.12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:20px;background:radial-gradient(ellipse at 50% 35%,#ffffff 0%,#edf4f8 58%,#dbe8ef 100%);border:1px solid #ffffff;box-shadow:18px 24px 55px #6d94b52c,-8px -8px 26px #ffffff,inset 0 0 0 1px #c8dce9}
+.iraq-map-emblem img{width:54%;height:66%;object-fit:contain;filter:drop-shadow(0 9px 12px #17384b30)}
+.iraq-map-emblem span{font:500 10px 'IBM Plex Sans Arabic',sans-serif;color:#557184;letter-spacing:.04em}
+.iraq-map-emblem strong{font:700 clamp(16px,2vw,22px) 'Noto Kufi Arabic',sans-serif;color:#183b50}
+@media(max-width:640px){.logo.header-iraq-logo{width:43px;height:49px}.iraq-map-emblem{width:min(70%,260px)}}
