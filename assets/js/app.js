@@ -129,7 +129,37 @@ select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderN
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&opened){event.preventDefault();closeScreen()}});
  if(location.hash==="#hotlinesSection")openScreen(true);
 })();
-/* Page-wide scroll reveal: IntersectionObserver avoids scroll-handler jank */
+/* Site-wide cinematic scroll: sections and cards gently grow as they enter focus. */
+(()=>{
+ const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduce)return;
+ const targets=document.querySelectorAll(".hero-copy,.hero-art,.section-head,.map-card,.province-panel,.news-controls,.news-card,.source-card,.news-foot,footer,.hotline-intro,.hotline-card,.hotline-tools");
+ if(!targets.length)return;
+ targets.forEach(el=>el.classList.add("scroll-cinematic"));
+ /* CSS view-timelines handle modern browsers; RAF fallback keeps the same motion elsewhere. */
+ const supportsTimeline=CSS.supports("animation-timeline: view()");
+ if(supportsTimeline)return;
+ let visible=new Set(),pending=false;
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target);
+ }),{rootMargin:"120px 0px 120px 0px"});
+ targets.forEach(el=>observer.observe(el));
+ const update=()=>{pending=false;for(const el of visible){const r=el.getBoundingClientRect(),vh=window.innerHeight||1,center=r.top+r.height/2,focus=Math.max(0,1-Math.abs(center-vh*.5)/(vh*.72)),scale=.965+focus*.075,shift=(1-focus)*10;el.style.setProperty("--cinema-scale",scale.toFixed(3));el.style.setProperty("--cinema-y",shift.toFixed(1)+"px")}};
+ const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(update)}};
+ window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule,{passive:true});update();
+})();
+
+/* Existing reveal observer adds accessibility-friendly entry states without blocking scroll. */
+(()=>{
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const targets=document.querySelectorAll(".hero-copy,.hero-art,.section-head,.map-card,.province-panel,.news-controls,.news-card,.source-card,.news-foot,footer");
+ if(!("IntersectionObserver"in window))return;
+ document.body.classList.add("reveal-ready");
+ targets.forEach((el,i)=>{el.classList.add("reveal-item");el.style.setProperty("--reveal-order",i%5)});
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add("in-view");observer.unobserve(entry.target)}
+ }),{threshold:.12,rootMargin:"0px 0px -45px 0px"});
+ targets.forEach(el=>observer.observe(el));
+})();
 (()=>{
  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const targets=document.querySelectorAll(".hero-copy,.hero-art,.section-head,.map-card,.province-panel,.news-controls,.news-card,.source-card,.news-foot,footer");
  if(!("IntersectionObserver"in window))return;
@@ -206,7 +236,7 @@ bank:"https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&f
 telecom:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=82",
 transport:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=82",
 justice:"https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=82",
-utility:"https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9auto=format&fit=crop&w=1000&q=82",
+utility:"https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1000&q=82",
 default:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=82"
 };
 function hotlinePhoto(item){const s=(item.title+" "+item.subtitle).toLowerCase();
