@@ -154,9 +154,9 @@ select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderN
 /* Journey expansion is handled by the native CSS view timeline; no per-scroll JavaScript work. */
 
 
-/* Iraq scenic sequence: short natural-speed excerpts, rapidly crossfaded; source/license credits remain in this data. */
+/* Iraq scenic sequence: pause video and scene timers whenever the chapter is off-screen or the tab is hidden. */
 (()=>{
- const shell=document.querySelector("#journeyVideoShell"),first=document.querySelector("#iraqScenicVideo");if(!shell||!first)return;
+ const shell=document.querySelector("#journeyVideoShell"),first=document.querySelector("#iraqScenicVideo"),section=document.querySelector("#iraqJourney");if(!shell||!first||!section)return;
  const clips=[
   {src:"https://www.pexels.com/download/video/36225216/",place:"دهوك",page:"https://www.pexels.com/video/aerial-view-of-duhok-dam-in-kurdistan-36225216/",creator:"Haron Mziri · Pexels"},
   {src:"https://www.pexels.com/download/video/33143969/",place:"أربيل",page:"https://www.pexels.com/video/aerial-view-of-erbil-cityscape-with-mountains-33143969/",creator:"Haron Mziri · Pexels"},
@@ -166,35 +166,39 @@ select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderN
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,saveData=Boolean(navigator.connection&&navigator.connection.saveData);
  if(reduced||saveData){shell.classList.add("journey-static");shell.innerHTML='<div class="journey-static-copy" role="img" aria-label="مشهد ثابت من العراق"><span>IRAQ · ONE PULSE</span><strong>من دهوك إلى الأهوار</strong><small>'+(reduced?"الحركة متوقفة حسب إعدادات جهازك":"تم تقليل استهلاك البيانات حسب إعداد المتصفح")+'</small></div>';return}
  first.autoplay=true;first.preload="auto";
- const second=document.createElement("video");second.className="journey-video journey-video-next";second.muted=true;second.autoplay=true;second.playsInline=true;second.preload="auto";second.setAttribute("aria-hidden","true");second.tabIndex=-1;shell.append(second);
+ const second=document.createElement("video");second.className="journey-video journey-video-next";second.muted=true;second.autoplay=true;second.playsInline=true;second.preload="none";second.setAttribute("aria-hidden","true");second.tabIndex=-1;shell.append(second);
  const layers=[first,second];layers.forEach(v=>{v.muted=true;v.autoplay=true;v.playsInline=true;v.loop=false;v.removeAttribute("controls");v.addEventListener("ended",advance);});
- let active=0,index=0,timer=null,failed=new Set(),busy=false;
+ let active=0,index=0,timer=null,failed=new Set(),busy=false,inView=false;
  const sceneMs=2500,fadeMs=380;
- function preload(layer,clipIndex){layer.dataset.clipIndex=String(clipIndex);layer.src=clips[clipIndex].src;layer.load();}
- function play(layer){const p=layer.play();if(p&&p.catch)p.catch(()=>{});}
- function schedule(){clearTimeout(timer);timer=setTimeout(advance,sceneMs);}
+ const canRun=()=>inView&&!document.hidden;
+ function preload(layer,clipIndex){if(!canRun())return;layer.dataset.clipIndex=String(clipIndex);layer.preload="auto";layer.src=clips[clipIndex].src;layer.load();}
+ function play(layer){if(!canRun())return;const p=layer.play();if(p&&p.catch)p.catch(()=>{});}
+ function stop(){clearTimeout(timer);timer=null;layers.forEach(v=>v.pause());}
+ function schedule(){clearTimeout(timer);timer=null;if(canRun()&&!busy)timer=setTimeout(advance,sceneMs);}
+ function start(){if(!canRun())return;play(layers[active]);if(!busy){preload(layers[1-active],(index+1)%clips.length);schedule();}}
  function advance(){
-  if(busy)return;clearTimeout(timer);busy=true;
+  if(!canRun()||busy)return;clearTimeout(timer);timer=null;busy=true;
   const target=(index+1)%clips.length,back=1-active,old=layers[active],next=layers[back];
   const show=()=>{
    next.removeEventListener("loadeddata",show);next.removeEventListener("error",onError);
+   if(!canRun()){busy=false;next.pause();return}
    next.currentTime=0;next.playbackRate=1;play(next);next.classList.add("is-active");old.classList.remove("is-active");
    active=back;index=target;busy=false;failed.clear();schedule();
-   setTimeout(()=>{old.pause();preload(old,(index+1)%clips.length);},fadeMs);
+   setTimeout(()=>{old.pause();if(canRun())preload(old,(index+1)%clips.length);},fadeMs);
   };
   const onError=()=>{
    next.removeEventListener("loadeddata",show);next.removeEventListener("error",onError);busy=false;failed.add(target);
-   if(failed.size<clips.length){index=target;advance();}
+   if(canRun()&&failed.size<clips.length){index=target;advance();}
   };
   if(next.dataset.clipIndex===String(target)&&next.readyState>=2)show();
   else{next.addEventListener("loadeddata",show,{once:true});next.addEventListener("error",onError,{once:true});preload(next,target);}
  }
  first.src=clips[0].src;first.dataset.clipIndex="0";first.load();
- first.addEventListener("loadeddata",()=>{first.playbackRate=1;first.classList.add("is-active");play(first);preload(second,1);schedule();},{once:true});
- first.addEventListener("error",()=>{failed.add(0);index=0;advance();},{once:true});
+ first.addEventListener("loadeddata",()=>{first.playbackRate=1;first.classList.add("is-active");if(canRun()){play(first);preload(second,1);schedule()}},{once:true});
+ first.addEventListener("error",()=>{failed.add(0);index=0;if(canRun())advance();},{once:true});
+ if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;if(inView)start();else stop();},{threshold:0.08,rootMargin:"120px 0px"});observer.observe(section)}else{inView=true;start()}
+ document.addEventListener("visibilitychange",()=>{if(canRun())start();else stop()});
 })();
-
-
 /* Iraq hotlines directory: independent searchable cards, grouped by category. */
 (()=>{const grid=document.querySelector("#hotlineGrid"),search=document.querySelector("#hotlineSearch"),filters=document.querySelector("#hotlineFilters");if(!grid||!search||!filters)return;let records=[],active="all";const icons={emergency:"✚",security:"⬡",services:"⌂",banks:"▤",telecom:"⌁"};
 const photoMap={
