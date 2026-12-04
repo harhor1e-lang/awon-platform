@@ -142,7 +142,7 @@ select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderN
   if(event.key==="Tab"){
    const items=Array.from(panel.querySelectorAll(focusable)).filter(el=>el.offsetParent!==null);
    if(!items.length){event.preventDefault();close.focus();return}
-   const first=items[0],last=items[items.length-1;
+   const first=items[0],last=items[items.length-1];
    if(event.shiftKey&&(document.activeElement===first||!panel.contains(document.activeElement))){event.preventDefault();last.focus()}
    else if(!event.shiftKey&&(document.activeElement===last||!panel.contains(document.activeElement))){event.preventDefault();first.focus()}
   }
