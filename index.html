@@ -7,24 +7,19 @@
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/main.css?v=11">
+<link rel="stylesheet" href="./assets/css/main.css?v=12">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
 <header class="topbar"><a class="brand" href="./"><span class="logo header-orbit-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="logo-planet" cx="24" cy="24" r="8"/><ellipse class="logo-orbit" cx="24" cy="24" rx="21" ry="9"/><path class="logo-pulse" d="M4 25h9l4-7 6 13 5-9 3 3h13"/></svg></span><span><b>نبض العراق</b><small>البلد أقرب… محافظة بمحافظة</small></span></a><button class="menu" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav"><span class="menu-glyph" aria-hidden="true">☰</span></button><nav id="nav"><a href="#mapSection">خريطة العراق</a><a href="#newsSection">الأخبار</a><a href="#sources">المصادر</a></nav></header>
 <main>
 <section class="hero"><div class="hero-copy"><div class="eyebrow"><i></i> منصة عراقية للمعلومة المحلية</div><h1>كل محافظة إلها نبض.<br><em>والعراق يجمعنا.</em></h1><p>اختار محافظتك من الخريطة، تابع أخبارها ومصادرها، وخلي المعلومة أقرب إلك.</p><div class="hero-actions"><a class="button primary" href="#mapSection">افتح خريطة المحافظات <span>↙</span></a><a class="button secondary" href="#newsSection">تابع الأخبار <span>↗</span></a></div><div class="hero-stats"><span><b>19</b> محافظة</span><span><b>1</b> عراق يجمعنا</span><span><b>∞</b> حكايات محلية</span></div></div><div class="hero-art" aria-label="هوية نبض العراق"><div class="identity-orbit orbit-a"></div><div class="identity-orbit orbit-b"></div><div class="identity-orbit orbit-c"></div><span class="identity-star star-a" aria-hidden="true">✦</span><span class="identity-star star-b" aria-hidden="true">·</span><span class="identity-star star-c" aria-hidden="true">✧</span><div class="brand-emblem"><span>نبض</span><strong>العراق</strong><svg viewBox="0 0 220 48" aria-hidden="true"><path d="M5 24h40l13-18 22 36 18-29 13 11h91" /></svg></div><span class="identity-caption">IRAQ · ONE PULSE</span></div></section>
-<section class="iraq-journey" id="iraqJourney" aria-label="مشاهد من بغداد ونهر دجلة">
+<section class="iraq-journey" id="iraqJourney" aria-label="مشاهد عراقية متحركة">
  <div class="journey-sticky">
-  <div class="journey-heading"><span class="journey-kicker">بغداد · دجلة · جسور العراق</span></div>
+  <div class="journey-heading"><span class="journey-kicker">العراق · من الشمال إلى الجنوب</span></div>
   <div class="journey-video-shell" id="journeyVideoShell">
-   <video id="iraqScenicVideo" controls playsinline preload="none" poster="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Al-Sarafiya_bridge_on_Tigris_River_at_night_in_Baghdad.webm/960px-Al-Sarafiya_bridge_on_Tigris_River_at_night_in_Baghdad.webm.jpg" aria-label="فيديو جسر الصرافية على نهر دجلة في بغداد">
-    <source data-video-src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Al-Sarafiya_bridge_on_Tigris_River_at_night_in_Baghdad.webm" type="video/webm">
-    متصفحك لا يدعم تشغيل فيديو WebM.
-   </video>
-   <span class="journey-video-label">دجلة وجسور بغداد</span>
+   <iframe id="iraqScenicVideo" src="https://www.youtube-nocookie.com/embed/lzdx8maURCU?rel=0" title="فيلم مشاهد طبيعية وسياحية من العراق" loading="eager" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
-  <div class="journey-bottom"><span>بغداد · نهر دجلة</span><a href="https://commons.wikimedia.org/wiki/File:Al-Sarafiya_bridge_on_Tigris_River_at_night_in_Baghdad.webm" target="_blank" rel="noopener noreferrer">الفيديو ومصدره ↗</a></div>
  </div>
 </section>
 <section class="section map-section" id="mapSection"><div class="section-head"><div><span class="kicker">01 — IRAQ MAP</span><h2>خريطة العراق التفاعلية</h2><p>معالم حقيقية تحكي هوية كل محافظة — اضغط على الصورة أو اسمها.</p></div><div class="map-badge"><span class="live"></span> اختر محافظتك</div></div>
@@ -52,5 +47,5 @@
  </div>
 </details></footer>
 </main><div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="./assets/js/app.js?v=14" defer></script><script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+<script src="./assets/js/app.js?v=15" defer></script><script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>
