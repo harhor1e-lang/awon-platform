@@ -268,3 +268,9 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .news-card:hover .card-photo,.source-card:hover .card-photo{transform:scale(1.07);opacity:1}
 .news-card.photo-unavailable,.source-card.photo-unavailable{background:linear-gradient(145deg,#15364b,#102638)}
 @media(prefers-reduced-motion:reduce){.news-card .card-photo,.source-card .card-photo{transition:none!important;transform:none!important}}
+
+/* Fast, clean scenic cuts: two preloaded video layers crossfade without black frames. */
+.journey-video-shell .journey-video{opacity:0;transition:opacity 360ms ease-in-out!important;will-change:opacity}
+.journey-video-shell .journey-video.is-active{opacity:1}
+.journey-video-shell .journey-video-next{z-index:2}
+@media(prefers-reduced-motion:reduce){.journey-video-shell .journey-video{transition:none!important}}
