@@ -97,3 +97,15 @@ select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderN
  }),{threshold:.12,rootMargin:"0px 0px -45px 0px"});
  targets.forEach(el=>observer.observe(el));
 })();
+
+/* Activate the embedded scenic film only near its section; scale the round window with scroll. */
+(()=>{const section=document.querySelector("#iraqJourney"),shell=document.querySelector("#journeyVideoShell"),frame=shell?.querySelector("iframe");if(!section||!shell||!frame)return;
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+ const loadFilm=()=>{if(frame.src||!frame.dataset.videoSrc)return;frame.src=frame.dataset.videoSrc};
+ if("IntersectionObserver"in window){const filmObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){loadFilm();filmObserver.disconnect()}},{rootMargin:"220px 0px"});filmObserver.observe(section)}else loadFilm();
+ if(reduced.matches)return;
+ let pending=false;
+ const update=()=>{pending=false;const rect=section.getBoundingClientRect(),range=Math.max(1,section.offsetHeight-window.innerHeight),progress=Math.max(0,Math.min(1,-rect.top/range)),diameter=shell.offsetWidth,target=Math.max(window.innerWidth,window.innerHeight)*1.18;const scale=1+(target/diameter-1)*progress;shell.style.setProperty("--journey-scale",scale.toFixed(3));section.classList.toggle("is-expanded",progress>.72)};
+ const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(update)}};
+ window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule,{passive:true});update();
+})();
