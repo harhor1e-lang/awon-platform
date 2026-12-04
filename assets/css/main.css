@@ -662,3 +662,31 @@ button,a{-webkit-tap-highlight-color:transparent}
 @supports(padding:max(0px)){
  .hotlines-section{padding-bottom:max(22px,env(safe-area-inset-bottom))}
 }
+
+
+/* Mobile performance pass: keep the visual language, reduce costly ambient layers. */
+@media(max-width:700px),(prefers-reduced-data:reduce){
+ .topbar,nav{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .hero-art:before{filter:none;opacity:.65}
+ .journey-video-shell{will-change:auto}
+ .intro-map{filter:drop-shadow(0 7px 12px #0007)}
+ .hotline-close,.hotline-card .hotline-icon{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+ .header-orbit-logo .logo-orbit,
+ .orbit-a,.orbit-b,.orbit-c,.identity-star,
+ .brand-emblem,.hero-art .pulse-ring,
+ #iraqMap .province-point .halo,
+ .intro-screen:before,.intro-screen:after,.intro-map,.intro-progress i{
+  animation:none!important
+ }
+ .brand-emblem,.intro-map{transform:none}
+ #iraqMap .province-point .halo{opacity:.65}
+}
+@media(max-width:700px){
+ .country{filter:none}
+ .province-point:hover .province-shape,
+ .province-point:focus .province-shape,
+ .province-point.selected .province-shape{filter:none}
+ .hero-art .pulse-core{box-shadow:0 0 30px #e6c98618}
+}
