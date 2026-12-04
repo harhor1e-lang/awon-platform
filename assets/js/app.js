@@ -139,7 +139,7 @@ select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderN
   {src:"https://www.pexels.com/download/video/26953477/",place:"الأهوار الجنوبية",page:"https://www.pexels.com/video/iraqi-marshes-26953477/",creator:"Almuntadhar Faris · Pexels"}
  ];
  const second=document.createElement("video");second.className="journey-video journey-video-next";second.muted=true;second.autoplay=true;second.playsInline=true;second.preload="auto";second.setAttribute("aria-hidden","true");second.tabIndex=-1;shell.append(second);
- const layers=[first,second];layers.forEach(v=>{v.muted=true;v.autoplay=true;v.playsInline=true;v.loop=false;v.removeAttribute("controls");});
+ const layers=[first,second];layers.forEach(v=>{v.muted=true;v.autoplay=true;v.playsInline=true;v.loop=false;v.removeAttribute("controls");v.addEventListener("ended",advance);});
  let active=0,index=0,timer=null,failed=new Set(),busy=false;
  const sceneMs=2500,fadeMs=380;
  function preload(layer,clipIndex){layer.dataset.clipIndex=String(clipIndex);layer.src=clips[clipIndex].src;layer.load();}
