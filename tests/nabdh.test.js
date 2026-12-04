@@ -15,7 +15,7 @@ test('Every permanent interactive app control has a matching HTML element',()=>{
 
 test("Map selections and news filters expose accessible pressed states",()=>{assert.match(app,/aria-pressed/);assert.match(app,/Number\.isInteger\(i\)/);assert.match(html,/aria-live="polite"/);assert.match(html,/data-kind="official" aria-pressed="false"/)});
 test("Scenic motion respects reduced-motion and browser data-saving preferences",()=>{assert.match(app,/prefers-reduced-motion: reduce/);assert.match(app,/navigator\.connection&&navigator\.connection\.saveData/);assert.match(app,/journey-static/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(html,/preload="none"/)});
-test("Shell cache and asset versions advance together for a safe update",()=>{assert.match(sw,/nabdh-shell-v20/);assert.match(html,/main\.css\?v=26/);assert.match(html,/app\.js\?v=25/)});
+test("Shell cache and asset versions advance together for a safe update",()=>{assert.match(sw,/nabdh-shell-v21/);assert.match(html,/main\.css\?v=27/);assert.match(html,/app\.js\?v=26/)});
 
 test("Quick hotline action is placed alongside homepage map and news actions",()=>{const actions=html.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)?.[1]||"";assert.match(actions,/href="#mapSection"/);assert.match(actions,/href="#newsSection"/);assert.match(actions,/href="#hotlinesSection"[^>]*>الأرقام السريعة/);});
 test('Quick hotline directory is present with search, categories and copy affordance',()=>{assert.match(html,/id="hotlinesSection"/);assert.match(html,/id="hotlineSearch"/);assert.match(html,/id="hotlineFilters"/);assert.match(html,/id="hotlineGrid"/);assert.match(app,/iraq-hotlines\.json/);assert.match(app,/navigator\.clipboard\.writeText/);assert.match(sw,/iraq-hotlines\.json/);const contacts=JSON.parse(readFileSync(new URL('../data/iraq-hotlines.json',import.meta.url),'utf8'));assert.ok(contacts.length>=90);assert.ok(contacts.some(x=>x.category==='banks'));assert.ok(contacts.some(x=>x.category==='emergency'));});
@@ -26,3 +26,5 @@ test('Hotline cards receive real photo backgrounds matched to the institution/se
 
 test('Site-wide scroll motion is applied to page sections, content cards and respects reduced motion',()=>{assert.match(app,/scroll-zoom-focus/);assert.match(css,/scroll-zoom-focus/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(app,/hotline-card/);assert.match(app,/requestAnimationFrame/);assert.match(app,/scroll-focus-scale/);});
 test('Hotline photo URL remains a valid Unsplash query URL',()=>{assert.doesNotMatch(app,/e8e9auto=format/);assert.match(app,/photo-1497435334941-8c899ee9e8e9\?auto=format/);});
+
+test('Scroll motion uses one focus engine without duplicate legacy observers',()=>{assert.match(app,/scroll-zoom-focus/);assert.doesNotMatch(app,/scroll-cinematic|reveal-ready|reveal-item/);assert.doesNotMatch(css,/scroll-cinematic|reveal-ready \.reveal-item/);});
