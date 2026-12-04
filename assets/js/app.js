@@ -107,26 +107,46 @@ function drawSources(){const grid=document.querySelector("#sourceGrid");sources.
 let activeKind="all";document.querySelectorAll("#newsChips button").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.kind==="all"));b.onclick=()=>{activeKind=b.dataset.kind;document.querySelectorAll("#newsChips button").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});renderNews()}});
 function renderNews(){const q=document.querySelector("#newsSearch").value.trim().toLowerCase(),province=select.value,grid=document.querySelector("#newsGrid");grid.innerHTML="";const rows=feeds.filter(f=>(activeKind==="all"||f.kind===activeKind)&&(province==="all"||f.prov==="all"||f.prov===province)&&(!q||(f.title+" "+f.desc+" "+f.source).toLowerCase().includes(q)));rows.forEach((f,index)=>{const a=document.createElement("article");a.className="news-card";a.innerHTML='<div class="news-meta"><span>'+({official:"مصدر رسمي",local:"محلي",service:"خدمات"}[f.kind])+'</span><span>'+(f.prov==="all"?"العراق":f.prov)+'</span></div><h3>'+f.title+'</h3><p>'+f.desc+'</p><a href="'+f.url+'" target="_blank" rel="noopener noreferrer">تابع من المصدر: '+f.source+' ↗</a>';addCardPhoto(a,[0,1,2,3,4,7][index]);grid.append(a)});if(!rows.length)grid.innerHTML='<div class="detail-note">ماكو مصدر مطابق للبحث الحالي. جرّب فلتر آخر.</div>'}
 select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderNews;function toast(t){const el=document.querySelector("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2400)}drawSources();renderNews();const menuButton=document.querySelector("#menuBtn"),navMenu=document.querySelector("#nav");menuButton.onclick=()=>{const opened=navMenu.classList.toggle("show");menuButton.setAttribute("aria-expanded",String(opened));menuButton.setAttribute("aria-label",opened?"إغلاق القائمة":"فتح القائمة")};navMenu.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{navMenu.classList.remove("show");menuButton.setAttribute("aria-expanded","false")}));document.addEventListener("keydown",event=>{if(event.key==="Escape"&&navMenu.classList.contains("show")){navMenu.classList.remove("show");menuButton.setAttribute("aria-expanded","false");menuButton.focus()}});
-/* Quick contacts are opened in a dedicated overlay screen, separate from homepage scrolling. */
+/* Quick contacts: accessible modal, focus containment, inert background and one-step history return. */
 (()=>{
- const panel=document.querySelector("#hotlinesSection"),close=document.querySelector("#hotlineClose");
- if(!panel||!close)return;
- let opened=false,previousFocus=null,historyEntry=false;
+ const panel=document.querySelector("#hotlinesSection"),close=document.querySelector("#hotlineClose"),main=document.querySelector("main");
+ if(!panel||!close||!main)return;
+ let opened=false,previousFocus=null,historyEntry=false,inerted=[];
+ const focusable='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+ function setBackgroundInert(active){
+  if(active){
+   inerted=[];
+   [document.querySelector("header"),document.querySelector(".backdrop"),...Array.from(main.children).filter(el=>el!==panel)].filter(Boolean).forEach(el=>{inerted.push([el,el.inert]);el.inert=true});
+  }else{inerted.forEach(([el,wasInert])=>el.inert=wasInert);inerted=[]}
+ }
+ function restoreScreen(){
+  opened=false;panel.classList.remove("is-open");document.body.classList.remove("hotlines-screen-open");setBackgroundInert(false);
+  if(previousFocus&&previousFocus.focus)previousFocus.focus({preventScroll:true});
+ }
  function openScreen(fromHistory=false){
   if(opened)return;opened=true;previousFocus=document.activeElement;
-  panel.classList.add("is-open");document.body.classList.add("hotlines-screen-open");
+  panel.classList.add("is-open");document.body.classList.add("hotlines-screen-open");setBackgroundInert(true);
   if(!fromHistory){history.pushState({nabdhHotlines:true},"","#hotlinesSection");historyEntry=true}
   close.focus({preventScroll:true});
  }
  function closeScreen(){
-  if(!opened)return;opened=false;panel.classList.remove("is-open");document.body.classList.remove("hotlines-screen-open");
+  if(!opened)return;restoreScreen();
   if(historyEntry&&history.state&&history.state.nabdhHotlines){historyEntry=false;history.back()}else historyEntry=false;
-  if(previousFocus&&previousFocus.focus)previousFocus.focus({preventScroll:true});
  }
  document.querySelectorAll('a[href="#hotlinesSection"]').forEach(link=>link.addEventListener("click",event=>{event.preventDefault();openScreen()}));
  close.addEventListener("click",closeScreen);
- window.addEventListener("popstate",event=>{if(opened&&!(event.state&&event.state.nabdhHotlines)){opened=false;panel.classList.remove("is-open");document.body.classList.remove("hotlines-screen-open");historyEntry=false;if(previousFocus&&previousFocus.focus)previousFocus.focus({preventScroll:true})}else if(event.state&&event.state.nabdhHotlines){openScreen(true)}});
- document.addEventListener("keydown",event=>{if(event.key==="Escape"&&opened){event.preventDefault();closeScreen()}});
+ window.addEventListener("popstate",event=>{if(opened&&!(event.state&&event.state.nabdhHotlines)){historyEntry=false;restoreScreen()}else if(event.state&&event.state.nabdhHotlines){openScreen(true)}});
+ document.addEventListener("keydown",event=>{
+  if(!opened)return;
+  if(event.key==="Escape"){event.preventDefault();closeScreen();return}
+  if(event.key==="Tab"){
+   const items=Array.from(panel.querySelectorAll(focusable)).filter(el=>el.offsetParent!==null);
+   if(!items.length){event.preventDefault();close.focus();return}
+   const first=items[0],last=items[items.length-1;
+   if(event.shiftKey&&(document.activeElement===first||!panel.contains(document.activeElement))){event.preventDefault();last.focus()}
+   else if(!event.shiftKey&&(document.activeElement===last||!panel.contains(document.activeElement))){event.preventDefault();first.focus()}
+  }
+ });
  if(location.hash==="#hotlinesSection")openScreen(true);
 })();
 /* Scroll expansion only; the embedded player is present immediately, not poster-lazy-loaded. */
