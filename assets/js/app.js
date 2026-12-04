@@ -197,16 +197,16 @@ select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderN
 const photoMap={
 military:"https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?auto=format&fit=crop&w=1000&q=82",
 police:"https://images.unsplash.com/photo-1453873531674-2151bcd01707?auto=format&fit=crop&w=1000&q=82",
-ambulance:"https://images.unsplash.com/photo-1587745416684-7f7c0f2a5a8a?auto=format&fit=crop&w=1000&q=82",
+ambulance:"https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=82",
 fire:"https://images.unsplash.com/photo-1599708153386-62bf4f0be7f1?auto=format&fit=crop&w=1000&q=82",
-medical:"https://images.unsplash.com/photo-1584982751601-97骨?auto=format&fit=crop&w=1000&q=82",
+medical:"https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=82",
 government:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=82",
-electric:"https://images.unsplash.com/photo-1473341304170-971 Robin?auto=format&fit=crop&w=1000&q=82",
+electric:"https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1000&q=82",
 bank:"https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=1000&q=82",
 telecom:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=82",
 transport:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=82",
 justice:"https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=82",
-utility:"https://images.unsplash.com/photo-1473341304170-971?auto=format&fit=crop&w=1000&q=82",
+utility:"https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9auto=format&fit=crop&w=1000&q=82",
 default:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=82"
 };
 function hotlinePhoto(item){const s=(item.title+" "+item.subtitle).toLowerCase();
