@@ -15,6 +15,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{min-width:320px;ov
 @media(max-width:360px){main{width:calc(100% - 20px)}.actions button{flex:1 1 100%}.task{gap:6px}.task button{padding:5px 8px}}
 
 </style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg">
 </head><body><main>
 <div class="top"><a href="../">← العودة إلى نبض العراق</a><span>أداة مجانية · تحفظ على جهازك</span></div>
 <h1>جدول مذاكرتي</h1><p class="sub">رتّب موادك وواجباتك خلال الأسبوع، وتابع إنجازك بدون حساب أو تسجيل.</p>
@@ -36,4 +38,5 @@ $('taskForm').addEventListener('submit',e=>{e.preventDefault();const subject=$('
 $('clearDone').onclick=()=>{tasks=tasks.filter(t=>!t.done);save();render()};$('reset').onclick=()=>{if(confirm('تمسح كل مهام الأسبوع؟')){tasks=[];save();render()}};
 $('copy').onclick=async()=>{const text=days.map(d=>d+'\n'+tasks.filter(t=>t.day===d).map(t=>(t.done?'✓ ':'□ ')+t.subject+' - '+t.text+' ('+t.minutes+' دقيقة)').join('\n')).join('\n\n');try{await navigator.clipboard.writeText(text);$('copy').textContent='تم النسخ ✓';setTimeout(()=>$('copy').textContent='نسخ جدول الأسبوع',1500)}catch{alert(text)}};
 render()})();
-</script></body></html>
+</script><script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}));</script>
+</body></html>
