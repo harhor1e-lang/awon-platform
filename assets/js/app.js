@@ -242,8 +242,8 @@ function update(){pending=false;const vh=window.innerHeight||1;nodes=nodes.filte
 function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}collect();schedule();window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule,{passive:true});new MutationObserver(()=>{collect();schedule()}).observe(document.querySelector("main")||document.body,{childList:true,subtree:true});
 })();
 
-/* Brand intro: show once per page visit for exactly five seconds, then dismiss. */
+/* Brand intro: show once per page visit for exactly three seconds, then dismiss. */
 (()=>{const intro=document.getElementById("introScreen");if(!intro)return;
 const dismiss=()=>{intro.classList.add("is-leaving");window.setTimeout(()=>intro.remove(),480)};
-window.setTimeout(dismiss,5000);
+window.setTimeout(dismiss,3000);
 })();
