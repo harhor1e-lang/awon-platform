@@ -129,14 +129,17 @@ select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderN
 })();
 
 
-/* Licensed Iraq footage playlist — native HTML5 player, no YouTube embed. */
+/* Licensed Iraq footage playlist — slow, seamless-feeling transitions; attribution retained in source metadata, not overlaid on the footage. */
 (()=>{const video=document.querySelector("#iraqScenicVideo");if(!video)return;
  const clips=[
-  {src:"https://www.pexels.com/download/video/36225216/",page:"https://www.pexels.com/video/aerial-view-of-duhok-dam-in-kurdistan-36225216/",label:"تصوير دهوك: Haron Mziri · Pexels"},
-  {src:"https://www.pexels.com/download/video/26953477/",page:"https://www.pexels.com/video/iraqi-marshes-26953477/",label:"تصوير الأهوار: Almuntadhar Faris · Pexels"}
- ];let current=0,failed=new Set();const credit=document.querySelector(".journey-credit a");
- const play=(index)=>{current=index;if(credit){credit.href=clips[index].page;credit.textContent=clips[index].label;}video.src=clips[index].src;video.load();const attempt=video.play();if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{});};
- video.addEventListener("ended",()=>play((current+1)%clips.length));
- video.addEventListener("error",()=>{failed.add(current);if(failed.size<clips.length){const next=clips.findIndex((_,i)=>!failed.has(i));if(next>=0)play(next);}});
+  {src:"https://www.pexels.com/download/video/36225216/",page:"https://www.pexels.com/video/aerial-view-of-duhok-dam-in-kurdistan-36225216/",creator:"Haron Mziri · Pexels"},
+  {src:"https://www.pexels.com/download/video/26953477/",page:"https://www.pexels.com/video/iraqi-marshes-26953477/",creator:"Almuntadhar Faris · Pexels"}
+ ];let current=0,failed=new Set(),switching=false;
+ video.playbackRate=0.88;
+ const play=(index)=>{current=index;switching=false;video.src=clips[index].src;video.load();};
+ const next=()=>{if(switching)return;switching=true;video.classList.add("is-changing");window.setTimeout(()=>{play((current+1)%clips.length);},950);};
+ video.addEventListener("loadeddata",()=>{video.playbackRate=0.88;video.classList.remove("is-changing");const attempt=video.play();if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{});});
+ video.addEventListener("ended",next);
+ video.addEventListener("error",()=>{if(switching)return;failed.add(current);if(failed.size<clips.length){const nextIndex=clips.findIndex((_,i)=>!failed.has(i));if(nextIndex>=0){switching=true;video.classList.add("is-changing");window.setTimeout(()=>play(nextIndex),950);}}});
  play(0);
 })();
