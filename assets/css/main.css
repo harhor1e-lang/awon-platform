@@ -723,3 +723,58 @@ body{background-color:#101820}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.news-card .card-photo,.source-card .card-photo,.hotline-card .hotline-photo{transition:transform .85s var(--motion-cinema),opacity .5s ease}.news-card:hover .card-photo,.source-card:hover .card-photo,.hotline-card:hover .hotline-photo{transform:scale(1.055);opacity:1}}
 @media(max-width:700px),(prefers-reduced-data:reduce){.hero h1{animation:none;background-position:50% center}.intro-screen{animation:none;background-size:100% 100%}.map-card:hover,.province-panel:hover,.news-card:hover,.source-card:hover,.hotline-card:hover{transform:none}.hero-map-mark:hover img{transform:none}}
 @media(prefers-reduced-motion:reduce){.hero h1,.section-head h2:after,.intro-screen,.intro-screen:before{animation:none!important}.map-card,.province-panel,.news-card,.source-card,.hotline-card,.hero-map-mark img{transition:none!important}.map-card:hover,.province-panel:hover,.news-card:hover,.source-card:hover,.hotline-card:hover,.hero-map-mark:hover img{transform:none!important}}
+
+
+/* Full-page cinematic scroll zoom: each scene breathes toward the viewer, then recedes.
+   Native view timelines only — no scroll listeners, timers, or per-frame JavaScript. */
+@supports (animation-timeline:view(block)) and (animation-range:entry 0% exit 100%){
+ :is(.hero,.iraq-journey,.section,footer),
+ :is(.hero-copy,.hero-art,.journey-heading,.journey-video-shell,.section-head,
+     .map-card,.province-panel,.news-controls,.news-grid>.news-card,.news-foot,
+     .source-grid>.source-card,.hotline-intro,.hotline-tools,
+     .hotline-grid>.hotline-card,.hotline-disclaimer,
+     footer>.footer-brand,footer>p,footer>small,footer>details){
+  animation-name:nabdh-cinematic-focus;
+  animation-duration:1ms;
+  animation-timing-function:linear;
+  animation-fill-mode:both;
+  animation-timeline:view(block);
+  animation-range:entry 0% exit 100%;
+  transform-origin:50% 50%;
+ }
+}
+@keyframes nabdh-cinematic-focus{
+ 0%{opacity:.2;transform:translate3d(0,34px,0) scale(.76);filter:saturate(.72)}
+ 22%{opacity:.82;transform:translate3d(0,10px,0) scale(.91);filter:saturate(.9)}
+ 48%{opacity:1;transform:translate3d(0,0,0) scale(1.045);filter:saturate(1.08)}
+ 62%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:saturate(1)}
+ 100%{opacity:.25;transform:translate3d(0,-28px,0) scale(.79);filter:saturate(.78)}
+}
+@media(max-width:700px){
+ @supports (animation-timeline:view(block)) and (animation-range:entry 0% exit 100%){
+  :is(.hero,.iraq-journey,.section,footer),
+  :is(.hero-copy,.hero-art,.journey-heading,.journey-video-shell,.section-head,
+      .map-card,.province-panel,.news-controls,.news-grid>.news-card,.news-foot,
+      .source-grid>.source-card,.hotline-intro,.hotline-tools,
+      .hotline-grid>.hotline-card,.hotline-disclaimer,
+      footer>.footer-brand,footer>p,footer>small,footer>details){
+   animation-name:nabdh-cinematic-focus-mobile;
+  }
+ }
+}
+@keyframes nabdh-cinematic-focus-mobile{
+ 0%{opacity:.48;transform:translate3d(0,18px,0) scale(.88)}
+ 38%{opacity:1;transform:translate3d(0,0,0) scale(1.025)}
+ 62%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+ 100%{opacity:.48;transform:translate3d(0,-14px,0) scale(.9)}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(.hero,.iraq-journey,.section,footer),
+ :is(.hero-copy,.hero-art,.journey-heading,.journey-video-shell,.section-head,
+     .map-card,.province-panel,.news-controls,.news-grid>.news-card,.news-foot,
+     .source-grid>.source-card,.hotline-intro,.hotline-tools,
+     .hotline-grid>.hotline-card,.hotline-disclaimer,
+     footer>.footer-brand,footer>p,footer>small,footer>details){
+  animation:none!important;transform:none!important;filter:none!important;opacity:1!important
+ }
+}
