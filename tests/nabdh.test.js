@@ -10,4 +10,4 @@ test('Geographic polygons are projected and interactive',()=>{assert.ok(app.incl
 
 test("Anbar landmark has a verified fallback image",()=>{assert.match(app,/Hit%20city%20with%20a%20waterwheel\.jpg/);assert.match(app,/fallbackTried/);});
 
-test('Iraq scenic journey section is scroll-enhanced and accessible',()=>{assert.match(html,/id="iraqJourney"/);assert.match(html,/journeyVideoShell/);assert.match(html,/youtube-nocookie\.com\/embed/);assert.match(app,/prefers-reduced-motion/);assert.match(app,/requestAnimationFrame\(update\)/);assert.match(html,/شاهد الفيلم الكامل/);});
+test('Iraq scenic journey section is scroll-enhanced and accessible',()=>{assert.match(html,/id="iraqJourney"/);assert.match(html,/journeyVideoShell/);assert.match(html,/youtube-nocookie\.com\/embed/);assert.match(html,/controls=1/);assert.match(html,/autoplay=0/);assert.match(css,/journey-video-shell iframe[^}]*pointer-events:auto/);assert.match(app,/prefers-reduced-motion/);assert.match(app,/requestAnimationFrame\(update\)/);assert.match(html,/شاهد الفيلم الكامل/);});
