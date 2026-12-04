@@ -315,8 +315,30 @@ body.hotlines-screen-open{overflow:hidden}
 
 
 /* Smooth focus scaling for each meaningful scroll target. */
-.scroll-zoom-focus{transform:translate3d(0,var(--scroll-focus-y,0),0) scale(var(--scroll-focus-scale,.82));transform-origin:center center;backface-visibility:hidden;will-change:transform}
-@media(prefers-reduced-motion:reduce){.scroll-zoom-focus{transform:none!important;will-change:auto}}
+/* Native scroll-driven reveals: browser compositor handles motion without JS scroll loops. */
+@supports (animation-timeline:view()) {
+ .hero-copy,.hero-art,.journey-heading,.map-section .section-head,.map-card,.province-panel,
+ .news-section .section-head,.news-controls,.news-grid>*,.news-foot,
+ .sources-section .section-head,.source-grid>*,.hotline-intro,.hotline-tools,
+ .hotline-grid>*,.hotline-disclaimer,footer>* {
+  animation-name:nabdh-scroll-reveal;
+  animation-duration:1ms;
+  animation-timing-function:linear;
+  animation-fill-mode:both;
+  animation-timeline:view(block);
+  animation-range:entry 0% cover 38%;
+ }
+}
+@keyframes nabdh-scroll-reveal {
+ from { opacity:.68; transform:translate3d(0,18px,0) scale(.975); }
+ to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+}
+@media(prefers-reduced-motion:reduce) {
+ .hero-copy,.hero-art,.journey-heading,.map-section .section-head,.map-card,.province-panel,
+ .news-section .section-head,.news-controls,.news-grid>*,.news-foot,
+ .sources-section .section-head,.source-grid>*,.hotline-intro,.hotline-tools,
+ .hotline-grid>*,.hotline-disclaimer,footer>* { animation:none!important; }
+}
 
 
 /* Visual refinement — deeper Iraqi night palette, warm highlights, and restrained motion. */
