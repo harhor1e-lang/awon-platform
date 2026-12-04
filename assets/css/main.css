@@ -764,3 +764,14 @@ body{background-color:#101820}
  .hero h1{animation:none!important}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Governorate sharing and side-by-side comparison */
+.province-compare{margin:14px 0;padding:16px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:18px;background:rgba(16,28,35,.72);animation:compare-appear .24s ease-out}
+.province-compare[hidden]{display:none}
+.province-compare label{display:block;margin-bottom:8px;color:var(--muted,#b9c4c8);font-size:.88rem}
+.province-compare select{width:100%;min-height:44px;padding:10px 14px;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:12px;background:var(--surface,#15232b);color:inherit;font:inherit}
+.compare-result{margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.045)}
+.compare-result p{margin:7px 0}
+.compare-result small{display:block;margin-top:10px;color:var(--muted,#b9c4c8);line-height:1.6}
+@keyframes compare-appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.province-compare{animation:none}}
