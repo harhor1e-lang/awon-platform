@@ -241,3 +241,9 @@ function collect(root=document){root.querySelectorAll(selector).forEach(el=>{if(
 function update(){pending=false;const vh=window.innerHeight||1;nodes=nodes.filter(el=>el.isConnected);for(const el of nodes){const r=el.getBoundingClientRect(),center=r.top+r.height*.5;const progress=Math.max(0,Math.min(1,1-Math.abs(center-vh*.5)/(vh*.72)));el.style.setProperty("--scroll-focus-scale",(compact+(peak-compact)*progress).toFixed(3));el.style.setProperty("--scroll-focus-y",((vh*.5-center)*.025).toFixed(1)+"px")}}
 function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}collect();schedule();window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule,{passive:true});new MutationObserver(()=>{collect();schedule()}).observe(document.querySelector("main")||document.body,{childList:true,subtree:true});
 })();
+
+/* Brand intro: show once per page visit for exactly five seconds, then dismiss. */
+(()=>{const intro=document.getElementById("introScreen");if(!intro)return;
+const dismiss=()=>{intro.classList.add("is-leaving");window.setTimeout(()=>intro.remove(),480)};
+window.setTimeout(dismiss,5000);
+})();
