@@ -1,1 +1,45 @@
-{"id":"./","name":"نبض العراق | خريطة البلد وأخباره","short_name":"نبض العراق","description":"خريطة المحافظات العراقية ومداخل الأخبار والمصادر المحلية.","lang":"ar","dir":"rtl","start_url":"./","scope":"./","display":"standalone","background_color":"#07131f","theme_color":"#091522","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "id": "./",
+  "name": "نبض العراق | خريطة البلد وأخباره",
+  "short_name": "نبض العراق",
+  "description": "خريطة المحافظات العراقية ومداخل الأخبار والمصادر المحلية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07131f",
+  "theme_color": "#091522",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "خريطة المحافظات",
+      "short_name": "الخريطة",
+      "description": "افتح خريطة العراق التفاعلية",
+      "url": "./index.html#mapSection"
+    },
+    {
+      "name": "دليل الأرقام",
+      "short_name": "الأرقام",
+      "description": "افتح دليل الأرقام السريعة",
+      "url": "./index.html#hotlinesSection"
+    },
+    {
+      "name": "عدة المواطن",
+      "short_name": "عدة المواطن",
+      "url": "./tools/citizen-kit.html"
+    },
+    {
+      "name": "حاسبة المعدل",
+      "short_name": "المعدل",
+      "url": "./tools/grade-calculator.html"
+    }
+  ]
+}
