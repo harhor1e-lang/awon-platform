@@ -24,5 +24,5 @@ test('Quick contacts are hidden from the homepage and open as a separate accessi
 
 test('Hotline cards receive real photo backgrounds matched to the institution/service',()=>{assert.match(app,/function hotlinePhoto\(item\)/);assert.match(app,/photoMap\.military/);assert.match(app,/photoMap\.police/);assert.match(app,/hotline-photo/);assert.match(css,/\.hotline-card \.hotline-photo/);assert.match(css,/object-fit:cover/);});
 
-test('Site-wide scroll motion is applied to page sections, content cards and respects reduced motion',()=>{assert.match(app,/scroll-cinematic/);assert.match(app,/animation-timeline: view\(\)/);assert.match(css,/site-scroll-focus/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(app,/hotline-card/);});
+test('Site-wide scroll motion is applied to page sections, content cards and respects reduced motion',()=>{assert.match(app,/scroll-cinematic/);assert.match(css,/animation-timeline:view\(\)/);assert.match(css,/site-scroll-focus/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(app,/hotline-card/);});
 test('Hotline photo URL remains a valid Unsplash query URL',()=>{assert.doesNotMatch(app,/e8e9auto=format/);assert.match(app,/photo-1497435334941-8c899ee9e8e9\?auto=format/);});
