@@ -401,3 +401,76 @@ footer{background:linear-gradient(180deg,#071522,#040c15)}
 .iraq-map-emblem span{font:500 10px 'IBM Plex Sans Arabic',sans-serif;color:#557184;letter-spacing:.04em}
 .iraq-map-emblem strong{font:700 clamp(16px,2vw,22px) 'Noto Kufi Arabic',sans-serif;color:#183b50}
 @media(max-width:640px){.logo.header-iraq-logo{width:43px;height:49px}.iraq-map-emblem{width:min(70%,260px)}}
+
+
+/* Unified Iraqi flag identity — charcoal, flag red, flag green and warm white. */
+:root{
+ --bg:#101820;--panel:#18252d;--panel2:#22343b;--line:#d9e2dc26;
+ --text:#f5f3eb;--muted:#b5c1bb;--teal:#36a56a;--gold:#f0eee5;--blue:#91b9a2;
+ --flag-red:#d64049;--flag-green:#23834e;--flag-white:#f5f2e9;--flag-black:#101820;
+ color-scheme:dark;
+}
+body{background:linear-gradient(145deg,#101820 0%,#14232a 52%,#101820 100%);color:var(--text)}
+.backdrop{background:radial-gradient(ellipse at 82% 5%,#23834e2c,transparent 38%),radial-gradient(ellipse at 7% 44%,#d640491b,transparent 34%),radial-gradient(ellipse at 52% 100%,#f5f2e90a,transparent 44%)}
+.topbar{background:#101820ed;border-bottom-color:#f5f2e926}
+.brand b,nav{color:#f5f2e9} .brand small{color:#b5c1bb}
+nav a:hover,.eyebrow,.kicker{color:#62c88b}
+.eyebrow i,.live{background:#36a56a;box-shadow:0 0 12px #36a56a80}
+h1 em{color:#e65a60;text-shadow:0 0 30px #d6404933}
+.hero{background:radial-gradient(ellipse at 75% 44%,#23834e20,transparent 43%)}
+.hero::before{background:radial-gradient(ellipse at 78% 50%,#d6404914,transparent 48%)}
+.hero p,.section-head p{color:#bac5be}
+.primary,.button.primary{background:linear-gradient(115deg,#2b985b,#176b40);color:#fff;font-weight:700;box-shadow:0 10px 28px #23834e38}
+.secondary{border-color:#f5f2e933;background:#ffffff08;color:#f5f2e9}
+.button:hover{border-color:#d64049}
+.section{border-top-color:#f5f2e915}
+.map-badge{border-color:#36a56a66;color:#6bd397;background:#23834e12}
+.map-card,.province-panel{border-color:#f5f2e926;background:linear-gradient(145deg,#1a2a31,#111d24)}
+.map-top{border-bottom-color:#f5f2e91e;color:#e8ece5}
+.map-top span:last-child{color:#68ca8e}
+.map-identity{color:#f5f2e9!important}
+.map-identity i,.mini-mark{background:#23834e;color:#fff;border-color:#5bc181}
+.map-wrap{background:radial-gradient(ellipse at 50% 45%,#23834e22,transparent 64%),linear-gradient(135deg,#111d24,#17272d)}
+#iraqMap .province-shape{fill:var(--province-color,#23834e);fill-opacity:.78;stroke:#f5f2e9d9;stroke-width:1.2}
+#iraqMap .province-point:nth-child(odd) .province-shape{fill:var(--province-color,#23834e)}
+#iraqMap .province-point .province-outline{fill:none;stroke:#f5f2e9;stroke-width:1.25}
+#iraqMap .province-point.selected .province-shape,#iraqMap .province-point:hover .province-shape,#iraqMap .province-point:focus .province-shape{fill:#d64049;fill-opacity:.96;stroke:#fff;filter:drop-shadow(0 0 7px #d6404980)}
+#iraqMap .province-point .dot{fill:#f5f2e9;stroke:#23834e}
+#iraqMap .province-point .halo{fill:#23834e2b;stroke:#5bc18188}
+#iraqMap .province-point.selected .dot{fill:#d64049;stroke:#fff}
+#iraqMap .province-point text{fill:#fff;stroke:#101820;stroke-width:3.5px}
+#iraqMap .halabja-tag{fill:#6bd397}
+.province-point:focus-visible{outline-color:#d64049}
+.province-panel{color:#f5f2e9}
+.province-detail .governorate-no{color:#68ca8e}
+.province-detail .detail-actions a:first-child,.detail-actions a{color:#8cdda9}
+.detail-actions a,.detail-actions button,.mini-province{border-color:#f5f2e928;background:#ffffff08;color:#f5f2e9}
+.detail-actions a:hover,.detail-actions button:hover,.mini-province:hover{border-color:#d64049;color:#fff;background:#d6404915}
+.detail-note{background:#23834e13;border-color:#23834e55;color:#d2ded5}
+.news-controls select,.searchbox{background:#18252d;border-color:#f5f2e92b;color:#f5f2e9}
+.searchbox span{color:#6bd397}
+.chips button,.hotline-filters button{border-color:#f5f2e92a;background:#ffffff08;color:#d6dfd8}
+.chips button.active,.hotline-filters button.active{border-color:#36a56a;color:#7cdaa0;background:#23834e20}
+.news-card,.source-card{border-color:#f5f2e926;background:#18252d}
+.news-meta,.source-card .source-type{color:#8ce0a9}
+.news-card>a:not(.photo-credit),.source-card>a{color:#ff9295}
+.news-card:hover,.source-card:hover{border-color:#d640496b}
+.hotline-intro{background:linear-gradient(115deg,#1d3a2d,#17252b);border-color:#23834e77}
+.hotline-emblem{background:linear-gradient(145deg,#45b978,#176b40);color:#fff}
+.hotline-filters button.active{color:#8de1a8}
+.hotline-card{border-color:#f5f2e925;background:linear-gradient(145deg,#1c2d34,#121f26)}
+.hotline-card:hover{border-color:#d64049}
+.hotline-icon{background:#23834e20;border-color:#36a56a66;color:#7cdaa0}
+.hotline-security{background:#d640491b;border-color:#d6404966;color:#ff9295}
+.hotline-services{background:#f5f2e916;border-color:#f5f2e955;color:#f5f2e9}
+.hotline-number{color:#9be2b1}
+.hotline-copy{border-color:#36a56a66;background:#23834e20;color:#9be2b1}
+.hotline-disclaimer{border-right-color:#d64049;background:#d6404910;color:#d5dcd6}
+.hotline-close{background:#172b30;color:#fff;border-color:#23834e66}
+footer{background:#0b1218;border-top-color:#f5f2e91c}
+footer p,footer small{color:#aebbb4}
+.toast{background:#172b30;border-color:#36a56a;color:#fff}
+.header-iraq-logo{border-color:#36a56a88!important;background:linear-gradient(145deg,#1c302b,#111d24)!important}
+.iraq-map-emblem{border-color:#fff;background:radial-gradient(ellipse at 50% 35%,#fff 0%,#f5f2e9 62%,#dfe8df 100%)}
+.iraq-map-emblem strong{color:#183b2a}
+@media(prefers-reduced-motion:reduce){#iraqMap .province-shape{transition:none!important}}
