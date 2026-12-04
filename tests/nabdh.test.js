@@ -41,3 +41,5 @@ test('Arabic site typography uses a consistent Kufi family with a Diwani-style i
 test('Intro logo and title are larger and map has layered motion',()=>{assert.match(css,/introMapFloat/);assert.match(css,/introHalo/);assert.match(css,/clamp\(150px,34vw,224px\)/);assert.match(css,/clamp\(42px,8vw,64px\)/);assert.match(css,/prefers-reduced-motion:reduce/);});
 test("Reading progress is driven by the native document scroll timeline",()=>{assert.match(html,/class="reading-progress"/);assert.match(css,/animation-timeline:scroll\(root block\)/);assert.match(css,/reading-progress-fill/);assert.match(css,/prefers-reduced-motion:reduce/);assert.doesNotMatch(app,/reading-progress|scrollY/);});
 
+
+test('Local navigation reflects the visible section using IntersectionObserver, not scroll handlers',()=>{assert.match(app,/Keep the navigation in sync with the section/);assert.match(app,/new IntersectionObserver/);assert.match(app,/aria-current/);assert.match(css,/#nav a\.nav-current/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(html,/main\.css\?v=40/);assert.match(html,/app\.js\?v=35/);assert.match(sw,/nabdh-shell-v38/);});
