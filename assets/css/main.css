@@ -331,3 +331,7 @@ body.hotlines-screen-open{overflow:hidden}
  .scroll-cinematic{transform:translate3d(0,var(--cinema-y,0),0) scale(var(--cinema-scale,1))}
 }
 @media(prefers-reduced-motion:reduce){.scroll-cinematic{animation:none!important;transform:none!important}}
+
+/* Smooth focus scaling for each meaningful scroll target. */
+.scroll-zoom-focus{transform:translate3d(0,var(--scroll-focus-y,0),0) scale(var(--scroll-focus-scale,.82));transform-origin:center center;backface-visibility:hidden;will-change:transform}
+@media(prefers-reduced-motion:reduce){.scroll-zoom-focus{transform:none!important;will-change:auto}}
