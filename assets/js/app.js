@@ -132,10 +132,10 @@ select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderN
 /* Licensed Iraq footage playlist — native HTML5 player, no YouTube embed. */
 (()=>{const video=document.querySelector("#iraqScenicVideo");if(!video)return;
  const clips=[
-  {src:"https://www.pexels.com/download/video/36225216/",name:"دهوك — سد دهوك",credit:"Haron Mziri"},
-  {src:"https://www.pexels.com/download/video/26953477/",name:"الأهوار العراقية",credit:"Almuntadhar Faris"}
- ];let current=0,failed=new Set();
- const play=(index)=>{current=index;video.src=clips[index].src;video.load();const attempt=video.play();if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{});};
+  {src:"https://www.pexels.com/download/video/36225216/",page:"https://www.pexels.com/video/aerial-view-of-duhok-dam-in-kurdistan-36225216/",label:"تصوير دهوك: Haron Mziri · Pexels"},
+  {src:"https://www.pexels.com/download/video/26953477/",page:"https://www.pexels.com/video/iraqi-marshes-26953477/",label:"تصوير الأهوار: Almuntadhar Faris · Pexels"}
+ ];let current=0,failed=new Set();const credit=document.querySelector(".journey-credit a");
+ const play=(index)=>{current=index;if(credit){credit.href=clips[index].page;credit.textContent=clips[index].label;}video.src=clips[index].src;video.load();const attempt=video.play();if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{});};
  video.addEventListener("ended",()=>play((current+1)%clips.length));
  video.addEventListener("error",()=>{failed.add(current);if(failed.size<clips.length){const next=clips.findIndex((_,i)=>!failed.has(i));if(next>=0)play(next);}});
  play(0);
