@@ -560,3 +560,9 @@ h1,h2,h3,h4,.brand b,.footer-brand b,.map-identity,.section-head h2{font-family:
 
 /* Empty governorate panel identity: use the real Iraq map, never a placeholder letter. */
 .mini-map-mark{display:block;width:58px;height:68px;object-fit:contain;filter:drop-shadow(0 5px 10px #173a5050);margin:0 0 2px}
+
+/* Reader orientation: active local section, no scroll-event work. */
+#nav a.nav-current{color:var(--teal);position:relative;text-shadow:0 0 18px color-mix(in srgb,var(--teal) 20%,transparent)}
+#nav a.nav-current:after{content:"";position:absolute;inset:auto 0 -8px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--teal));transform-origin:right;animation:nav-current-in .24s ease-out both}
+@keyframes nav-current-in{from{transform:scaleX(.25);opacity:.25}to{transform:scaleX(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#nav a.nav-current:after{animation:none}}
