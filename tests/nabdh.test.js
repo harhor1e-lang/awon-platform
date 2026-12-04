@@ -9,3 +9,5 @@ test('Governorate favorites are validated, displayed and toggleable',()=>{assert
 test('Geographic polygons are projected and interactive',()=>{assert.ok(app.includes('renderGeoMap'));assert.ok(app.includes('polygonPath'));assert.ok(app.includes('showProvince'));assert.ok(app.includes('nabdh-favorites'));});
 
 test("Anbar landmark has a verified fallback image",()=>{assert.match(app,/Hit%20city%20with%20a%20waterwheel\.jpg/);assert.match(app,/fallbackTried/);});
+
+test('Iraq scenic journey section is scroll-enhanced and accessible',()=>{assert.match(html,/id="iraqJourney"/);assert.match(html,/journeyVideoShell/);assert.match(html,/youtube-nocookie\.com\/embed/);assert.match(app,/prefers-reduced-motion/);assert.match(app,/requestAnimationFrame\(update\)/);assert.match(html,/شاهد الفيلم الكامل/);});
