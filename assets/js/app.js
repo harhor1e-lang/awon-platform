@@ -236,3 +236,25 @@ search.addEventListener("input",render);filters.querySelectorAll("button").forEa
 const dismiss=()=>{intro.classList.add("is-leaving");window.setTimeout(()=>intro.remove(),480)};
 window.setTimeout(dismiss,3000);
 })();
+
+/* Keep the navigation in sync with the section the reader is actually viewing. */
+(()=>{
+ const nav=document.querySelector("#nav");
+ if(!nav||!("IntersectionObserver" in window))return;
+ const links=Array.from(nav.querySelectorAll('a[href^="#"]')).filter(a=>["#mapSection","#newsSection","#sources"].includes(a.getAttribute("href")));
+ const sections=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+ if(!sections.length)return;
+ const visible=new Map();
+ const activate=id=>links.forEach(link=>{
+  const current=link.getAttribute("href")==="#"+id;
+  link.classList.toggle("nav-current",current);
+  if(current)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");
+ });
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting)visible.set(entry.target.id,entry.boundingClientRect.top);else visible.delete(entry.target.id)});
+  if(!visible.size)return;
+  const nearest=[...visible.entries()].sort((a,b)=>Math.abs(a[1]-112)-Math.abs(b[1]-112))[0];
+  activate(nearest[0]);
+ },{root:null,rootMargin:"-100px 0px -58% 0px",threshold:[0,.12,.3]});
+ sections.forEach(section=>observer.observe(section));
+})();
