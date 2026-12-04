@@ -7,3 +7,5 @@ test('Homepage has map, news and sources',()=>{for(const id of ['mapSection','ne
 test('19 governorates are represented and boundaries are actual GeoJSON',()=>{const names=app.match(/\["[^"]+",-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,"[^"]+","[^"]+","[^"]+"\]/g)||[];assert.equal(names.length,19);assert.equal(geo.type,'FeatureCollection');assert.equal(geo.features.length,18);});
 test('Governorate favorites are validated, displayed and toggleable',()=>{assert.match(app,/function getFavorites\(\)/);assert.match(app,/localStorage\.getItem\("nabdh-favorites"\)/);assert.match(app,/saved\.filter\(name=>name!==p\[0\]\)/);assert.match(app,/محافظة محفوظة/);assert.match(app,/محفوظة — إلغاء الحفظ/);});
 test('Geographic polygons are projected and interactive',()=>{assert.ok(app.includes('renderGeoMap'));assert.ok(app.includes('polygonPath'));assert.ok(app.includes('showProvince'));assert.ok(app.includes('nabdh-favorites'));});
+
+test("Anbar landmark has a verified fallback image",()=>{assert.match(app,/Hit%20city%20with%20a%20waterwheel\.jpg/);assert.match(app,/fallbackTried/);});
