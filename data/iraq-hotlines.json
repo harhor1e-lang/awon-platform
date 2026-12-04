@@ -1,0 +1,618 @@
+[
+  {
+    "category": "emergency",
+    "number": "911",
+    "title": "الطوارئ الموحد",
+    "subtitle": "الطوارئ",
+    "verification": "مؤكد بالقائمة السابقة"
+  },
+  {
+    "category": "emergency",
+    "number": "104",
+    "title": "شرطة النجدة",
+    "subtitle": "الطوارئ والأمن",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "emergency",
+    "number": "115",
+    "title": "الدفاع المدني والإطفاء",
+    "subtitle": "الطوارئ",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "emergency",
+    "number": "122",
+    "title": "الإسعاف الفوري",
+    "subtitle": "الطوارئ الصحية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "130",
+    "title": "العمليات الأمنية",
+    "subtitle": "عمليات أمنية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "131",
+    "title": "جهاز الأمن الوطني",
+    "subtitle": "بلاغات أمنية وجرائم",
+    "verification": "مذكور في المصدر الرسمي السابق"
+  },
+  {
+    "category": "security",
+    "number": "138",
+    "title": "استخبارات وأمن وزارة الدفاع",
+    "subtitle": "دفاع",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "139",
+    "title": "حماية الأسرة والطفل",
+    "subtitle": "حماية اجتماعية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "144",
+    "title": "الاستخبارات والتحقيقات الاتحادية",
+    "subtitle": "أمن وجرائم",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "150",
+    "title": "وكالة شؤون الشرطة",
+    "subtitle": "وزارة الداخلية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "178",
+    "title": "بلاغات المخدرات",
+    "subtitle": "مخدرات",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "186",
+    "title": "مكافحة الجريمة المنظمة",
+    "subtitle": "جرائم",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "193",
+    "title": "الأمن الاتحادي",
+    "subtitle": "أمن",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "400",
+    "title": "جهاز المخابرات الوطني",
+    "subtitle": "مخابرات",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "404",
+    "title": "مكافحة المتفجرات",
+    "subtitle": "أمن وطوارئ",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "427",
+    "title": "الأمن الاتحادي / شرطة بغداد",
+    "subtitle": "أمن",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "440",
+    "title": "المرور العامة",
+    "subtitle": "مرور",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "455",
+    "title": "سيطرة المرور",
+    "subtitle": "مرور",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "471",
+    "title": "أمن الأفراد",
+    "subtitle": "أمن",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "476",
+    "title": "الاستخبارات والتحقيقات الاتحادية",
+    "subtitle": "أمن",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "477",
+    "title": "أمن الأفراد",
+    "subtitle": "أمن",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "497",
+    "title": "الشرطة المجتمعية",
+    "subtitle": "شرطة مجتمعية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "499",
+    "title": "مديرية الهويات",
+    "subtitle": "وزارة الداخلية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "515",
+    "title": "شرطة الطاقة",
+    "subtitle": "حماية منشآت الطاقة",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "533",
+    "title": "مكافحة المخدرات / مكافحة الإجرام",
+    "subtitle": "مخدرات وجرائم",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "535",
+    "title": "شؤون السيطرات",
+    "subtitle": "وزارة الداخلية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "security",
+    "number": "5604",
+    "title": "شكاوى وزارة الداخلية",
+    "subtitle": "شكاوى أمنية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5608",
+    "title": "وزارة الكهرباء – الخط الساخن",
+    "subtitle": "كهرباء",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "157",
+    "title": "كهرباء الكرخ",
+    "subtitle": "كهرباء بغداد",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "158",
+    "title": "كهرباء الرصافة",
+    "subtitle": "كهرباء بغداد",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "1012",
+    "title": "كهرباء مدينة الصدر",
+    "subtitle": "كهرباء بغداد",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "159",
+    "title": "كهرباء المحافظات",
+    "subtitle": "كهرباء",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5628",
+    "title": "أمانة بغداد – شكاوى الخدمات",
+    "subtitle": "بلديات وخدمات",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5623",
+    "title": "مديرية البلديات العامة",
+    "subtitle": "بلديات",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5635",
+    "title": "محافظة بغداد – شكاوى",
+    "subtitle": "محافظة",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5637",
+    "title": "شؤون المواطنين – محافظة البصرة",
+    "subtitle": "محافظة البصرة",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "168",
+    "title": "شكاوى المجاري (رقم محلي متداول)",
+    "subtitle": "مجاري",
+    "verification": "تحقق من المحافظة"
+  },
+  {
+    "category": "services",
+    "number": "5256",
+    "title": "الأمانة العامة لمجلس الوزراء – رقابة",
+    "subtitle": "حكومة وشكاوى",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "154",
+    "title": "هيئة النزاهة الاتحادية",
+    "subtitle": "نزاهة",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "1018",
+    "title": "وزارة العمل – الحماية الاجتماعية",
+    "subtitle": "عمل ورعاية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5619",
+    "title": "وزارة البيئة – شكاوى",
+    "subtitle": "بيئة",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5633",
+    "title": "مؤسسة السجناء السياسيين",
+    "subtitle": "مؤسسة حكومية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5730",
+    "title": "وزارة المالية – مركز التدريب المالي",
+    "subtitle": "مالية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5674",
+    "title": "التنمية الصناعية",
+    "subtitle": "صناعة",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5511",
+    "title": "الخطوط الجوية العراقية",
+    "subtitle": "طيران",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5600",
+    "title": "مكتب رئيس الوزراء (رقم متداول)",
+    "subtitle": "حكومة",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5599",
+    "title": "مركز البيانات الوطني (رقم متداول)",
+    "subtitle": "حكومة وتقنية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5610",
+    "title": "وزارة التخطيط (رقم متداول)",
+    "subtitle": "وزارة",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5611",
+    "title": "وزارة الزراعة (رقم متداول)",
+    "subtitle": "وزارة",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5603",
+    "title": "وزارة الدفاع (رقم متداول)",
+    "subtitle": "دفاع",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5626",
+    "title": "وزارة التعليم العالي (رقم متداول)",
+    "subtitle": "تعليم",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5661",
+    "title": "شبكة الإعلام العراقي (رقم متداول)",
+    "subtitle": "إعلام",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "5512",
+    "title": "بريد العراق (رقم متداول)",
+    "subtitle": "بريد",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "192",
+    "title": "ديوان الرقابة المالية (رقم متداول)",
+    "subtitle": "رقابة مالية",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "401",
+    "title": "توزيع المنتجات النفطية (رقم متداول)",
+    "subtitle": "نفط",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "services",
+    "number": "182",
+    "title": "دائرة شؤون الألغام (رقم متداول)",
+    "subtitle": "ألغام ومخلفات حرب",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "telecom",
+    "number": "177",
+    "title": "هيئة الإعلام والاتصالات – شكاوى",
+    "subtitle": "اتصالات وإنترنت",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "telecom",
+    "number": "5555",
+    "title": "شكاوى المحتوى الإعلامي",
+    "subtitle": "إعلام",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "telecom",
+    "number": "5625",
+    "title": "وزارة الاتصالات – شؤون المواطنين",
+    "subtitle": "اتصالات",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "telecom",
+    "number": "07600417417",
+    "title": "وزارة الاتصالات – خط ساخن",
+    "subtitle": "اتصالات",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "telecom",
+    "number": "6119",
+    "title": "المشروع الوطني للإنترنت (رقم متداول)",
+    "subtitle": "إنترنت",
+    "verification": "تحقق من الجهة"
+  },
+  {
+    "category": "banks",
+    "number": "5788",
+    "title": "مصرف الرافدين – خط ساخن",
+    "subtitle": "مصارف حكومية",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07901940112",
+    "title": "مصرف الرافدين – خدمة هاتفية",
+    "subtitle": "مصارف حكومية",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07901911179",
+    "title": "مصرف الرافدين – خدمة هاتفية",
+    "subtitle": "مصارف حكومية",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "5049",
+    "title": "مصرف الرشيد – شكاوى",
+    "subtitle": "مصارف حكومية",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07904100000",
+    "title": "مصرف الرشيد – احتيال مالي",
+    "subtitle": "مصارف حكومية",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "6060",
+    "title": "مصرف الرشيد – بلاغات احتيال",
+    "subtitle": "مصارف حكومية",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07901944250",
+    "title": "المصرف العراقي للتجارة TBI",
+    "subtitle": "مصارف",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07704444698",
+    "title": "المصرف العراقي للتجارة TBI",
+    "subtitle": "مصارف",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07801959597",
+    "title": "TBI – شكاوى الزبائن",
+    "subtitle": "مصارف وشكاوى",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "7724",
+    "title": "المصرف الأهلي العراقي – الأفراد",
+    "subtitle": "مصارف",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "7748",
+    "title": "المصرف الأهلي العراقي – الشركات",
+    "subtitle": "مصارف",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07807777444",
+    "title": "المصرف الأهلي العراقي",
+    "subtitle": "مصارف",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07717777444",
+    "title": "المصرف الأهلي العراقي",
+    "subtitle": "مصارف",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07809270658",
+    "title": "المصرف الأهلي العراقي – شكاوى",
+    "subtitle": "مصارف وشكاوى",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07722229229",
+    "title": "مصرف آسيا العراق الإسلامي",
+    "subtitle": "مصارف إسلامية",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07811119229",
+    "title": "مصرف آسيا العراق الإسلامي",
+    "subtitle": "مصارف إسلامية",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07809156080",
+    "title": "مصرف آشور الدولي",
+    "subtitle": "مصارف",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "0662115700",
+    "title": "مصرف جيهان",
+    "subtitle": "مصارف",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07508617962",
+    "title": "مصرف جيهان – شكاوى",
+    "subtitle": "مصارف وشكاوى",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "009647508021000",
+    "title": "مصرف جيهان – مساعد واتساب",
+    "subtitle": "مصارف ومراسلة",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "6669",
+    "title": "مصرف الثقة الدولي الإسلامي",
+    "subtitle": "مصارف إسلامية",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07834975221",
+    "title": "مصرف الثقة الدولي الإسلامي",
+    "subtitle": "مصارف إسلامية",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07818810612",
+    "title": "مصرف الائتمان العراقي",
+    "subtitle": "مصارف",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07833399890",
+    "title": "مصرف سومر التجاري – شكاوى",
+    "subtitle": "مصارف وشكاوى",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07727636399",
+    "title": "مصرف سومر التجاري",
+    "subtitle": "مصارف",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07709688873",
+    "title": "المصرف الوطني الإسلامي",
+    "subtitle": "مصارف إسلامية",
+    "verification": "تحقق من المصرف"
+  },
+  {
+    "category": "banks",
+    "number": "07833360087",
+    "title": "المصرف الوطني الإسلامي",
+    "subtitle": "مصارف إسلامية",
+    "verification": "تحقق من المصرف"
+  }
+]
