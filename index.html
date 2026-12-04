@@ -7,7 +7,7 @@
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/main.css?v=37">
+<link rel="stylesheet" href="./assets/css/main.css?v=38">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -28,7 +28,7 @@
 </section>
 <section class="section map-section" id="mapSection"><div class="section-head"><div><span class="kicker">01 — IRAQ MAP</span><h2>خريطة العراق التفاعلية</h2><p>معالم حقيقية تحكي هوية كل محافظة — اضغط على الصورة أو اسمها.</p></div><div class="map-badge"><span class="live"></span> اختر محافظتك</div></div>
 <div class="map-layout"><div class="map-card"><div class="map-top"><span class="map-identity">نبض العراق <small>· خريطة حيّة</small></span><span>LIVE ATLAS</span></div><div class="map-wrap"><svg id="iraqMap" viewBox="0 0 520 620" role="group" aria-label="خريطة جغرافية تفاعلية لمحافظات العراق"><defs><filter id="glow"><feGaussianBlur stdDeviation="2.4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="provincePoints"></g></svg><div class="map-hint">حدود المحافظات: بيانات geoBoundaries · gbOpen · CC BY 4.0 — <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">المصدر والترخيص</a>. حلبجة تظهر كمركز لعدم توفر مضلع مستقل ضمن مجموعة الحدود الحالية.</div></div></div>
-<aside class="province-panel" id="provincePanel" aria-live="polite" aria-label="تفاصيل المحافظة المختارة"><div class="panel-empty"><span class="mini-mark">ن</span><h3>العراق يبدأ من محافظتك</h3><p>اختار محافظة من الخريطة حتى تشوف نبضها، أخبارها، وروابط الجهات المحلية.</p><div class="province-mini-grid" id="provinceQuick"></div></div></aside></div></section>
+<aside class="province-panel" id="provincePanel" aria-live="polite" aria-label="تفاصيل المحافظة المختارة"><div class="panel-empty"><img class="mini-map-mark" src="./icon.svg" alt="خريطة العراق مقسمة حسب المحافظات" width="58" height="68"><h3>العراق يبدأ من محافظتك</h3><p>اختار محافظة من الخريطة حتى تشوف نبضها، أخبارها، وروابط الجهات المحلية.</p><div class="province-mini-grid" id="provinceQuick"></div></div></aside></div></section>
 <section class="section news-section" id="newsSection"><div class="section-head"><div><span class="kicker">02 — LOCAL PULSE</span><h2>نبض الأخبار</h2><p>تابع المصادر العراقية، وحدد المحافظة حتى ترتّب المعلومة حسب منطقتك.</p></div><span class="section-number">02</span></div>
 <div class="news-controls"><label class="searchbox"><span>⌕</span><input id="newsSearch" type="search" placeholder="ابحث عن خبر أو مصدر…"></label><select id="newsProvince" aria-label="فلترة حسب المحافظة"><option value="all">كل العراق</option></select><div class="chips" id="newsChips"><button class="active" data-kind="all" aria-pressed="true">الكل</button><button data-kind="official" aria-pressed="false">رسمي</button><button data-kind="local" aria-pressed="false">محلي</button><button data-kind="service" aria-pressed="false">خدمات</button></div></div>
 <div class="news-grid" id="newsGrid"></div><div class="news-foot"><span>المحتوى الإخباري المباشر يحتاج مصادر/خدمة نشر موثوقة؛ هذه النسخة تعرض روابط المصادر ولا تنسب أخباراً غير متحققة.</span><a href="#sources">المصادر المعتمدة ↗</a></div></section>
