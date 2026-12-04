@@ -101,11 +101,7 @@ footer{background:linear-gradient(145deg,#eaf3fa,#f7fbff);border-color:#d5e4ef}f
 .toast{background:#fff;border-color:#c8e2ee;color:#244660;box-shadow:0 12px 35px #456e8b24}
 @keyframes emblemFloat{0%,100%{transform:rotateY(-12deg) rotateX(8deg) translateY(0)}50%{transform:rotateY(-5deg) rotateX(3deg) translateY(-13px)}}
 @keyframes sectionReveal{from{opacity:0;transform:translate3d(0,36px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
-.reveal-ready .reveal-item{opacity:0;transform:translate3d(0,34px,0) scale(.985);transition:opacity .75s ease,transform .8s cubic-bezier(.16,.72,.22,1)}
-.reveal-ready .reveal-item.in-view{opacity:1;transform:translate3d(0,0,0) scale(1)}
-.reveal-ready .reveal-item:nth-child(3n+2){transition-delay:.08s}.reveal-ready .reveal-item:nth-child(3n){transition-delay:.15s}
 @media(max-width:640px){.hero{min-height:unset}.brand-emblem{width:58%;}.identity-caption{bottom:4%;letter-spacing:2px}.map-wrap{padding:8px}.province-panel{min-height:unset}}
-@media(prefers-reduced-motion:reduce){.brand-emblem{animation:none}.reveal-ready .reveal-item{opacity:1;transform:none;transition:none}}
 
 /* Developer profile: compact expandable footer panel */
 .developer-info{margin-top:22px;border-top:1px solid #d5e4ef;padding-top:17px}
@@ -317,20 +313,6 @@ body.hotlines-screen-open{overflow:hidden}
 @media(hover:hover) and (pointer:fine){.hotline-card:hover .hotline-photo{transform:scale(1.065);opacity:.94}}
 @media(prefers-reduced-motion:reduce){.hotline-card .hotline-photo{transition:none!important;transform:none!important}}
 
-/* Cinematic scroll language across Nabdh Iraq — gentle focus zoom, not heavy parallax. */
-.scroll-cinematic{transform-origin:50% 50%;backface-visibility:hidden}
-@supports(animation-timeline:view()){
- .scroll-cinematic{animation:site-scroll-focus linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
- @keyframes site-scroll-focus{
-  0%{transform:translate3d(0,22px,0) scale(.965)}
-  38%,62%{transform:translate3d(0,0,0) scale(1.035)}
-  100%{transform:translate3d(0,-18px,0) scale(.97)}
- }
-}
-@supports not (animation-timeline:view()){
- .scroll-cinematic{transform:translate3d(0,var(--cinema-y,0),0) scale(var(--cinema-scale,1))}
-}
-@media(prefers-reduced-motion:reduce){.scroll-cinematic{animation:none!important;transform:none!important}}
 
 /* Smooth focus scaling for each meaningful scroll target. */
 .scroll-zoom-focus{transform:translate3d(0,var(--scroll-focus-y,0),0) scale(var(--scroll-focus-scale,.82));transform-origin:center center;backface-visibility:hidden;will-change:transform}
