@@ -129,17 +129,28 @@ select.onchange=renderNews;document.querySelector("#newsSearch").oninput=renderN
 })();
 
 
-/* Licensed Iraq footage playlist — slow, seamless-feeling transitions; attribution retained in source metadata, not overlaid on the footage. */
-(()=>{const video=document.querySelector("#iraqScenicVideo");if(!video)return;
+/* Iraq scenic sequence: short natural-speed excerpts, rapid governorate-to-governorate crossfades. */
+(()=>{
+ const shell=document.querySelector("#journeyVideoShell"),first=document.querySelector("#iraqScenicVideo");if(!shell||!first)return;
  const clips=[
-  {src:"https://www.pexels.com/download/video/36225216/",page:"https://www.pexels.com/video/aerial-view-of-duhok-dam-in-kurdistan-36225216/",creator:"Haron Mziri · Pexels"},
-  {src:"https://www.pexels.com/download/video/26953477/",page:"https://www.pexels.com/video/iraqi-marshes-26953477/",creator:"Almuntadhar Faris · Pexels"}
- ];let current=0,failed=new Set(),switching=false;
- video.playbackRate=0.88;
- const play=(index)=>{current=index;switching=false;video.src=clips[index].src;video.load();};
- const next=()=>{if(switching)return;switching=true;video.classList.add("is-changing");window.setTimeout(()=>{play((current+1)%clips.length);},950);};
- video.addEventListener("loadeddata",()=>{video.playbackRate=0.88;video.classList.remove("is-changing");const attempt=video.play();if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{});});
- video.addEventListener("ended",next);
- video.addEventListener("error",()=>{if(switching)return;failed.add(current);if(failed.size<clips.length){const nextIndex=clips.findIndex((_,i)=>!failed.has(i));if(nextIndex>=0){switching=true;video.classList.add("is-changing");window.setTimeout(()=>play(nextIndex),950);}}});
- play(0);
+  {src:"https://www.pexels.com/download/video/36225216/",place:"دهوك",page:"https://www.pexels.com/video/aerial-view-of-duhok-dam-in-kurdistan-36225216/",creator:"Haron Mziri · Pexels"},
+  {src:"https://www.pexels.com/download/video/33143969/",place:"أربيل",page:"https://www.pexels.com/video/aerial-view-of-erbil-cityscape-with-mountains-33143969/",creator:"Haron Mziri · Pexels"},
+  {src:"https://www.pexels.com/download/video/34406008/",place:"جبال دهوك",page:"https://www.pexels.com/video/stunning-aerial-drone-view-of-duhok-mountains-34406008/",creator:"Haron Mziri · Pexels"},
+  {src:"https://www.pexels.com/download/video/26953477/",place:"الأهوار الجنوبية",page:"https://www.pexels.com/video/iraqi-marshes-26953477/",creator:"Almuntadhar Faris · Pexels"}
+ ];
+ const second=document.createElement("video");second.className="journey-video journey-video-next";second.muted=true;second.autoplay=true;second.playsInline=true;second.preload="auto";second.setAttribute("aria-hidden","true");second.tabIndex=-1;shell.append(second);
+ const layers=[first,second];layers.forEach(v=>{v.muted=true;v.autoplay=true;v.playsInline=true;v.loop=false;v.removeAttribute("controls");v.classList.remove("is-changing");});
+ let active=0,index=0,timer=null,loading=false,attempts=0;
+ const duration=2450,fade=360;
+ function arm(){clearTimeout(timer);timer=setTimeout(advance,duration);}
+ function advance(){
+  if(loading)return;loading=true;const next=(index+1)%clips.length,back=1-active,old=layers[active],fresh=layers[back];
+  fresh.classList.remove("is-active");fresh.src=clips[next].src;fresh.load();
+  const ready=()=>{fresh.removeEventListener("loadeddata",ready);fresh.currentTime=0;fresh.playbackRate=1;const p=fresh.play();if(p&&p.catch)p.catch(()=>{});fresh.classList.add("is-active");old.classList.remove("is-active");active=back;index=next;loading=false;attempts=0;arm();};
+  const failed=()=>{fresh.removeEventListener("error",failed);fresh.removeEventListener("loadeddata",ready);loading=false;attempts++;if(attempts<clips.length){index=(index+1)%clips.length;advance();}};
+  fresh.addEventListener("loadeddata",ready,{once:true});fresh.addEventListener("error",failed,{once:true});
+ }
+ first.src=clips[0].src;first.load();
+ first.addEventListener("loadeddata",()=>{first.playbackRate=1;first.classList.add("is-active");const p=first.play();if(p&&p.catch)p.catch(()=>{});arm();},{once:true});
+ first.addEventListener("error",()=>{index=0;advance();},{once:true});
 })();
