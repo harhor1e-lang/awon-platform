@@ -7,7 +7,7 @@
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/main.css?v=20">
+<link rel="stylesheet" href="./assets/css/main.css?v=21">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -18,15 +18,15 @@
  <div class="journey-sticky">
   <div class="journey-heading"><span class="journey-kicker">العراق · من الشمال إلى الجنوب</span></div>
   <div class="journey-video-shell" id="journeyVideoShell">
-   <video id="iraqScenicVideo" class="journey-video is-active" autoplay muted playsinline preload="auto" aria-label="لقطات عراقية سريعة بين المحافظات"><source src="https://www.pexels.com/download/video/36225216/" type="video/mp4">المتصفح لا يدعم تشغيل الفيديو.</video>
+   <video id="iraqScenicVideo" class="journey-video is-active" muted playsinline preload="none" aria-label="لقطات عراقية سريعة بين المحافظات"><source src="https://www.pexels.com/download/video/36225216/" type="video/mp4">المتصفح لا يدعم تشغيل الفيديو.</video>
   </div>
  </div>
 </section>
 <section class="section map-section" id="mapSection"><div class="section-head"><div><span class="kicker">01 — IRAQ MAP</span><h2>خريطة العراق التفاعلية</h2><p>معالم حقيقية تحكي هوية كل محافظة — اضغط على الصورة أو اسمها.</p></div><div class="map-badge"><span class="live"></span> اختر محافظتك</div></div>
 <div class="map-layout"><div class="map-card"><div class="map-top"><span class="map-identity">نبض العراق <small>· خريطة حيّة</small></span><span>LIVE ATLAS</span></div><div class="map-wrap"><svg id="iraqMap" viewBox="0 0 520 620" role="group" aria-label="خريطة جغرافية تفاعلية لمحافظات العراق"><defs><filter id="glow"><feGaussianBlur stdDeviation="2.4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="provincePoints"></g></svg><div class="map-hint">حدود المحافظات: بيانات geoBoundaries · gbOpen · CC BY 4.0 — <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">المصدر والترخيص</a>. حلبجة تظهر كمركز لعدم توفر مضلع مستقل ضمن مجموعة الحدود الحالية.</div></div></div>
-<aside class="province-panel" id="provincePanel"><div class="panel-empty"><span class="mini-mark">ن</span><h3>العراق يبدأ من محافظتك</h3><p>اختار محافظة من الخريطة حتى تشوف نبضها، أخبارها، وروابط الجهات المحلية.</p><div class="province-mini-grid" id="provinceQuick"></div></div></aside></div></section>
+<aside class="province-panel" id="provincePanel" aria-live="polite" aria-label="تفاصيل المحافظة المختارة"><div class="panel-empty"><span class="mini-mark">ن</span><h3>العراق يبدأ من محافظتك</h3><p>اختار محافظة من الخريطة حتى تشوف نبضها، أخبارها، وروابط الجهات المحلية.</p><div class="province-mini-grid" id="provinceQuick"></div></div></aside></div></section>
 <section class="section news-section" id="newsSection"><div class="section-head"><div><span class="kicker">02 — LOCAL PULSE</span><h2>نبض الأخبار</h2><p>تابع المصادر العراقية، وحدد المحافظة حتى ترتّب المعلومة حسب منطقتك.</p></div><span class="section-number">02</span></div>
-<div class="news-controls"><label class="searchbox"><span>⌕</span><input id="newsSearch" type="search" placeholder="ابحث عن خبر أو مصدر…"></label><select id="newsProvince" aria-label="فلترة حسب المحافظة"><option value="all">كل العراق</option></select><div class="chips" id="newsChips"><button class="active" data-kind="all">الكل</button><button data-kind="official">رسمي</button><button data-kind="local">محلي</button><button data-kind="service">خدمات</button></div></div>
+<div class="news-controls"><label class="searchbox"><span>⌕</span><input id="newsSearch" type="search" placeholder="ابحث عن خبر أو مصدر…"></label><select id="newsProvince" aria-label="فلترة حسب المحافظة"><option value="all">كل العراق</option></select><div class="chips" id="newsChips"><button class="active" data-kind="all" aria-pressed="true">الكل</button><button data-kind="official" aria-pressed="false">رسمي</button><button data-kind="local" aria-pressed="false">محلي</button><button data-kind="service" aria-pressed="false">خدمات</button></div></div>
 <div class="news-grid" id="newsGrid"></div><div class="news-foot"><span>المحتوى الإخباري المباشر يحتاج مصادر/خدمة نشر موثوقة؛ هذه النسخة تعرض روابط المصادر ولا تنسب أخباراً غير متحققة.</span><a href="#sources">المصادر المعتمدة ↗</a></div></section>
 <section class="section sources-section" id="sources"><div class="section-head"><div><span class="kicker">03 — TRUSTED LINKS</span><h2>مصادر عراقية</h2><p>الوصول للمعلومة من الجهة أو المؤسسة نفسها.</p></div><span class="section-number">03</span></div><div class="source-grid" id="sourceGrid"></div></section>
 <footer><div class="footer-brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 25h8l5-13 9 25 6-16 4 4h8" /></svg></span><b>نبض العراق</b></div><p>منصة مستقلة تجمع خريطة المحافظات ومداخل المصادر العراقية.</p><small>نبض العراق ليس جهة حكومية.</small>
@@ -47,5 +47,5 @@
  </div>
 </details></footer>
 </main><div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="./assets/js/app.js?v=19" defer></script><script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+<script src="./assets/js/app.js?v=20" defer></script><script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>
