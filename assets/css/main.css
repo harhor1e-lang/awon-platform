@@ -775,3 +775,30 @@ body{background-color:#101820}
 .compare-result small{display:block;margin-top:10px;color:var(--muted,#b9c4c8);line-height:1.6}
 @keyframes compare-appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.province-compare{animation:none}}
+
+/* Future orbital identity: restrained holographic motion around the Iraqi map. */
+.hero-art.hero-map-mark{isolation:isolate;overflow:visible}
+.hero-map-mark .future-orbit{position:absolute;inset:-42%;z-index:-1;pointer-events:none;perspective:700px}
+.hero-map-mark .orbit-track{position:absolute;inset:14%;border:1px solid #78e8dc35;border-radius:50%;box-shadow:0 0 22px #61e5d012,inset 0 0 18px #61e5d00a}
+.hero-map-mark .orbit-track-a{transform:rotateX(68deg) rotateZ(-24deg);border-style:solid}
+.hero-map-mark .orbit-track-b{inset:24%;transform:rotateX(64deg) rotateZ(54deg);border-color:#e8c77745;border-style:dashed}
+.hero-map-mark .orbit-track-c{inset:34%;transform:rotateY(65deg) rotateZ(18deg);border-color:#78c5f43b}
+.hero-map-mark .orbit-node{position:absolute;width:5px;height:5px;border-radius:50%;background:#c7fff2;box-shadow:0 0 12px 3px #65e6d088}
+.hero-map-mark .orbit-node-a{top:20%;left:22%}
+.hero-map-mark .orbit-node-b{right:16%;top:49%;background:#f3d58b;box-shadow:0 0 12px 3px #e8c77788}
+.hero-map-mark .orbit-node-c{bottom:19%;right:30%;width:3px;height:3px}
+.hero-map-mark .orbit-caption{position:absolute;font:7px ui-monospace,monospace;letter-spacing:1.5px;color:#b5e6e6;text-shadow:0 0 10px #65e6d055;white-space:nowrap}
+.hero-map-mark .orbit-caption-top{top:8%;right:24%}
+.hero-map-mark .orbit-caption-bottom{bottom:7%;left:19%;color:#e8c777a8}
+.hero-map-mark img{position:relative;z-index:1;filter:drop-shadow(0 0 16px #65e6d022) drop-shadow(0 12px 18px #142b3b35)}
+@media(prefers-reduced-motion:no-preference){
+ .hero-map-mark .orbit-track-a{animation:futureOrbitA 24s linear infinite}
+ .hero-map-mark .orbit-track-b{animation:futureOrbitB 32s linear infinite reverse}
+ .hero-map-mark .orbit-node-a{animation:futureSignal 3.8s ease-in-out infinite}
+ .hero-map-mark .orbit-node-b{animation:futureSignal 5.2s ease-in-out infinite -1.6s}
+ @keyframes futureOrbitA{to{transform:rotateX(68deg) rotateZ(336deg)}}
+ @keyframes futureOrbitB{to{transform:rotateX(64deg) rotateZ(414deg)}}
+ @keyframes futureSignal{50%{opacity:.35;transform:scale(.65)}}
+}
+@media(max-width:760px){.hero-map-mark .future-orbit{inset:-30%}.hero-map-mark .orbit-caption{font-size:6px}}
+@media(prefers-reduced-motion:reduce){.hero-map-mark .orbit-track,.hero-map-mark .orbit-node{animation:none!important}}
