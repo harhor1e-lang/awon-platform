@@ -930,3 +930,8 @@ body[data-motion="calm"] *,body[data-motion="calm"] *:before,body[data-motion="c
 body[data-motion="calm"] .map-wrap:after,body[data-motion="calm"] .future-orbit,body[data-motion="calm"] .intro-screen{animation:none!important}
 @media(max-width:640px){.experience-settings-trigger{padding:10px 12px;border-radius:14px}.experience-settings-trigger>span:last-child{font-size:10px}.experience-settings-panel{width:min(310px,calc(100vw - 28px));padding:16px}}
 @media(prefers-reduced-motion:reduce){.experience-settings-trigger{transition:none}}
+
+/* Apply the saved night palette before the body preference script runs, preventing a bright flash. */
+:root[data-theme="dark"]{color-scheme:dark;--bg:#071522;--panel:#0c2031;--panel2:#142c40;--line:#b6d1e32a;--text:#edf6fb;--muted:#a1b8ca;--teal:#65e6d0;--gold:#e8c777;--blue:#78c5f4}
+:root[data-theme="dark"] body{background:linear-gradient(145deg,#06111c,#0a1d2c 55%,#071522);color:var(--text)}
+:root[data-theme="dark"] .topbar{background:#07131fe8;border-color:#d5e8ef20}
