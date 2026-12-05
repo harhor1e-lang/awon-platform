@@ -881,3 +881,6 @@ body{background-color:#101820}
 .developer-links .dev-social.tiktok:hover{box-shadow:0 7px 0 #000,0 16px 26px #0005!important}
 .developer-links .dev-social.telegram:hover{box-shadow:0 7px 0 #147eaf,0 16px 26px #229ed946!important}
 .developer-links .dev-social.whatsapp:hover{box-shadow:0 7px 0 #08783b,0 16px 26px #25d36646!important}
+
+/* Remove the detached metallic glare artifact from the developer contact row. Keep each social button's own branded glow intact. */
+.developer-links .dev-social::before{content:none!important;display:none!important;background:none!important;transform:none!important;animation:none!important}
