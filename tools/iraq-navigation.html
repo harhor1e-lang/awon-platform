@@ -71,5 +71,6 @@ $('navModeBtn').onclick=()=>{if(!dest){toast('اختار وجهتك أولاً')
 $('clearBtn').onclick=()=>{if(path)map.removeLayer(path);if(destPin)map.removeLayer(destPin);dest=null;destPin=null;$('routeInfo').hidden=true;$('routeEmpty').hidden=false;$('routeEmpty').textContent='حدد موقعك ووجهتك لحساب المسار';$('results').innerHTML='';clearSuggestions();$('placeSearch').value='';$('searchState').textContent='اكتب حتى تظهر الاقتراحات';navigating=false};
 })();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}));}</script>
 </body>
 </html>
