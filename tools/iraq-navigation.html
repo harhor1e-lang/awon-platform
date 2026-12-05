@@ -67,6 +67,7 @@ $('shareGpsBtn').onclick=()=>origin?shareText('موقعي على الخريطة\
 $('trafficBtn').onclick=()=>{const url=destination?'https://www.google.com/maps/dir/?api=1&destination='+destination.lat+','+destination.lon+'&travelmode=driving':'https://www.google.com/maps';window.open(url,'_blank','noopener');toast('فتحنا خدمة خرائط خارجية لمعلومات الطريق؛ قد تختلف حسب توفرها')};
 $('offlineBtn').onclick=()=>{toast('حُفظت المفضلة محلياً، وتُخزّن بلاطات المناطق التي تزورها تلقائياً');$('featureStatus').textContent='دون اتصال: أسماء وإحداثيات المفضلة متاحة، وقد تظهر أجزاء من الخريطة التي زرتها سابقاً. الخرائط الكاملة والبحث والمسارات تحتاج إنترنت.'};$('reportRoadBtn').onclick=()=>{const p=destination||origin;if(!p){toast('حدد موقعاً على الخريطة أولاً');return}const lat=p.lat,lon=p.lon;window.open('https://www.openstreetmap.org/note/new#map=17/'+lat+'/'+lon,'_blank','noopener');toast('فتحنا نموذج بلاغ خريطة مفتوح؛ أرسل البلاغ بنفسك بعد التحقق')};
 renderFavorites();
-\nif('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}));
+
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}));
 }
 </script></body></html>
