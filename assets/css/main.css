@@ -952,3 +952,5 @@ body[data-theme="dark"] .goal-card{background:linear-gradient(145deg,#142e41,#0b
 body[data-theme="dark"] .goal-card small{color:#a1b8ca}
 @media(max-width:850px){.goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.goal-grid{grid-template-columns:1fr}.goal-card{min-height:130px}}
 @media(prefers-reduced-motion:reduce){.goal-card{transition:none}.goal-card:hover{transform:none}}
+
+.nav-new-dot{display:inline-block;margin-inline-start:4px;color:#4bc5bb;font-size:8px;vertical-align:middle;filter:drop-shadow(0 0 4px #4bc5bb88)}
