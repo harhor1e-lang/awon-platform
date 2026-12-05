@@ -855,3 +855,6 @@ body{background-color:#101820}
 @media(prefers-reduced-motion:no-preference){.developer-portrait-orbit{animation:portraitOrbit 28s linear infinite}.portrait-scanline{animation:portraitScan 7s ease-in-out infinite alternate}@keyframes portraitOrbit{to{transform:rotate(338deg)}}@keyframes portraitScan{from{opacity:.2;transform:translateY(-18%)}to{opacity:.65;transform:translateY(18%)}}}
 @media(max-width:640px){.developer-card-future{grid-template-columns:minmax(0,1fr);gap:18px}.developer-portrait-stage{width:min(70%,240px);padding-bottom:22px}.developer-details{width:100%}.developer-portrait-frame{transform:none}}
 @media(prefers-reduced-motion:reduce){.developer-portrait-orbit,.portrait-scanline{animation:none!important}.developer-portrait-frame{transition:none!important;transform:none!important}}
+
+.developer-portrait-placeholder{position:absolute;inset:5px;display:grid;place-items:center;border-radius:19px;background:radial-gradient(circle at 50% 35%,#173b3c,#07151e 70%);color:#7af5dc;font:700 clamp(38px,7vw,68px) ui-monospace,monospace;letter-spacing:-.08em;text-shadow:0 0 28px #65e6d066}
+.developer-portrait[hidden]{display:none}
