@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#07151c"><meta name="description" content="خريطة نبض العراق التفاعلية، بتصميم داكن قابل للتغيير وتحديد GPS والبحث عن الوجهات.">
 <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon.svg">
 <title>خريطة نبض العراق | الملاحة</title>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.20.0/dist/maplibre-gl.css">\n
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.css">\n
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#07151c;--panel:#10232c;--line:#25424b;--text:#edf8f6;--muted:#9bb3b8;--mint:#66e4c2}
@@ -25,7 +25,7 @@
 <section class="panel map-panel" aria-label="خريطة نبض العراق التفاعلية"><div class="map-head"><div class="map-chip">نبض <span>●</span> العراق</div><div class="map-chip" id="mapStatus">جارٍ تحميل الخريطة…</div></div><div id="map"></div></section></main>
 <p class="mapfooter">بيانات الخريطة © OpenStreetMap contributors · صور الأقمار الصناعية © Esri, Maxar, Earthstar Geographics and other imagery providers.</p></div><div class="toast" id="toast" role="status"></div>
 <script type="module">
-import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.20.0/dist/maplibre-gl.mjs';
+import * as maplibregl from 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.mjs';
 
 const $=id=>document.getElementById(id);let map,origin=null,destination=null,destMarker=null,originMarker=null,routeLayer=false,watchId=null,follow=false,chosen=null,routeGeo=null;
 const styles={dark:'https://tiles.openfreemap.org/styles/dark',summer:'https://tiles.openfreemap.org/styles/liberty',light:'https://tiles.openfreemap.org/styles/positron',street:'https://tiles.openfreemap.org/styles/bright'};
