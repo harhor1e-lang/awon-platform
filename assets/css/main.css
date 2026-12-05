@@ -869,3 +869,15 @@ body{background-color:#101820}
 .developer-portrait-placeholder{display:none!important}
 .developer-portrait{position:relative;z-index:1;display:block!important;visibility:visible!important;opacity:1!important;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:19px}
 .developer-portrait-frame{background:#06171b;padding:5px}
+
+/* Restore recognizable platform colors on developer social contact buttons. */
+.developer-links .dev-social.facebook{--social-brand:linear-gradient(135deg,#1877f2 0%,#0866ff 100%);--social-depth:#0b56c7;background:var(--social-brand)!important;color:#fff!important;border-color:#78aefc!important;box-shadow:0 4px 0 var(--social-depth),0 10px 18px #1877f238,inset 0 1px #ffffff55!important}
+.developer-links .dev-social.tiktok{--social-brand:linear-gradient(135deg,#272730 0%,#050507 100%);--social-depth:#000;background:var(--social-brand)!important;color:#fff!important;border-color:#45454f!important;box-shadow:0 4px 0 var(--social-depth),0 10px 18px #0004,inset 0 1px #ffffff35!important}
+.developer-links .dev-social.telegram{--social-brand:linear-gradient(135deg,#43c4f4 0%,#168ac8 100%);--social-depth:#147eaf;background:var(--social-brand)!important;color:#fff!important;border-color:#91def8!important;box-shadow:0 4px 0 var(--social-depth),0 10px 18px #229ed936,inset 0 1px #ffffff60!important}
+.developer-links .dev-social.whatsapp{--social-brand:linear-gradient(135deg,#35d96f 0%,#128c48 100%);--social-depth:#08783b;background:var(--social-brand)!important;color:#fff!important;border-color:#8ce7aa!important;box-shadow:0 4px 0 var(--social-depth),0 10px 18px #25d36638,inset 0 1px #ffffff60!important}
+.developer-links .dev-social.facebook .social-icon,.developer-links .dev-social.tiktok .social-icon,.developer-links .dev-social.telegram .social-icon,.developer-links .dev-social.whatsapp .social-icon{background:#ffffff26!important;color:#fff!important;box-shadow:inset 0 1px #ffffff65,0 3px 8px #0002!important}
+.developer-links .dev-social.facebook .social-icon svg,.developer-links .dev-social.tiktok .social-icon svg,.developer-links .dev-social.telegram .social-icon svg,.developer-links .dev-social.whatsapp .social-icon svg{fill:#fff!important}
+.developer-links .dev-social.facebook:hover{box-shadow:0 7px 0 #0b56c7,0 16px 26px #1877f246!important}
+.developer-links .dev-social.tiktok:hover{box-shadow:0 7px 0 #000,0 16px 26px #0005!important}
+.developer-links .dev-social.telegram:hover{box-shadow:0 7px 0 #147eaf,0 16px 26px #229ed946!important}
+.developer-links .dev-social.whatsapp:hover{box-shadow:0 7px 0 #08783b,0 16px 26px #25d36646!important}
