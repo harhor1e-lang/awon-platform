@@ -810,3 +810,18 @@ body{background-color:#101820}
 @media(prefers-reduced-motion:no-preference){.hero-map-mark .future-orbit:after{animation:horizonSweep 9s ease-in-out infinite alternate}@keyframes horizonSweep{from{transform:rotate(-22deg) translateY(-22px);opacity:.25}to{transform:rotate(-22deg) translateY(22px);opacity:.8}}}
 @media(max-width:760px){.hero-map-mark .future-orbit:before{background-size:100% 100%,22px 22px;opacity:.38}.hero-map-mark .future-orbit:after{opacity:.45}}
 @media(prefers-reduced-motion:reduce){.hero-map-mark .future-orbit:after{animation:none}}
+
+
+/* Futuristic section framing: restrained signal lights and a soft depth field. */
+.section{position:relative;isolation:isolate}
+.section:before{content:"";position:absolute;inset:0 0 auto;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent 4%,#65e6d018 22%,#65e6d04d 50%,#e8c77724 76%,transparent 96%);opacity:.75}
+.section-head{position:relative;z-index:1}
+.section-head .kicker{display:inline-flex;align-items:center;gap:10px}
+.section-head .kicker:before{content:"";width:18px;height:1px;background:linear-gradient(90deg,var(--teal),transparent);box-shadow:0 0 9px #65e6d055}
+.section-number{font:10px ui-monospace,monospace;letter-spacing:2px;color:#b6d5df;border:1px solid #65e6d025;border-radius:100px;padding:9px 12px;background:linear-gradient(135deg,#65e6d00a,#e8c77708);box-shadow:inset 0 0 14px #65e6d008}
+.map-card,.province-panel{position:relative}
+.map-card:before,.province-panel:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,#65e6d00a,transparent 24% 72%,#e8c77708);opacity:.8}
+.map-top{position:relative}
+@media(prefers-reduced-motion:no-preference){.section-head .kicker:before{animation:sectionSignal 4.8s ease-in-out infinite alternate}@keyframes sectionSignal{from{opacity:.45;transform:scaleX(.65);transform-origin:right}to{opacity:1;transform:scaleX(1);transform-origin:right}}}
+@media(max-width:760px){.section-number{padding:7px 9px;font-size:9px}.section:before{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.section-head .kicker:before{animation:none}}
