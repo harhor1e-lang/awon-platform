@@ -802,3 +802,11 @@ body{background-color:#101820}
 }
 @media(max-width:760px){.hero-map-mark .future-orbit{inset:-30%}.hero-map-mark .orbit-caption{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.hero-map-mark .orbit-track,.hero-map-mark .orbit-node{animation:none!important}}
+
+
+/* A quiet holographic horizon: depth comes from light and geometry, not heavy scripts. */
+.hero-map-mark .future-orbit:before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 50% 50%,transparent 0 34%,#65e6d00b 35%,transparent 58%),radial-gradient(circle,#b9f4ed35 .65px,transparent .9px);background-size:100% 100%,18px 18px;mask-image:radial-gradient(ellipse,black 12%,transparent 68%);opacity:.55;transform:rotate(-18deg)}
+.hero-map-mark .future-orbit:after{content:"";position:absolute;left:12%;right:12%;top:50%;height:1px;background:linear-gradient(90deg,transparent,#65e6d000 12%,#65e6d04d 48%,#e8c77770 52%,transparent);filter:drop-shadow(0 0 5px #65e6d055);transform:rotate(-22deg);transform-origin:center;opacity:.7}
+@media(prefers-reduced-motion:no-preference){.hero-map-mark .future-orbit:after{animation:horizonSweep 9s ease-in-out infinite alternate}@keyframes horizonSweep{from{transform:rotate(-22deg) translateY(-22px);opacity:.25}to{transform:rotate(-22deg) translateY(22px);opacity:.8}}}
+@media(max-width:760px){.hero-map-mark .future-orbit:before{background-size:100% 100%,22px 22px;opacity:.38}.hero-map-mark .future-orbit:after{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.hero-map-mark .future-orbit:after{animation:none}}
