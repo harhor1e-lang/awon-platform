@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08131b">
+<meta name="description" content="خريطة العراق — بحث عن الأماكن وتجربة ملاحة تجريبية داخل نبض العراق.">
+<title>خريطة العراق | نبض العراق</title>
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{color-scheme:dark;--bg:#08131b;--panel:#10232c;--line:#24414b;--text:#edf6f5;--muted:#9bb2b7;--mint:#65e0c0;--gold:#e8bd72;--danger:#ff9b8e}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:"Noto Kufi Arabic",Tahoma,Arial,sans-serif}body{min-height:100vh;background:radial-gradient(ellipse at 80% -10%,#16404a 0,transparent 45%),var(--bg)}
+button,input{font:inherit}a{color:inherit}.shell{max-width:1500px;margin:auto;padding:16px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand-mark{width:44px;height:44px;border:1px solid #47716f;border-radius:15px;display:grid;place-items:center;color:var(--mint);font-size:23px;background:linear-gradient(145deg,#193b43,#0b1b23)}.brand b{display:block;font-size:17px}.brand small{display:block;color:var(--muted);font-size:11px}.back{border:1px solid var(--line);border-radius:13px;padding:9px 14px;text-decoration:none;color:#dce9e7;font-size:13px}
+.hero{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:18px 0}.eyebrow{color:var(--mint);font-size:11px;letter-spacing:.08em}.hero h1{font-size:clamp(25px,4vw,42px);margin:6px 0 4px;line-height:1.4}.hero p{color:var(--muted);margin:0;font-size:13px;max-width:650px;line-height:1.9}.status{border:1px solid #35545a;background:#102a30;color:#b7e9db;border-radius:99px;padding:8px 12px;font-size:11px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(290px,370px) minmax(0,1fr);gap:14px;align-items:stretch}.panel{background:linear-gradient(155deg,rgba(20,44,53,.97),rgba(10,26,34,.97));border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 16px 45px #0003}.panel h2{font-size:15px;margin:0 0 12px}.search-row{display:flex;gap:8px}.search-row input{width:100%;min-width:0;background:#07171e;border:1px solid #31505a;border-radius:12px;padding:12px;color:var(--text);outline:none}.search-row input:focus{border-color:var(--mint)}.btn{border:1px solid #47716f;background:#173c40;color:#eafff8;border-radius:12px;padding:10px 13px;cursor:pointer;white-space:nowrap;font-size:12px}.btn.primary{background:linear-gradient(135deg,#1d8d79,#17645f);border-color:#3ab99e}.btn.subtle{background:#10252d;border-color:#2b4650}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hint{font-size:11px;color:var(--muted);line-height:1.8;margin:12px 0}.results{display:grid;gap:7px;margin-top:10px;max-height:220px;overflow:auto}.result{width:100%;text-align:right;background:#0b1c24;border:1px solid #27434c;color:var(--text);border-radius:12px;padding:10px;cursor:pointer}.result b{display:block;font-size:12px}.result small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.route-card{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.route-summary{display:flex;gap:8px;flex-wrap:wrap}.metric{background:#0b1c24;border:1px solid #27434c;border-radius:12px;padding:9px 12px;min-width:95px}.metric b{display:block;font-size:16px;color:var(--mint)}.metric small{font-size:10px;color:var(--muted)}.steps{padding-right:18px;color:#d8e5e3;font-size:11px;line-height:2;max-height:190px;overflow:auto}.map-panel{position:relative;min-height:620px;padding:0;overflow:hidden}.map-topline{position:absolute;z-index:500;top:12px;right:12px;left:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.map-chip{background:#091820eF;border:1px solid #35545a;border-radius:11px;padding:8px 11px;font-size:10px;box-shadow:0 5px 20px #0005}.map-chip span{color:var(--mint)}#map{height:100%;min-height:620px;background:#d7e2dc}.leaflet-container{font-family:Tahoma,Arial,sans-serif}.leaflet-control-attribution{font-size:9px!important}.map-disclaimer{font-size:10px;color:var(--muted);line-height:1.8;margin:12px 2px 0}.notice{font-size:11px;line-height:1.8;color:#e7d4a9;background:#2a2519;border:1px solid #64512d;padding:10px 12px;border-radius:12px;margin-top:12px}.toast{position:fixed;z-index:1000;bottom:18px;right:50%;transform:translateX(50%);background:#102c32;border:1px solid #47716f;color:#eafff8;padding:10px 16px;border-radius:12px;box-shadow:0 10px 30px #0008;font-size:12px;display:none;max-width:90vw}.toast.show{display:block}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.map-panel{grid-row:1;min-height:55vh}#map{min-height:55vh}.hero{align-items:start;flex-direction:column}.status{white-space:normal}}@media(max-width:480px){.shell{padding:11px}.panel{padding:13px}.map-panel{border-radius:16px}.top{align-items:flex-start}.back{font-size:11px;padding:8px 10px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="shell">
+<header class="top"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">⌖</span><span><b>نبض العراق</b><small>العراق أقرب… طريقك أوضح</small></span></a><a class="back" href="../">← العودة إلى نبض العراق</a></header>
+<section class="hero"><div><div class="eyebrow">IRAQ NAVIGATION · BETA</div><h1>خريطة العراق</h1><p>ابحث عن وجهتك، اعرض الطريق، واستكشف المدن والطرق على خريطة تفاعلية تغطي العراق.</p></div><div class="status">نسخة تجريبية · الملاحة تحتاج اتصال إنترنت</div></section>
+<main class="layout">
+<aside class="panel">
+<h2>وين تريد تروح؟</h2>
+<div class="search-row"><input id="placeSearch" type="search" placeholder="اسم المكان أو المنطقة…" autocomplete="off" aria-label="ابحث عن مكان"><button class="btn primary" id="searchBtn">بحث</button></div>
+<div class="actions"><button class="btn" id="locateBtn">◎ موقعي الحالي</button><button class="btn subtle" id="clearBtn">مسح المسار</button></div>
+<p class="hint" id="searchHint">اكتب اسم وجهتك بالعربي أو الإنكليزي، ثم اختر النتيجة حتى تظهر على الخريطة.</p>
+<div class="results" id="results" aria-live="polite"></div>
+<div class="route-card"><h2>تفاصيل الرحلة</h2><div id="routeEmpty" class="hint">حدد موقعك الحالي ووجهتك حتى نحسب المسار.</div><div id="routeInfo" hidden><div class="route-summary"><div class="metric"><b id="distance">—</b><small>المسافة</small></div><div class="metric"><b id="duration">—</b><small>الوقت التقريبي</small></div></div><ol class="steps" id="steps"></ol><div class="actions"><button class="btn primary" id="openExternal">فتح الاتجاهات</button></div></div></div>
+<div class="notice">تنبيه: هذه نسخة تأسيسية للملاحة. بيانات الطرق والأماكن قد تكون ناقصة أو غير محدثة، والوقت تقديري ولا يتضمن ازدحاماً مرورياً مباشراً. اتبع إشارات الطريق وتعليمات الجهات المختصة دائماً.</div>
+</aside>
+<section class="panel map-panel" aria-label="الخريطة التفاعلية"><div class="map-topline"><div class="map-chip">العراق <span>●</span> خريطة الطرق</div><div class="map-chip" id="gpsStatus">الموقع غير محدد</div></div><div id="map" role="application" aria-label="خريطة تفاعلية للعراق"></div></section>
+</main>
+<p class="map-disclaimer">الخريطة © OpenStreetMap contributors · البحث الجغرافي عبر Nominatim · حساب المسار عبر OSRM. قد تختلف التغطية ودقة أسماء الأماكن بين المناطق.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const map = L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView([33.1,43.8],6);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
+let current=null,destination=null,currentMarker=null,destinationMarker=null,routeLayer=null,selected=null;
+const toast = message => {const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),3200)};
+const setStatus = message => $('gpsStatus').textContent=message;
+const esc = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const labelFor = item => item.display_name || item.name || 'مكان غير مسمى';
+function setMarker(kind,latlng,title){
+ if(kind==='origin'){current=latlng;if(currentMarker)map.removeLayer(currentMarker);currentMarker=L.marker(latlng).addTo(map).bindPopup('موقع الانطلاق: '+esc(title||'موقعي الحالي'));setStatus('تم تحديد موقع الانطلاق')}
+ else{destination=latlng;if(destinationMarker)map.removeLayer(destinationMarker);destinationMarker=L.marker(latlng).addTo(map).bindPopup('الوجهة: '+esc(title));}
+}
+async function searchPlaces(){
+ const q=$('placeSearch').value.trim();if(q.length<2){toast('اكتب اسم مكان أو منطقة أولاً');return}
+ $('searchHint').textContent='جاري البحث عن الأماكن…';$('results').innerHTML='';
+ try{
+  const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=7&countrycodes=iq&q='+encodeURIComponent(q);
+  const response=await fetch(url,{headers:{'Accept-Language':'ar,en'}});
+  if(!response.ok)throw new Error('search');
+  const data=await response.json();
+  if(!data.length){$('searchHint').textContent='ما لقينا نتيجة مطابقة. جرّب اسم منطقة أو معلماً أقرب.';return}
+  $('searchHint').textContent='اختر المكان الصحيح من النتائج:';
+  $('results').innerHTML=data.map((item,index)=>'<button class="result" data-result="'+index+'"><b>'+esc(item.name||labelFor(item).split(',')[0])+'</b><small>'+esc(item.display_name)+'</small></button>').join('');
+  $('results').querySelectorAll('[data-result]').forEach(button=>button.addEventListener('click',()=>{
+   const item=data[Number(button.dataset.result)],point=L.latLng(Number(item.lat),Number(item.lon));
+   setMarker('destination',point,labelFor(item));selected={lat:Number(item.lat),lon:Number(item.lon),name:item.name||labelFor(item)};
+   map.setView(point,16);destinationMarker.openPopup();$('searchHint').textContent='تم اختيار الوجهة. حدد موقعك الحالي ثم احسب الطريق.';$('results').innerHTML='';
+   if(current)calculateRoute();
+  }));
+ }catch(error){$('searchHint').textContent='تعذر إكمال البحث حالياً. تحقق من الاتصال وحاول لاحقاً.'}
+}
+function locate(){
+ if(!navigator.geolocation){toast('المتصفح لا يدعم تحديد الموقع');return}
+ $('locateBtn').disabled=true;setStatus('جاري تحديد الموقع…');
+ navigator.geolocation.getCurrentPosition(position=>{
+  const point=L.latLng(position.coords.latitude,position.coords.longitude);
+  setMarker('origin',point,'موقعي الحالي');map.setView(point,16);currentMarker.openPopup();$('locateBtn').disabled=false;
+  if(destination)calculateRoute();else toast('تم تحديد موقعك. ابحث عن وجهتك.');
+ },error=>{$('locateBtn').disabled=false;setStatus('الموقع غير متاح');toast(error.code===1?'لازم تسمح للموقع من إعدادات المتصفح.':'تعذر تحديد الموقع. جرّب مرة ثانية.')},{enableHighAccuracy:true,timeout:12000,maximumAge:15000});
+}
+const formatDistance = metres => metres>=1000?(metres/1000).toFixed(1)+' كم':Math.round(metres)+' م';
+const formatDuration = seconds => {const minutes=Math.round(seconds/60);return minutes>=60?Math.floor(minutes/60)+' س '+(minutes%60)+' د':minutes+' د'};
+function directionText(step){
+ const type=step.maneuver?.type,modifier=step.maneuver?.modifier;
+ const names={depart:'ابدأ السير',arrive:'وصلت إلى وجهتك',turn:'انعطف',continue:'واصل السير',merge:'اندماج مع الطريق',roundabout:'ادخل الدوار',fork:'اتبع تفرع الطريق',end_of_road:'عند نهاية الطريق انعطف'};
+ const turns={left:'يساراً',right:'يميناً',slight_left:'يساراً قليلاً',slight_right:'يميناً قليلاً',sharp_left:'يساراً حاداً',sharp_right:'يميناً حاداً',uturn:'استدر'};
+ return (names[type]||'واصل السير')+(turns[modifier]?' '+turns[modifier]:'')+(step.name?' باتجاه '+step.name:'');
+}
+async function calculateRoute(){
+ if(!current||!destination){toast('حدد موقع الانطلاق والوجهة أولاً');return}
+ $('routeEmpty').textContent='جاري حساب المسار…';$('routeEmpty').hidden=false;$('routeInfo').hidden=true;
+ try{
+  const coords=current.lng+','+current.lat+';'+destination.lng+','+destination.lat;
+  const url='https://router.project-osrm.org/route/v1/driving/'+coords+'?overview=full&geometries=geojson&steps=true&alternatives=true';
+  const response=await fetch(url);if(!response.ok)throw new Error('route');
+  const data=await response.json();if(data.code!=='Ok'||!data.routes?.length)throw new Error('no-route');
+  const route=data.routes[0];if(routeLayer)map.removeLayer(routeLayer);
+  routeLayer=L.geoJSON(route.geometry,{style:{color:'#087e70',weight:6,opacity:.9}}).addTo(map);
+  map.fitBounds(routeLayer.getBounds(),{padding:[45,45]});
+  $('distance').textContent=formatDistance(route.distance);$('duration').textContent=formatDuration(route.duration);
+  const allSteps=route.legs.flatMap(leg=>leg.steps).filter(step=>step.distance>5);
+  $('steps').innerHTML=allSteps.slice(0,35).map(step=>'<li>'+esc(directionText(step))+' — '+formatDistance(step.distance)+'</li>').join('')||'<li>اتبع المسار الظاهر على الخريطة.</li>';
+  $('routeEmpty').hidden=true;$('routeInfo').hidden=false;$('openExternal').onclick=()=>window.open('https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route='+current.lat+'%2C'+current.lng+'%3B'+destination.lat+'%2C'+destination.lng,'_blank','noopener');
+ }catch(error){$('routeEmpty').textContent=error.message==='no-route'?'ما متوفر مسار قيادة بين النقطتين ضمن بيانات الطرق الحالية.':'تعذر حساب الطريق حالياً. حاول مرة ثانية بعد قليل.';toast('تعذر حساب المسار')}
+}
+function clearRoute(){
+ if(routeLayer)map.removeLayer(routeLayer);if(destinationMarker)map.removeLayer(destinationMarker);
+ destination=null;destinationMarker=null;selected=null;$('routeInfo').hidden=true;$('routeEmpty').hidden=false;$('routeEmpty').textContent='حدد موقعك الحالي ووجهتك حتى نحسب المسار.';$('results').innerHTML='';$('searchHint').textContent='اكتب اسم وجهتك بالعربي أو الإنكليزي، ثم اختر النتيجة حتى تظهر على الخريطة.';
+}
+$('searchBtn').addEventListener('click',searchPlaces);$('placeSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchPlaces()});
+$('locateBtn').addEventListener('click',locate);$('clearBtn').addEventListener('click',clearRoute);
+map.on('click',event=>{setMarker('destination',event.latlng,'نقطة مختارة على الخريطة');selected={lat:event.latlng.lat,lon:event.latlng.lng,name:'نقطة على الخريطة'};if(current)calculateRoute();else toast('تم اختيار الوجهة. حدد موقعك الحالي لحساب الطريق.')});
+})();
+</script>
+</body>
+</html>
