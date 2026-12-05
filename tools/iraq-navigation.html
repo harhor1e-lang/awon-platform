@@ -4,7 +4,8 @@
 <meta name="theme-color" content="#07151c"><meta name="description" content="خريطة نبض العراق التفاعلية، بتصميم داكن قابل للتغيير وتحديد GPS والبحث عن الوجهات.">
 <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon.svg">
 <title>خريطة نبض العراق | الملاحة</title>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.16.0/dist/maplibre-gl.css">\n
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.16.0/dist/maplibre-gl.css">
+
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#07151c;--panel:#10232c;--line:#25424b;--text:#edf8f6;--muted:#9bb3b8;--mint:#66e4c2}
@@ -52,6 +53,7 @@ function setView3d(on){view3d=on;map.easeTo({pitch:on?58:0,bearing:on?-18:0,dura
 map.on('click',e=>{destination={lat:e.lngLat.lat,lon:e.lngLat.lng,name:'وجهة من الخريطة'};chosen=[e.lngLat.lng,e.lngLat.lat];placeMarker('end',chosen,'الوجهة المحددة');$('routeBtn').disabled=!origin;toast('تم اختيار الوجهة من الخريطة')});
 document.querySelectorAll('[data-style]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-style]').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const st=styles[btn.dataset.style];map.setStyle(st);map.once('style.load',()=>{addRouteLayer();installSatellite();install3DBuildings();setSatellite(satelliteOn);setView3d(view3d);if(destination)placeMarker('end',[destination.lon,destination.lat],destination.name);if(origin)placeMarker('start',[origin.lon,origin.lat],'موقع انطلاقك')});setStatus('تبديل ألوان الخريطة…')});
 $('satelliteBtn').onclick=()=>setSatellite(!satelliteOn);$('view2dBtn').onclick=()=>setView3d(false);$('view3dBtn').onclick=()=>setView3d(true);$('searchBtn').onclick=search;$('search').onkeydown=e=>{if(e.key==='Enter')search()};$('gpsBtn').onclick=locate;$('routeBtn').onclick=route;$('followBtn').onclick=toggleFollow;$('clearBtn').onclick=clearRoute;
-document.querySelectorAll('[data-poi]').forEach(btn=>btn.addEventListener('click',()=>{$('search').value=btn.dataset.poi+' في العراق';search()}));\nif('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}));
+document.querySelectorAll('[data-poi]').forEach(btn=>btn.addEventListener('click',()=>{$('search').value=btn.dataset.poi+' في العراق';search()}));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}));
 }
 </script></body></html>
