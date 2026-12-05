@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8');
-for(const file of ['index.html','assets/css/main.css','assets/js/app.js','assets/js/preferences.js','tools/my-space.html','manifest.webmanifest','sw.js','icon.svg','data/iraq-adm1.geojson','tools/iraq-navigation.html'])assert.ok(existsSync(new URL(file,root)),'Missing '+file);
+for(const file of ['index.html','assets/css/main.css','assets/js/app.js','assets/js/preferences.js','tools/my-space.html','tools/whats-new.html','manifest.webmanifest','sw.js','icon.svg','data/iraq-adm1.geojson','tools/iraq-navigation.html'])assert.ok(existsSync(new URL(file,root)),'Missing '+file);
 const html=read('index.html'),js=read('assets/js/app.js'),css=read('assets/css/main.css'),geo=JSON.parse(read('data/iraq-adm1.geojson')),sw=read('sw.js');
 assert.match(html,/نبض العراق/);assert.match(html,/iraqMap/);assert.match(html,/newsGrid/);assert.match(html,/CC BY 4\.0/);
 const names=['نينوى','دهوك','أربيل','السليمانية','حلبجة','كركوك','الأنبار','صلاح الدين','ديالى','بغداد','بابل','كربلاء','النجف','القادسية','المثنى','ذي قار','ميسان','واسط','البصرة'];
