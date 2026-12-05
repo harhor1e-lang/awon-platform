@@ -825,3 +825,11 @@ body{background-color:#101820}
 @media(prefers-reduced-motion:no-preference){.section-head .kicker:before{animation:sectionSignal 4.8s ease-in-out infinite alternate}@keyframes sectionSignal{from{opacity:.45;transform:scaleX(.65);transform-origin:right}to{opacity:1;transform:scaleX(1);transform-origin:right}}}
 @media(max-width:760px){.section-number{padding:7px 9px;font-size:9px}.section:before{opacity:.5}}
 @media(prefers-reduced-motion:reduce){.section-head .kicker:before{animation:none}}
+
+
+/* Tactile micro-interactions: clear feedback on tap, focus and hover without heavy effects. */
+.button,.detail-actions a,.detail-actions button,.chips button,.mini-province,.news-card,.source-card,.hotline-card{transition:transform .22s cubic-bezier(.2,.75,.25,1),border-color .22s ease,box-shadow .22s ease,filter .22s ease}
+.button:active,.detail-actions a:active,.detail-actions button:active,.chips button:active,.mini-province:active{transform:translateY(1px) scale(.985);filter:brightness(1.12)}
+.button:focus-visible,.detail-actions a:focus-visible,.detail-actions button:focus-visible,.chips button:focus-visible,.mini-province:focus-visible,.news-card:focus-within,.source-card:focus-within{outline:2px solid #83f1dc;outline-offset:3px;box-shadow:0 0 0 5px #65e6d015,0 0 22px #65e6d01b}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.button:hover,.detail-actions a:hover,.detail-actions button:hover,.chips button:hover,.mini-province:hover{transform:translateY(-2px)}.news-card:hover,.source-card:hover,.hotline-card:hover{filter:saturate(1.06)}}
+@media(prefers-reduced-motion:reduce){.button,.detail-actions a,.detail-actions button,.chips button,.mini-province,.news-card,.source-card,.hotline-card{transition:none!important}.button:active,.detail-actions a:active,.detail-actions button:active,.chips button:active,.mini-province:active{transform:none}}
