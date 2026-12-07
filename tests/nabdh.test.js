@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
+import {GUIDE_ROUTES,normalizeArabic,rankGuides} from '../assets/js/ask-nabdh.js';
 const root=new URL('../',import.meta.url),html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),app=readFileSync(new URL('../assets/js/app.js',import.meta.url),'utf8'),css=readFileSync(new URL('../assets/css/main.css',import.meta.url),'utf8'),sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8'),geo=JSON.parse(readFileSync(new URL('../data/iraq-adm1.geojson',import.meta.url),'utf8'));
 test('Boundary attribution is visible and links to geoBoundaries',()=>{assert.match(html,/geoBoundaries/);assert.match(html,/CC BY 4\.0/);assert.match(html,/geoboundaries\.org/)});
 test('Homepage has map, news and sources',()=>{for(const id of ['mapSection','newsSection','sources','provincePoints','newsGrid'])assert.ok(html.includes(id))});
@@ -126,4 +127,56 @@ test('Iraqi alerts center is included in PWA shortcuts, offline shell and offlin
  assert.ok(manifest.shortcuts.some(item=>item.url==='./tools/iraq-alerts.html'));
  assert.match(sw,/tools\/iraq-alerts\.html/);
  assert.match(sw,/nabdh-shell-v73/);
+});
+
+
+test('Ask Nabdh normalizes Arabic diacritics and letter variants before matching',()=>{
+ assert.equal(normalizeArabic('إِمْطارٌ، الأَنْواء'), 'امطار الانواء');
+ assert.equal(normalizeArabic('مُسْتَشْفَى'), 'مستشفي');
+});
+
+test('Ask Nabdh maps common Iraqi questions to the most relevant official guidance',()=>{
+ assert.equal(rankGuides('شلون أنجز معاملة حكومية عبر بوابة أور؟')[0]?.id,'transactions');
+ assert.equal(rankGuides('أريد أعرف الطقس وأمطار بغداد')[0]?.id,'weather');
+ assert.equal(rankGuides('أريد رقم الطوارئ 911')[0]?.id,'emergency');
+ assert.equal(rankGuides('أريد جامعة وقبول جامعي')[0]?.id,'education');
+});
+
+test('Ask Nabdh does not invent a route for unrelated or empty questions',()=>{
+ assert.deepEqual(rankGuides(''),[]);
+ assert.deepEqual(rankGuides('xyz qwerty'),[]);
+});
+
+test('Every Ask Nabdh route includes a next step and at least one named source or platform tool',()=>{
+ assert.ok(GUIDE_ROUTES.length>=8);
+ for(const route of GUIDE_ROUTES){
+  assert.ok(route.id&&route.title&&route.description,route.id);
+  assert.ok(Array.isArray(route.steps)&&route.steps.length>0,route.id);
+  assert.ok((route.sources?.length||0)+(route.tools?.length||0)>0,route.id);
+  for(const source of route.sources||[])assert.match(source.url,/^https:\\/\\//,route.id);
+ }
+});
+
+test('Ask Nabdh page is linked, honest about its local routing, and does not transmit or store questions',()=>{
+ const pagePath=new URL('../tools/ask-nabdh.html',import.meta.url);
+ assert.ok(existsSync(pagePath),'Ask Nabdh page should exist');
+ const page=readFileSync(pagePath,'utf8');
+ assert.ok(html.includes('./tools/ask-nabdh.html'));
+ assert.match(page,/اسأل نبض/);
+ assert.match(page,/مساعد توجيهي محلي/);
+ assert.match(page,/لا يتصل حالياً بنموذج ذكاء اصطناعي/);
+ assert.match(page,/سؤالك لا يُرسل إلى خادم ولا يُحفظ/);
+ assert.match(page,/id="askForm"/);
+ assert.match(page,/id="questionInput"/);
+ assert.match(page,/id="answerResults"/);
+ assert.doesNotMatch(page,/fetch\\s*\\(|localStorage|sessionStorage|indexedDB|sendBeacon/);
+});
+
+test('Ask Nabdh is included in manifest shortcuts, offline shell, and offline navigation fallback',()=>{
+ const manifest=JSON.parse(readFileSync(new URL('../manifest.webmanifest',import.meta.url),'utf8'));
+ const page=readFileSync(new URL('../tools/ask-nabdh.html',import.meta.url),'utf8');
+ assert.ok(manifest.shortcuts.some(item=>item.url==='./tools/ask-nabdh.html'));
+ assert.match(page,/assets\\/js\\/ask-nabdh\\.js/);
+ assert.match(sw,/tools\\/ask-nabdh\\.html/);
+ assert.match(sw,/nabdh-shell-v74/);
 });
