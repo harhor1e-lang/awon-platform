@@ -89,6 +89,9 @@ function initHotlines(root = document) {
   const count = root.querySelector("#hotlineResultCount");
   if (!panel || !close || !main || !grid || !search || !filters) return;
 
+  // Keep the overlay outside transformed page sections and the homepage scroll layout.
+  if (panel.parentElement !== document.body) document.body.append(panel);
+
   const focusable = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
   const icons = { emergency: "✚", security: "⬡", services: "⌂", banks: "▤", telecom: "⌁" };
   let opened = false;
@@ -138,6 +141,7 @@ function initHotlines(root = document) {
   function restoreScreen() {
     opened = false;
     panel.classList.remove("is-open");
+    panel.hidden = true;
     panel.setAttribute("aria-hidden", "true");
     document.body.classList.remove("hotlines-screen-open");
     setBackgroundInert(false);
@@ -148,6 +152,7 @@ function initHotlines(root = document) {
     if (opened) return;
     opened = true;
     previousFocus = document.activeElement;
+    panel.hidden = false;
     panel.classList.add("is-open");
     panel.setAttribute("aria-hidden", "false");
     document.body.classList.add("hotlines-screen-open");
@@ -174,6 +179,10 @@ function initHotlines(root = document) {
       history.back();
     } else {
       historyEntry = false;
+      if (location.hash === "#hotlinesSection") {
+        history.replaceState(history.state, "", location.pathname + location.search);
+        window.scrollTo(0, 0);
+      }
     }
   }
 
@@ -355,6 +364,7 @@ function initHotlines(root = document) {
     }
   });
 
+  panel.hidden = true;
   panel.setAttribute("aria-hidden", "true");
   if (location.hash === "#hotlinesSection") openScreen(true);
 }

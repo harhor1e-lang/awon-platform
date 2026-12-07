@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "syntax": "node --check assets/js/app.js && node --check assets/js/ask-nabdh.js && node --check assets/js/iraq-market.js",
+    "syntax": "node --check assets/js/app.js && node --check assets/js/hotlines.js && node --check assets/js/ask-nabdh.js && node --check assets/js/iraq-market.js",
     "test": "node --test",
     "check": "node scripts/validate.mjs",
     "verify": "npm run syntax && npm test && npm run check"
