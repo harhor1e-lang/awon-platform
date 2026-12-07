@@ -169,14 +169,14 @@ test('Ask Nabdh page is linked, honest about its local routing, and does not tra
  assert.match(page,/id="askForm"/);
  assert.match(page,/id="questionInput"/);
  assert.match(page,/id="answerResults"/);
- assert.doesNotMatch(page,/fetch\\s*\\(|localStorage|sessionStorage|indexedDB|sendBeacon/);
+  for(const token of ['fetch(', 'localStorage', 'sessionStorage', 'indexedDB', 'sendBeacon'])assert.ok(!page.includes(token),'Unexpected data transmission or persistence: '+token);
 });
 
 test('Ask Nabdh is included in manifest shortcuts, offline shell, and offline navigation fallback',()=>{
  const manifest=JSON.parse(readFileSync(new URL('../manifest.webmanifest',import.meta.url),'utf8'));
  const page=readFileSync(new URL('../tools/ask-nabdh.html',import.meta.url),'utf8');
  assert.ok(manifest.shortcuts.some(item=>item.url==='./tools/ask-nabdh.html'));
- assert.match(page,/assets\\/js\\/ask-nabdh\\.js/);
- assert.match(sw,/tools\\/ask-nabdh\\.html/);
+  assert.ok(page.includes('assets/js/ask-nabdh.js'));
+  assert.ok(sw.includes('tools/ask-nabdh.html'));
  assert.match(sw,/nabdh-shell-v74/);
 });
