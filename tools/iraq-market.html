@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="دليل سوق العراق المحلي: منصات ومتاجر وخدمات عراقية مصنفة حسب المجال والمحافظة.">
+<title>سوق العراق المحلي | نبض العراق</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../assets/css/main.css?v=61">
+<link rel="stylesheet" href="../assets/css/visitor-controls.css?v=1">
+<style>
+.market-wrap{max-width:1120px;margin:auto;padding:28px 18px 86px}
+.market-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.market-top a{color:var(--teal,#168ba0);font-size:12px;text-decoration:none}
+.market-kicker{display:inline-flex;align-items:center;gap:8px;color:#168b85;font-size:10px;font-weight:900;letter-spacing:1px}
+.market-kicker:before{content:"";width:18px;height:2px;border-radius:4px;background:#28a995}
+.market-hero{position:relative;overflow:hidden;margin:28px 0 18px;padding:clamp(24px,5vw,48px);border:1px solid #b9d4df55;border-radius:30px;background:radial-gradient(ellipse at 10% 0%,#35b8aa20,transparent 42%),radial-gradient(ellipse at 90% 100%,#d2a44a1e,transparent 38%),linear-gradient(140deg,#f7fbff,#eaf3f8);color:#17364d}
+.market-hero:after{content:"";position:absolute;left:-70px;bottom:-120px;width:280px;height:280px;border:1px solid #269b9860;border-radius:50%;box-shadow:0 0 0 22px #269b9810,0 0 0 48px #269b9809;pointer-events:none}
+.market-hero h1{position:relative;z-index:1;margin:12px 0;font-size:clamp(28px,5vw,47px);line-height:1.45}
+.market-hero h1 em{font-style:normal;color:#168b83}
+.market-hero p{position:relative;z-index:1;max-width:760px;margin:0;color:#5e778a;font-size:13px;line-height:2.1}
+.market-hero-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.market-hero-meta span{padding:8px 12px;border:1px solid #b7d4dc;border-radius:999px;background:#ffffffa8;color:#34586e;font-size:10px}
+.market-notice{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;margin:16px 0 24px;padding:17px 19px;border:1px solid #d8c28a;border-radius:18px;background:#fffaf0;color:#614c22}
+.market-notice-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#f2e4bb;color:#8c671c;font-weight:900}
+.market-notice b{display:block;font-size:13px;margin-bottom:4px}
+.market-notice p{margin:0;color:#76633c;font-size:11px;line-height:1.95}
+.market-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:32px 0 16px}
+.market-heading h2{margin:6px 0;color:var(--text,#18354b);font-size:clamp(20px,3vw,27px)}
+.market-heading p{margin:0;color:var(--muted,#70889a);font-size:11px;line-height:1.9}
+.market-count{flex-shrink:0;color:var(--muted,#70889a);font-size:10px}
+.market-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);gap:12px;margin:18px 0}
+.market-search,.market-province{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid #c6d9e2;border-radius:15px;background:#fff;box-shadow:0 8px 24px #173b4a08}
+.market-search>span{color:#168c8d;font-size:20px}
+.market-search input,.market-province select{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#18394f;font:inherit;font-size:12px}
+.market-province select{height:46px;cursor:pointer}
+.market-filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.market-filter{min-height:36px;padding:0 13px;border:1px solid #c9dce4;border-radius:999px;background:#fff;color:#547083;font:inherit;font-size:10px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.market-filter[aria-pressed="true"]{border-color:#168e88;background:#e6f5f2;color:#126d68;font-weight:900}
+.market-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.market-card{display:flex;min-width:0;min-height:250px;flex-direction:column;padding:18px;border:1px solid #d2e1e8;border-radius:20px;background:linear-gradient(150deg,#fff,#f7fbfd);box-shadow:0 10px 26px #15384a09;transition:transform .2s,border-color .2s,box-shadow .2s}
+.market-card:hover{transform:translateY(-3px);border-color:#84c6c2;box-shadow:0 16px 34px #15384a12}
+.market-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.market-mark{display:grid;place-items:center;min-width:42px;height:42px;padding:0 7px;border:1px solid #b9dcd8;border-radius:13px;background:linear-gradient(145deg,#e9f7f4,#eef4fa);color:#197f79;font-size:10px;font-weight:900;letter-spacing:.3px}
+.market-type{color:#758c9b;font-size:9px;text-align:left}
+.market-card h2{margin:15px 0 8px;color:#1b3a50;font-size:15px;line-height:1.7}
+.market-category{align-self:flex-start;padding:5px 9px;border:1px solid #d2e1e5;border-radius:99px;background:#f5f9fb;color:#638092;font-size:9px}
+.market-description{margin:12px 0;color:#6c8494;font-size:10px;line-height:2}
+.market-area{display:flex;align-items:flex-start;gap:9px;margin-top:auto;padding:10px;border-radius:12px;background:#eff6f8;color:#597587;font-size:9px;line-height:1.9}
+.market-area-mark{flex-shrink:0;padding:3px 6px;border:1px solid #bfdcd8;border-radius:7px;background:#fff;color:#197d76;font-weight:900}
+.market-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.market-open{color:#168b89;font-size:10px;font-weight:900;text-decoration:none}
+.market-save{padding:7px 10px;border:1px solid #d4e2e7;border-radius:10px;background:#fff;color:#718999;font:inherit;font-size:9px;cursor:pointer}
+.market-save[aria-pressed="true"]{border-color:#d8c38b;background:#fff8e8;color:#80621f}
+.market-empty{grid-column:1/-1;padding:26px;border:1px dashed #bdd0da;border-radius:17px;color:#718999;text-align:center;font-size:12px}
+.market-retry{justify-self:center;padding:10px 16px;border:1px solid #8fcac4;border-radius:12px;background:#e8f7f4;color:#176d68;font:inherit;font-size:11px;cursor:pointer}
+.market-status{min-height:22px;margin:8px 0;color:#718899;font-size:10px;line-height:1.9}
+.market-howto{margin:42px 0 22px}
+.market-howto-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.market-step{padding:18px;border:1px solid #d3e0e7;border-radius:18px;background:#fff}
+.market-step span{display:block;color:#198e87;font-size:10px;font-weight:900;letter-spacing:1px}
+.market-step b{display:block;margin:9px 0;color:#24465d;font-size:12px}
+.market-step p{margin:0;color:#718899;font-size:10px;line-height:1.95}
+.market-footer-note{margin-top:20px;padding:16px;border:1px solid #d6e1e7;border-radius:16px;background:#f3f8fa;color:#6c8190;font-size:10px;line-height:2}
+.market-back{display:inline-flex;margin-top:18px;color:var(--teal,#168b91);font-size:11px;text-decoration:none}
+:root[data-theme="dark"] .market-hero{border-color:#35586a;background:radial-gradient(ellipse at 10% 0%,#35b8aa20,transparent 42%),linear-gradient(140deg,#132d40,#0d2131);color:#eff8fb}
+:root[data-theme="dark"] .market-hero p,:root[data-theme="dark"] .market-heading p{color:#a6bdcb}
+:root[data-theme="dark"] .market-hero-meta span{border-color:#345568;background:#112b3c;color:#c7dce5}
+:root[data-theme="dark"] .market-notice{border-color:#725d32;background:#342e1d;color:#f0dda9}
+:root[data-theme="dark"] .market-notice p{color:#d5c59e}
+:root[data-theme="dark"] .market-notice-mark{background:#4c4125;color:#f3d88d}
+:root[data-theme="dark"] .market-search,:root[data-theme="dark"] .market-province,:root[data-theme="dark"] .market-card,:root[data-theme="dark"] .market-step{border-color:#2b4a5d;background:#122b3d;color:#e8f3f8}
+:root[data-theme="dark"] .market-search input,:root[data-theme="dark"] .market-province select,:root[data-theme="dark"] .market-card h2,:root[data-theme="dark"] .market-step b{color:#e8f3f8}
+:root[data-theme="dark"] .market-description,:root[data-theme="dark"] .market-step p{color:#a6bac8}
+:root[data-theme="dark"] .market-category,:root[data-theme="dark"] .market-save,:root[data-theme="dark"] .market-filter{border-color:#34556a;background:#173246;color:#c0d3de}
+:root[data-theme="dark"] .market-filter[aria-pressed="true"]{border-color:#42b8a6;background:#174940;color:#baf0e2}
+:root[data-theme="dark"] .market-save[aria-pressed="true"]{border-color:#8c713d;background:#3d3422;color:#f1dca6}
+:root[data-theme="dark"] .market-area{background:#183546;color:#b6cbd6}
+:root[data-theme="dark"] .market-area-mark{border-color:#47716f;background:#12332f;color:#9de2d4}
+:root[data-theme="dark"] .market-footer-note{border-color:#2c4a5e;background:#132b3c;color:#a9bdcb}
+@media(max-width:760px){.market-directory{grid-template-columns:repeat(2,minmax(0,1fr))}.market-howto-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.market-controls{grid-template-columns:1fr}.market-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.market-wrap{padding-inline:13px}.market-directory{grid-template-columns:1fr}.market-card{min-height:215px}.market-hero{border-radius:22px}.market-filter{font-size:9px;padding-inline:10px}.market-top{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.market-card,.market-filter{transition:none}.market-card:hover{transform:none}}
+</style>
+<script>try{if(localStorage.getItem("nabdh-pref-theme-v1")==="dark")document.documentElement.dataset.theme="dark";if(localStorage.getItem("nabdh-pref-motion-v1")==="calm")document.documentElement.dataset.motion="calm";if(localStorage.getItem("nabdh-pref-focus-v1")==="on")document.documentElement.dataset.focus="on"}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="../"><span class="logo"><img src="../icon.svg" alt="نبض العراق"></span><span><b>نبض العراق</b><small>سوق العراق المحلي</small></span></a>
+ <a href="../" style="color:var(--teal);font-size:12px;text-decoration:none">← الرئيسية</a>
+</header>
+<main class="market-wrap">
+ <div class="market-top"><span class="market-kicker">IRAQ LOCAL MARKET · NABDH IRAQ</span><a href="../#sources">المصادر العراقية ↗</a></div>
+ <section class="market-hero">
+  <span class="market-kicker">متاجر ومنصات ومشاريع عراقية</span>
+  <h1>سوق <em>العراق المحلي</em></h1>
+  <p>دليل يساعدك تكتشف المتاجر والمنصات والخدمات التجارية حسب المجال والمحافظة، مع رابط الجهة الأصلية ونطاق الخدمة المعلن.</p>
+  <div class="market-hero-meta"><span>بحث حسب الاسم أو المجال</span><span>تصفية حسب المحافظة</span><span>مفضلة على جهازك</span><span id="marketUpdated">آخر تجميع للدليل: 7 كانون الأول 2026</span></div>
+ </section>
+ <aside class="market-notice" role="note">
+  <span class="market-notice-mark" aria-hidden="true">!</span>
+  <div><b>هذا دليل، مو متجر إلكتروني</b><p>نبض العراق لا يبيع المنتجات ولا يستقبل الطلبات أو المدفوعات. افتح الموقع الرسمي واقرأ السعر وشروط التوصيل والإرجاع قبل أي عملية شراء. نطاق الخدمة قد يتغير من مدينة إلى أخرى.</p></div>
+ </aside>
+ <section aria-labelledby="marketDirectoryTitle">
+  <div class="market-heading"><div><span class="market-kicker">DISCOVER LOCAL BUSINESS</span><h2 id="marketDirectoryTitle">اكتشف المتاجر والخدمات</h2><p>المتاجر ذات التغطية غير المحددة تبقى ظاهرة مع تنبيه للتحقق من منطقتك.</p></div><span class="market-count" id="marketCount" aria-live="polite">جاري التحميل...</span></div>
+  <div class="market-controls">
+   <label class="market-search"><span aria-hidden="true">⌕</span><input id="marketSearch" type="search" placeholder="ابحث عن متجر أو مجال..." autocomplete="off" aria-label="البحث في سوق العراق المحلي"></label>
+   <label class="market-province"><span class="market-kicker">المحافظة</span><select id="marketProvince" aria-label="اختيار المحافظة">
+    <option value="all">كل العراق</option>
+    <option>نينوى</option><option>دهوك</option><option>أربيل</option><option>السليمانية</option><option>حلبجة</option><option>كركوك</option><option>الأنبار</option><option>صلاح الدين</option><option>ديالى</option><option>بغداد</option><option>بابل</option><option>كربلاء</option><option>النجف</option><option>القادسية</option><option>المثنى</option><option>ذي قار</option><option>ميسان</option><option>واسط</option><option>البصرة</option>
+   </select></label>
+  </div>
+  <div class="market-filters" id="marketFilters" role="group" aria-label="تصفية مجال السوق">
+   <button class="market-filter" type="button" data-market-filter="all" aria-pressed="true">الكل</button>
+   <button class="market-filter" type="button" data-market-filter="shopping" aria-pressed="false">تسوّق عام</button>
+   <button class="market-filter" type="button" data-market-filter="groceries" aria-pressed="false">سوبرماركت</button>
+   <button class="market-filter" type="button" data-market-filter="regional" aria-pressed="false">خدمات حسب المدينة</button>
+   <button class="market-filter" type="button" data-market-filter="merchants" aria-pressed="false">أصحاب المشاريع</button>
+   <button class="market-filter" type="button" data-market-filter="saved" aria-pressed="false">مفضلتي ★</button>
+  </div>
+  <div class="market-directory" id="marketDirectory" aria-live="polite"><div class="market-empty">جاري تحميل الدليل...</div></div>
+  <p class="market-status" id="marketStatus" role="status" aria-live="polite">الدليل يحفظ المفضلة محلياً على هذا الجهاز فقط.</p>
+ </section>
+ <section class="market-howto" aria-labelledby="marketHowtoTitle">
+  <div class="market-heading"><div><span class="market-kicker">SHOP SMART</span><h2 id="marketHowtoTitle">قبل ما تطلب</h2><p>خطوات بسيطة تحميك من الروابط والطلبات غير الواضحة.</p></div></div>
+  <div class="market-howto-grid">
+   <article class="market-step"><span>01 / OFFICIAL LINK</span><b>تأكد من الرابط والجهة</b><p>افتح الرابط الرسمي بنفسك، وتجنب الصفحات المقلدة أو الحسابات التي لا تملك هوية واضحة.</p></article>
+   <article class="market-step"><span>02 / DELIVERY</span><b>راجع منطقتك والشروط</b><p>تحقق من السعر النهائي والتوصيل والإرجاع والضمان قبل إكمال أي طلب؛ هذه التفاصيل قد تتغير.</p></article>
+   <article class="market-step"><span>03 / PRIVACY</span><b>احمِ معلوماتك</b><p>لا تشارك كلمة المرور أو رمز التحقق لمرة واحدة مع أي شخص. وعند الشراء الإلكتروني اطلب مساعدة شخص بالغ تثق به.</p></article>
+  </div>
+ </section>
+ <p class="market-footer-note">هذا الدليل تجميعي وليس تصنيفاً إعلانياً أو تزكية للمتاجر. بعض الخدمات محدودة بمدن معينة، وبعضها يتطلب التحقق من عنوانك داخل الموقع أو التطبيق. تاريخ تجميع البيانات: 7 كانون الأول 2026.</p>
+ <a class="market-back" href="../">← العودة إلى الصفحة الرئيسية</a>
+</main>
+<script type="module" src="../assets/js/iraq-market.js?v=1"></script>
+<script src="../assets/js/preferences.js?v=1" defer></script>
+<script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}));</script>
+</body>
+</html>

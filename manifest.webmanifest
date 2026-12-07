@@ -32,6 +32,12 @@
       "url": "./tools/iraq-alerts.html"
     },
     {
+      "name": "سوق العراق المحلي",
+      "short_name": "السوق",
+      "description": "دليل المتاجر والمنصات العراقية حسب المجال والمحافظة.",
+      "url": "./tools/iraq-market.html"
+    },
+    {
       "name": "آخر تحديثات نبض العراق",
       "short_name": "شنو الجديد؟",
       "description": "شاهد الميزات والتحسينات المنشورة",
