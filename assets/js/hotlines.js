@@ -1,5 +1,4 @@
-const FAVORITELESS_BATCH = 18;
-export const HOTLINE_BATCH_SIZE = FAVORITELESS_BATCH;
+export const HOTLINE_BATCH_SIZE = 18;
 
 export function normalizeHotlineText(value) {
   return String(value ?? "")
