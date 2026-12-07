@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8');
-for(const file of ['index.html','assets/css/main.css','assets/js/app.js','assets/js/preferences.js','tools/my-space.html','tools/whats-new.html','manifest.webmanifest','sw.js','icon.svg','data/iraq-adm1.geojson','tools/iraq-navigation.html'])assert.ok(existsSync(new URL(file,root)),'Missing '+file);
-const html=read('index.html'),js=read('assets/js/app.js'),css=read('assets/css/main.css'),geo=JSON.parse(read('data/iraq-adm1.geojson')),sw=read('sw.js'),navigation=read('tools/iraq-navigation.html');
+for(const file of ['index.html','assets/css/main.css','assets/js/app.js','assets/js/preferences.js','tools/my-space.html','tools/whats-new.html','tools/iraq-alerts.html','manifest.webmanifest','sw.js','icon.svg','data/iraq-adm1.geojson','tools/iraq-navigation.html'])assert.ok(existsSync(new URL(file,root)),'Missing '+file);
+const html=read('index.html'),js=read('assets/js/app.js'),css=read('assets/css/main.css'),geo=JSON.parse(read('data/iraq-adm1.geojson')),sw=read('sw.js'),navigation=read('tools/iraq-navigation.html'),alerts=read('tools/iraq-alerts.html');
 assert.ok(!navigation.includes('\\nfunction renderRouteChoices'),'Navigation script contains an escaped newline that breaks JavaScript parsing');
 assert.ok(navigation.includes("import('https://unpkg.com/maplibre-gl"));
 assert.match(html,/نبض العراق/);assert.match(html,/iraqMap/);assert.match(html,/newsGrid/);assert.match(html,/CC BY 4\.0/);
@@ -12,5 +12,5 @@ assert.equal(geo.type,'FeatureCollection');assert.equal(geo.features.length,18,'
 assert.ok(geo.features.every(f=>f.geometry&&f.properties.shapeISO),'Each feature needs geometry and an ISO property');
 assert.match(js,/renderGeoMap/);assert.match(js,/fetch\("\.\/data\/iraq-adm1\.geojson"\)/);assert.match(js,/project\(p\[2\],p\[1\]/);
 assert.match(css,/\.province-shape/);assert.match(sw,/nabdh-shell-v\d+/);assert.match(sw,/iraq-adm1\.geojson/);
-assert.match(read('manifest.webmanifest'),/نبض العراق/);
+assert.match(read('manifest.webmanifest'),/نبض العراق/);assert.ok(html.includes('./tools/iraq-alerts.html'));assert.ok(alerts.includes('id=\"alertDirectory\"'));assert.ok(alerts.includes('نبض العراق'));
 console.log('Nabdh Iraq: geographic boundaries, 19 governorate labels, and PWA cache validated.');
