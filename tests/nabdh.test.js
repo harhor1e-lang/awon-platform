@@ -93,7 +93,7 @@ test('Iraqi alerts center is reachable from the homepage and exposes its core fi
  const pagePath=new URL('../tools/iraq-alerts.html',import.meta.url);
  assert.ok(existsSync(pagePath),'Iraqi alerts center page should exist');
  const page=readFileSync(pagePath,'utf8');
- assert.match(html,/href="\\.\\/tools\\/iraq-alerts\\.html"/);
+  assert.ok(html.includes('href="./tools/iraq-alerts.html"'));
  assert.match(page,/مركز التنبيهات العراقية/);
  for(const category of ['weather','emergency','health','education','electricity','transport','government','news'])assert.match(page,new RegExp('data-category="'+category+'"'));
  assert.match(page,/id="alertSearch"/);
