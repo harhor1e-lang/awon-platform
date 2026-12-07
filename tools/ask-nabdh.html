@@ -50,7 +50,7 @@ html,body{min-width:320px}
 .ask-result-card{padding:19px;border:1px solid #d2e1e8;border-radius:18px;background:linear-gradient(150deg,#fff,#f7fbfd);box-shadow:0 10px 26px #15384a09}
 .ask-result-category{display:inline-flex;padding:5px 9px;border:1px solid #c4dfdb;border-radius:99px;background:#edf8f5;color:#1b837a;font-size:9px;font-weight:900}
 .ask-result-card h3{margin:11px 0 7px;color:#1a3d52;font-size:17px}
-.ask-result-description{margin:0;color:#698292;font-size:11px;line-height:2}
+.ask-result-description{margin:0;color:#698292;font-size:11px;line-height:2}.ask-level-title{margin:15px 0 7px;color:#34556a;font-size:10px;font-weight:900}.ask-quick-answer{margin:0;padding:12px 14px;border-right:3px solid #1a968d;border-radius:9px;background:#edf8f6;color:#1d5e61;font-size:12px;font-weight:800;line-height:1.95}.ask-simple-answer{margin:0;color:#5d788a;font-size:11px;line-height:2}.ask-source-date-note{margin:13px 0 0;color:#7d929f;font-size:9px;line-height:1.8}
 .ask-result-card h4{margin:17px 0 8px;color:#34556a;font-size:10px}
 .ask-steps{display:grid;gap:7px;margin:0;padding-right:20px;color:#587384;font-size:10px;line-height:1.9}
 .ask-steps li{padding-right:3px}
@@ -73,7 +73,7 @@ html,body{min-width:320px}
 :root[data-theme="dark"] .ask-disclosure-mark{background:#4c4125;color:#f3d88d}
 :root[data-theme="dark"] .ask-panel,:root[data-theme="dark"] .ask-result-card,:root[data-theme="dark"] .ask-help-card{border-color:#2b4a5d;background:#122b3d}
 :root[data-theme="dark"] .ask-panel-head h2,:root[data-theme="dark"] .ask-result-card h3,:root[data-theme="dark"] .ask-help-card b{color:#e8f3f8}
-:root[data-theme="dark"] .ask-panel-head p,:root[data-theme="dark"] .ask-quick-label,:root[data-theme="dark"] .ask-result-description,:root[data-theme="dark"] .ask-steps,:root[data-theme="dark"] .ask-help-card p{color:#a6bac8}
+:root[data-theme="dark"] .ask-panel-head p,:root[data-theme="dark"] .ask-quick-label,:root[data-theme="dark"] .ask-result-description,:root[data-theme="dark"] .ask-steps,:root[data-theme="dark"] .ask-help-card p,:root[data-theme="dark"] .ask-simple-answer,:root[data-theme="dark"] .ask-source-date-note{color:#a6bac8}:root[data-theme="dark"] .ask-quick-answer{border-color:#42b8a6;background:#174940;color:#c4f1e7}:root[data-theme="dark"] .ask-level-title{color:#bad2df}
 :root[data-theme="dark"] .ask-input-shell,:root[data-theme="dark"] .ask-quick,:root[data-theme="dark"] .ask-clear{border-color:#34556a;background:#173246;color:#c0d3de}
 :root[data-theme="dark"] .ask-input-shell input{color:#e8f3f8}
 :root[data-theme="dark"] .ask-result-category{border-color:#386b67;background:#174940;color:#baf0e2}
@@ -105,7 +105,7 @@ html,body{min-width:320px}
   <div><b>معلومة عن النسخة الحالية</b><p>هذه نسخة مساعد توجيهي محلي تعتمد على مطابقة الكلمات والمعاني القريبة مع مسارات وروابط أُعدّت داخل المنصة. لا يتصل حالياً بنموذج ذكاء اصطناعي توليدي، ولا يخترع أجوبة أو يعرض بيانات مباشرة. سؤالك لا يُرسل إلى خادم ولا يُحفظ في نبض العراق؛ المعالجة تحصل داخل متصفحك فقط.</p></div>
  </aside>
  <section class="ask-panel" aria-labelledby="askPanelTitle">
-  <div class="ask-panel-head"><div><span class="ask-kicker">START WITH YOUR QUESTION</span><h2 id="askPanelTitle">شنو تحب تعرف أو تنجز؟</h2><p>اكتب السؤال بكلمات بسيطة، حتى لو باللهجة العراقية.</p></div></div>
+  <div class="ask-panel-head"><div><span class="ask-kicker">START WITH YOUR QUESTION</span><h2 id="askPanelTitle">شنو تحب تعرف أو تنجز؟</h2><p>اكتب السؤال بكلمات بسيطة، حتى لو باللهجة العراقية. النتيجة تتدرج من جواب سريع إلى شرح مبسّط ثم خطوات تفصيلية.</p></div></div>
   <form id="askForm" role="search">
    <label class="ask-input-shell">
     <input id="questionInput" name="question" type="search" minlength="2" maxlength="180" autocomplete="off" placeholder="مثلاً: شلون أقدّم على خدمة حكومية؟" aria-label="اكتب سؤالك لنبض" required>

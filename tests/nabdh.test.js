@@ -20,7 +20,7 @@ test('Every permanent interactive app control has a matching HTML element',()=>{
 
 test("Map selections and news filters expose accessible pressed states",()=>{assert.match(app,/aria-pressed/);assert.match(app,/Number\.isInteger\(i\)/);assert.match(html,/aria-live="polite"/);assert.match(html,/data-kind="official" aria-pressed="false"/)});
 test("Scenic motion respects reduced-motion and browser data-saving preferences",()=>{assert.match(app,/prefers-reduced-motion: reduce/);assert.match(app,/navigator\.connection&&navigator\.connection\.saveData/);assert.match(app,/journey-static/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(html,/preload="none"/)});
-test("Shell cache and asset versions advance together for a safe update",()=>{assert.match(sw,/nabdh-shell-v74/);for(const tool of ['citizen-kit','grade-calculator','house-budget','study-week'])assert.match(sw,new RegExp('tools/'+tool+'\\.html'));assert.match(html,/main\.css\?v=61/);assert.match(html,/app\.js\?v=42/)});
+test("Shell cache and asset versions advance together for a safe update",()=>{assert.match(sw,/nabdh-shell-v75/);for(const tool of ['citizen-kit','grade-calculator','house-budget','study-week'])assert.match(sw,new RegExp('tools/'+tool+'\\.html'));assert.match(html,/main\.css\?v=61/);assert.match(html,/app\.js\?v=42/)});
 
 test("Quick hotline action is placed alongside homepage map and news actions",()=>{const actions=html.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)?.[1]||"";assert.match(actions,/href="#mapSection"/);assert.match(actions,/href="#newsSection"/);assert.match(actions,/href="#hotlinesSection"[^>]*>الأرقام السريعة/);});
 test('Quick hotline directory is present with search, categories and copy affordance',()=>{assert.match(html,/id="hotlinesSection"/);assert.match(html,/id="hotlineSearch"/);assert.match(html,/id="hotlineFilters"/);assert.match(html,/id="hotlineGrid"/);assert.match(app,/iraq-hotlines\.json/);assert.match(app,/navigator\.clipboard\.writeText/);assert.match(sw,/iraq-hotlines\.json/);const contacts=JSON.parse(readFileSync(new URL('../data/iraq-hotlines.json',import.meta.url),'utf8'));assert.ok(contacts.length>=90);assert.ok(contacts.some(x=>x.category==='banks'));assert.ok(contacts.some(x=>x.category==='emergency'));});
@@ -43,13 +43,13 @@ test('Intro logo and title are larger and map has layered motion',()=>{assert.ma
 test("Reading progress is driven by the native document scroll timeline",()=>{assert.match(html,/class="reading-progress"/);assert.match(css,/animation-timeline:scroll\(root block\)/);assert.match(css,/reading-progress-fill/);assert.match(css,/prefers-reduced-motion:reduce/);assert.doesNotMatch(app,/reading-progress|scrollY/);});
 
 
-test('Local navigation reflects the visible section using IntersectionObserver, not scroll handlers',()=>{assert.match(app,/Keep the navigation in sync with the section/);assert.match(app,/new IntersectionObserver/);assert.match(app,/aria-current/);assert.match(css,/#nav a\.nav-current/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(html,/main\.css\?v=61/);assert.match(html,/app\.js\?v=42/);assert.match(sw,/nabdh-shell-v74/);});
+test('Local navigation reflects the visible section using IntersectionObserver, not scroll handlers',()=>{assert.match(app,/Keep the navigation in sync with the section/);assert.match(app,/new IntersectionObserver/);assert.match(app,/aria-current/);assert.match(css,/#nav a\.nav-current/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(html,/main\.css\?v=61/);assert.match(html,/app\.js\?v=42/);assert.match(sw,/nabdh-shell-v75/);});
 
-test('Main site adapts navigation, layout grids, touch targets and landscape-safe layouts across devices',()=>{assert.match(css,/@media\(max-width:1080px\)/);assert.match(css,/@media\(max-width:820px\)/);assert.match(css,/@media\(max-width:380px\)/);assert.match(css,/max-height:520px/);assert.match(css,/env\(safe-area-inset-bottom\)/);assert.match(css,/pointer:coarse/);assert.match(html,/main\.css\?v=61/);assert.match(sw,/nabdh-shell-v74/);});
+test('Main site adapts navigation, layout grids, touch targets and landscape-safe layouts across devices',()=>{assert.match(css,/@media\(max-width:1080px\)/);assert.match(css,/@media\(max-width:820px\)/);assert.match(css,/@media\(max-width:380px\)/);assert.match(css,/max-height:520px/);assert.match(css,/env\(safe-area-inset-bottom\)/);assert.match(css,/pointer:coarse/);assert.match(html,/main\.css\?v=61/);assert.match(sw,/nabdh-shell-v75/);});
 test('Every standalone tool page keeps a mobile viewport and has narrow-screen layout rules',()=>{for(const path of ['tools/citizen-kit.html','tools/grade-calculator.html','tools/house-budget.html','tools/study-week.html','tools/iraq-navigation.html','tools/ask-nabdh.html']){const page=readFileSync(new URL('../'+path,import.meta.url),'utf8');assert.match(page,/name="viewport"/,path+' viewport');assert.match(page,/@media\(max-width:/,path+' responsive rules');assert.match(page,/min-width:320px/,path+' minimum supported width');}});
 
 test('PWA install action and manifest shortcuts provide install and quick-launch paths',()=>{assert.match(html,/id="installAppBtn"/);assert.match(html,/ثبّت نبض العراق/);const manifest=JSON.parse(readFileSync(new URL('../manifest.webmanifest',import.meta.url),'utf8'));assert.equal(manifest.lang,'ar');assert.equal(manifest.dir,'rtl');assert.equal(manifest.display,'standalone');assert.ok(manifest.shortcuts.some(x=>x.url.includes('#mapSection')));assert.ok(manifest.shortcuts.some(x=>x.url.includes('citizen-kit.html')));assert.match(html,/beforeinstallprompt/);assert.match(html,/appinstalled/);});
-test('Mobile performance mode trims decorative blur, SVG filters and infinite ambient animations without removing core motion',()=>{assert.match(css,/@media\(max-width:700px\),\(prefers-reduced-data:reduce\)/);assert.match(css,/backdrop-filter:none/);assert.match(css,/prefers-reduced-motion:no-preference/);assert.match(css,/header-orbit-logo \.logo-orbit/);assert.match(css,/#iraqMap \.province-point \.halo/);assert.match(html,/main\.css\?v=61/);assert.match(sw,/nabdh-shell-v74/);});
+test('Mobile performance mode trims decorative blur, SVG filters and infinite ambient animations without removing core motion',()=>{assert.match(css,/@media\(max-width:700px\),\(prefers-reduced-data:reduce\)/);assert.match(css,/backdrop-filter:none/);assert.match(css,/prefers-reduced-motion:no-preference/);assert.match(css,/header-orbit-logo \.logo-orbit/);assert.match(css,/#iraqMap \.province-point \.halo/);assert.match(html,/main\.css\?v=61/);assert.match(sw,/nabdh-shell-v75/);});
 
 test('Standalone tools expose the shared install manifest and register the root offline service worker',()=>{for(const path of ['tools/citizen-kit.html','tools/grade-calculator.html','tools/house-budget.html','tools/study-week.html','tools/iraq-navigation.html']){const page=readFileSync(new URL('../'+path,import.meta.url),'utf8');assert.match(page,/rel="manifest" href="\.\.\/manifest\.webmanifest"/,path+' manifest');assert.match(page,/register\('\.\.\/sw\.js',\{scope:'\.\.\/'\}\)/,path+' service worker');assert.match(page,/rel="icon" href="\.\.\/icon\.svg"/,path+' icon')}});
 
@@ -57,14 +57,14 @@ test('Official institution directory covers Iraq-wide and regional public servic
 
 test('Official-source directory has live search, category filters and province context without inventing local endpoints',()=>{assert.match(html,/id="sourceSearch"/);assert.match(html,/id="sourceFilters"/);assert.match(html,/id="sourceCount"/);assert.match(app,/function drawSources\(\)/);assert.match(app,/sourceCategory\(s\)/);assert.match(app,/activeSourceCategory/);assert.match(app,/مصادر وطنية متاحة للبحث عن/);assert.match(app,/document\.querySelector\("#sourceSearch"\)\.addEventListener\("input",drawSources\)/);assert.match(css,/\.source-directory-tools/);});
 
-test('Cinematic motion enhancement uses Iraqi accent colors, smooth interaction states and reduced-motion fallbacks',()=>{assert.match(css,/--iraq-green:#23834e/);assert.match(css,/iraq-title-sheen/);assert.match(css,/section-line-grow/);assert.match(css,/motion-cinema/);assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);assert.match(css,/@media\(max-width:700px\),\(prefers-reduced-data:reduce\)/);assert.match(css,/translate3d\(0,-5px,0\)/);assert.match(css,/hero-map-mark:hover img/);assert.match(html,/main\.css\?v=61/);assert.match(sw,/nabdh-shell-v74/);});
+test('Cinematic motion enhancement uses Iraqi accent colors, smooth interaction states and reduced-motion fallbacks',()=>{assert.match(css,/--iraq-green:#23834e/);assert.match(css,/iraq-title-sheen/);assert.match(css,/section-line-grow/);assert.match(css,/motion-cinema/);assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);assert.match(css,/@media\(max-width:700px\),\(prefers-reduced-data:reduce\)/);assert.match(css,/translate3d\(0,-5px,0\)/);assert.match(css,/hero-map-mark:hover img/);assert.match(html,/main\.css\?v=61/);assert.match(sw,/nabdh-shell-v75/);});
 
 
 test('Governorate detail supports comparison and shareable direct links',()=>{assert.match(app,/id="compareThis"/);assert.match(app,/id="provinceCompare"/);assert.match(app,/const rad=Math\.PI\/180/);assert.match(app,/navigator\.share/);assert.match(app,/searchParams\.set\("province",p\[0\]\)/);assert.match(app,/get\("province"\)/);assert.match(css,/\.province-compare/);assert.match(css,/prefers-reduced-motion:reduce/);});
 
-test('Future hero horizon adds lightweight CSS-only depth and honors reduced motion',()=>{assert.match(css,/future-orbit:before/);assert.match(css,/future-orbit:after/);assert.match(css,/horizonSweep/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(html,/main\.css\?v=61/);assert.match(sw,/nabdh-shell-v74/);});
+test('Future hero horizon adds lightweight CSS-only depth and honors reduced motion',()=>{assert.match(css,/future-orbit:before/);assert.match(css,/future-orbit:after/);assert.match(css,/horizonSweep/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(html,/main\.css\?v=61/);assert.match(sw,/nabdh-shell-v75/);});
 
-test('Futuristic section framing stays CSS-only, subtle and accessible',()=>{assert.match(css,/section-head \.kicker:before/);assert.match(css,/sectionSignal/);assert.match(css,/\.section:before/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(html,/main\.css\?v=61/);assert.match(sw,/nabdh-shell-v74/);});
+test('Futuristic section framing stays CSS-only, subtle and accessible',()=>{assert.match(css,/section-head \.kicker:before/);assert.match(css,/sectionSignal/);assert.match(css,/\.section:before/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(html,/main\.css\?v=61/);assert.match(sw,/nabdh-shell-v75/);});
 
 test('Iraq navigation uses OpenFreeMap styles with satellite imagery and 2D/3D controls',()=>{const page=readFileSync(new URL('../tools/iraq-navigation.html',import.meta.url),'utf8');assert.match(html,/href="\.\/tools\/iraq-navigation\.html">خريطة العراق/);assert.match(page,/id="map"/);assert.match(page,/maplibre-gl@6\.16\.0/);for(const style of ['dark','liberty','positron','bright'])assert.match(page,new RegExp('tiles\\.openfreemap\\.org/styles/'+style));assert.match(page,/data-style="dark"/);assert.match(page,/World_Imagery/);assert.match(page,/id="view2dBtn"/);assert.match(page,/id="view3dBtn"/);assert.doesNotMatch(page,/Maptoolkit/);assert.match(sw,/tools\/iraq-navigation\.html/);});
 
@@ -75,19 +75,19 @@ test('Removed visitor experience settings control is absent from the homepage',(
 test('Preference script safely stops when the removed settings panel is absent',()=>{const prefs=readFileSync(new URL('../assets/js/preferences.js',import.meta.url),'utf8');assert.match(prefs,/if\(!trigger\|\|!panel\|\|!themeButton\|\|!motionButton\)return/);assert.doesNotMatch(html,/experienceFocusToggle/);});
 
 test('Removed visitor experience settings control is absent from standalone tools',()=>{for(const path of ['tools/iraq-navigation.html','tools/citizen-guide.html','tools/citizen-kit.html','tools/grade-calculator.html','tools/house-budget.html','tools/study-week.html','tools/my-space.html','tools/whats-new.html']){const page=readFileSync(new URL('../'+path,import.meta.url),'utf8');assert.doesNotMatch(page,/experienceSettingsTrigger|experienceSettingsPanel|إعدادات تجربتي/,path);}});
-test('Shared preference stylesheet is cached for offline shell rendering',()=>{assert.match(sw,/visitor-controls\.css/);assert.match(sw,/nabdh-shell-v74/);});
+test('Shared preference stylesheet is cached for offline shell rendering',()=>{assert.match(sw,/visitor-controls\.css/);assert.match(sw,/nabdh-shell-v75/);});
 
 test('Goal-first navigation routes visitors to existing learning, civic, map and planning tools',()=>{assert.match(html,/id="goalNavigator"/);for(const href of ['./tools/study-week.html','./tools/citizen-guide.html','./tools/iraq-navigation.html','./tools/my-space.html'])assert.ok(html.includes(href));assert.match(html,/أريد أنجز معاملة/);assert.match(html,/أريد أبحث عن مكان/);assert.match(css,/\.goal-grid/);assert.match(css,/prefers-reduced-motion:reduce/);});
 
 test('Release notes page transparently records delivered platform features and links from navigation',()=>{const page=readFileSync(new URL('../tools/whats-new.html',import.meta.url),'utf8'),manifest=readFileSync(new URL('../manifest.webmanifest',import.meta.url),'utf8');assert.ok(html.includes('./tools/whats-new.html'));assert.ok(page.includes('تحديثات نبض العراق'));assert.ok(page.includes('مساحتي'));assert.ok(page.includes('وضع التركيز'));assert.ok(page.includes('localStorage')||page.includes('محلياً'));assert.ok(sw.includes('./tools/whats-new.html'));assert.ok(manifest.includes('./tools/whats-new.html'));});
-test('Release notes page is listed in offline app shell',()=>{assert.match(sw,/nabdh-shell-v74/);assert.ok(sw.includes("'./tools/whats-new.html'"));});
+test('Release notes page is listed in offline app shell',()=>{assert.match(sw,/nabdh-shell-v75/);assert.ok(sw.includes("'./tools/whats-new.html'"));});
 
 
 test('Hotline screen activation is initialized before the rest of homepage scripts and intercepts anchor clicks',()=>{const modalStart=app.indexOf('Quick contacts: accessible modal'),mapStart=app.indexOf('const provinces=');assert.ok(modalStart>=0&&modalStart<mapStart,'hotline handler must initialize before map/news work');assert.match(app,/event\.preventDefault\(\);openScreen\(\)/);assert.match(app,/close\.addEventListener\("click",closeScreen\)/);assert.match(html,/href="#hotlinesSection"[^>]*>الأرقام السريعة/);});
 
 test("Citizen guide filters verified local datasets by selected governorate and labels national versus local sources",()=>{const guide=readFileSync(new URL("../tools/citizen-guide.html",import.meta.url),"utf8");assert.match(guide,/p:\["بغداد"\]/);assert.match(guide,/p:\["ديالى"\]/);assert.match(guide,/x\.p\.includes\(place\)/);assert.match(guide,/مصدر محلي · /);assert.match(guide,/مصدر وطني · /);assert.match(guide,/لم نضف بعد سجلات محلية موثقة لهذه المحافظة/);});
 
-test("Governorate map opens the citizen guide with a province query and guide validates the selected province",()=>{assert.match(app,/دليل خدمات المحافظة/);assert.match(app,/citizen-guide\.html\?province=/);const guide=readFileSync(new URL("../tools/citizen-guide.html",import.meta.url),"utf8");assert.match(guide,/requestedProvince=new URLSearchParams\(location\.search\)\.get\("province"\)/);assert.match(guide,/province\.options\).*requestedProvince/);assert.match(guide,/province\.value=requestedProvince/);assert.match(html,/app\.js\?v=42/);assert.match(sw,/nabdh-shell-v74/);});
+test("Governorate map opens the citizen guide with a province query and guide validates the selected province",()=>{assert.match(app,/دليل خدمات المحافظة/);assert.match(app,/citizen-guide\.html\?province=/);const guide=readFileSync(new URL("../tools/citizen-guide.html",import.meta.url),"utf8");assert.match(guide,/requestedProvince=new URLSearchParams\(location\.search\)\.get\("province"\)/);assert.match(guide,/province\.options\).*requestedProvince/);assert.match(guide,/province\.value=requestedProvince/);assert.match(html,/app\.js\?v=42/);assert.match(sw,/nabdh-shell-v75/);});
 
 
 test('Iraqi alerts center is reachable from the homepage and exposes its core filters',()=>{
@@ -126,7 +126,7 @@ test('Iraqi alerts center is included in PWA shortcuts, offline shell and offlin
  assert.match(page,/register\('\.\.\/sw\.js',\{scope:'\.\.\/'\}\)/);
  assert.ok(manifest.shortcuts.some(item=>item.url==='./tools/iraq-alerts.html'));
  assert.match(sw,/tools\/iraq-alerts\.html/);
- assert.match(sw,/nabdh-shell-v74/);
+ assert.match(sw,/nabdh-shell-v75/);
 });
 
 
@@ -178,5 +178,27 @@ test('Ask Nabdh is included in manifest shortcuts, offline shell, and offline na
  assert.ok(manifest.shortcuts.some(item=>item.url==='./tools/ask-nabdh.html'));
   assert.ok(page.includes('assets/js/ask-nabdh.js'));
   assert.ok(sw.includes('tools/ask-nabdh.html'));
- assert.match(sw,/nabdh-shell-v74/);
+ assert.match(sw,/nabdh-shell-v75/);
+});
+
+
+test('Ask Nabdh provides quick answer, simple explanation and detailed steps for every known route',()=>{
+ for(const route of GUIDE_ROUTES){
+  assert.ok(route.quickAnswer?.trim().length>10,'Missing quick answer: '+route.id);
+  assert.ok(route.simpleExplanation?.trim().length>20,'Missing simple explanation: '+route.id);
+  assert.ok(route.steps?.length>=2,'Missing detailed steps: '+route.id);
+ }
+ const engine=readFileSync(new URL('../assets/js/ask-nabdh.js',import.meta.url),'utf8');
+ assert.match(engine,/الجواب السريع/);
+ assert.match(engine,/شرح مبسّط/);
+ assert.match(engine,/التفاصيل والخطوات/);
+ assert.match(engine,/تاريخ النشر وآخر تحديث يظهران في صفحة الجهة الأصلية/);
+});
+
+test('Ask Nabdh release notes explain the three-level answer update without claiming generative AI',()=>{
+ const page=readFileSync(new URL('../tools/whats-new.html',import.meta.url),'utf8');
+ assert.match(page,/اسأل نبض/);
+ assert.match(page,/جواب سريع/);
+ assert.match(page,/شرح مبسّط/);
+ assert.match(page,/لا يتصل حالياً بنموذج ذكاء اصطناعي/);
 });
