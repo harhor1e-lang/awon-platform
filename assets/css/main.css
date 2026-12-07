@@ -954,3 +954,13 @@ body[data-theme="dark"] .goal-card small{color:#a1b8ca}
 @media(prefers-reduced-motion:reduce){.goal-card{transition:none}.goal-card:hover{transform:none}}
 
 .nav-new-dot{display:inline-block;margin-inline-start:4px;color:#4bc5bb;font-size:8px;vertical-align:middle;filter:drop-shadow(0 0 4px #4bc5bb88)}
+
+
+/* Quick contacts: keep the overlay light on phones and reveal records incrementally. */
+.hotline-result-count{max-width:1250px;margin:0 auto 12px;color:#9eb5c5;font-size:10px;line-height:1.8}
+.hotline-more{grid-column:1/-1;min-height:48px;padding:12px 18px;border:1px solid #65e6d066;border-radius:14px;background:linear-gradient(120deg,#143d45,#102b3c);color:#a8f1e3;font:inherit;font-size:11px;font-weight:800;cursor:pointer;transition:border-color .2s,background .2s}
+.hotline-more:hover{border-color:#8bead8;background:linear-gradient(120deg,#19504f,#15374b)}
+.hotlines-section .hotline-card{animation:none!important;transform:none!important;will-change:auto!important}
+.hotlines-section .hotline-card .hotline-photo{will-change:auto}
+:root[data-intro-skip="1"] #introScreen{display:none!important}
+@media(prefers-reduced-motion:reduce){.hotline-more{transition:none}}
