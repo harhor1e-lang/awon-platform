@@ -83,3 +83,5 @@ test('Release notes page is listed in offline app shell',()=>{assert.match(sw,/n
 
 
 test('Hotline screen activation is initialized before the rest of homepage scripts and intercepts anchor clicks',()=>{const modalStart=app.indexOf('Quick contacts: accessible modal'),mapStart=app.indexOf('const provinces=');assert.ok(modalStart>=0&&modalStart<mapStart,'hotline handler must initialize before map/news work');assert.match(app,/event\.preventDefault\(\);openScreen\(\)/);assert.match(app,/close\.addEventListener\("click",closeScreen\)/);assert.match(html,/href="#hotlinesSection"[^>]*>الأرقام السريعة/);});
+
+test("Citizen guide filters verified local datasets by selected governorate and labels national versus local sources",()=>{const guide=readFileSync(new URL("../tools/citizen-guide.html",import.meta.url),"utf8");assert.match(guide,/p:\["بغداد"\]/);assert.match(guide,/p:\["ديالى"\]/);assert.match(guide,/x\.p\.includes\(place\)/);assert.match(guide,/مصدر محلي · /);assert.match(guide,/مصدر وطني · /);assert.match(guide,/لم نضف بعد سجلات محلية موثقة لهذه المحافظة/);});
