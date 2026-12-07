@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 const root=new URL('../',import.meta.url),html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),app=readFileSync(new URL('../assets/js/app.js',import.meta.url),'utf8'),css=readFileSync(new URL('../assets/css/main.css',import.meta.url),'utf8'),sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8'),geo=JSON.parse(readFileSync(new URL('../data/iraq-adm1.geojson',import.meta.url),'utf8'));
 test('Boundary attribution is visible and links to geoBoundaries',()=>{assert.match(html,/geoBoundaries/);assert.match(html,/CC BY 4\.0/);assert.match(html,/geoboundaries\.org/)});
 test('Homepage has map, news and sources',()=>{for(const id of ['mapSection','newsSection','sources','provincePoints','newsGrid'])assert.ok(html.includes(id))});
@@ -87,3 +87,43 @@ test('Hotline screen activation is initialized before the rest of homepage scrip
 test("Citizen guide filters verified local datasets by selected governorate and labels national versus local sources",()=>{const guide=readFileSync(new URL("../tools/citizen-guide.html",import.meta.url),"utf8");assert.match(guide,/p:\["بغداد"\]/);assert.match(guide,/p:\["ديالى"\]/);assert.match(guide,/x\.p\.includes\(place\)/);assert.match(guide,/مصدر محلي · /);assert.match(guide,/مصدر وطني · /);assert.match(guide,/لم نضف بعد سجلات محلية موثقة لهذه المحافظة/);});
 
 test("Governorate map opens the citizen guide with a province query and guide validates the selected province",()=>{assert.match(app,/دليل خدمات المحافظة/);assert.match(app,/citizen-guide\.html\?province=/);const guide=readFileSync(new URL("../tools/citizen-guide.html",import.meta.url),"utf8");assert.match(guide,/requestedProvince=new URLSearchParams\(location\.search\)\.get\("province"\)/);assert.match(guide,/province\.options\).*requestedProvince/);assert.match(guide,/province\.value=requestedProvince/);assert.match(html,/app\.js\?v=42/);assert.match(sw,/nabdh-shell-v72/);});
+
+
+test('Iraqi alerts center is reachable from the homepage and exposes its core filters',()=>{
+ const pagePath=new URL('../tools/iraq-alerts.html',import.meta.url);
+ assert.ok(existsSync(pagePath),'Iraqi alerts center page should exist');
+ const page=readFileSync(pagePath,'utf8');
+ assert.match(html,/href="\\.\\/tools\\/iraq-alerts\\.html"/);
+ assert.match(page,/مركز التنبيهات العراقية/);
+ for(const category of ['weather','emergency','health','education','electricity','transport','government','news'])assert.match(page,new RegExp('data-category="'+category+'"'));
+ assert.match(page,/id="alertSearch"/);
+ assert.match(page,/id="alertDirectory"/);
+ assert.match(page,/id="alertCount"/);
+ assert.match(page,/nabdh-alert-favorites-v1/);
+ assert.match(page,/محلياً|على جهازك/);
+});
+
+test('Iraqi alerts are presented as source links, not fabricated live warnings',()=>{
+ const page=readFileSync(new URL('../tools/iraq-alerts.html',import.meta.url),'utf8');
+ for(const domain of ['met.gov.iq','moi.gov.iq','moh.gov.iq','moedu.gov.iq','moelc.gov.iq','ina.iq'])assert.ok(page.includes(domain),'Missing official source '+domain);
+ assert.match(page,/لا تستقبل إشعارات حكومية مباشرة/);
+ assert.match(page,/آخر تحديث للمصدر|تاريخ النشر/);
+ assert.match(page,/target="_blank" rel="noopener noreferrer"/);
+});
+
+test('Emergency number and published Iraqi warning-system announcement include their source and date',()=>{
+ const page=readFileSync(new URL('../tools/iraq-alerts.html',import.meta.url),'utf8');
+ assert.match(page,/tel:911/);
+ assert.match(page,/258717-/);
+ assert.match(page,/22-03-2026|22 آذار 2026/);
+ assert.match(page,/تطبيق عين العراق/);
+});
+
+test('Iraqi alerts center is included in PWA shortcuts, offline shell and offline navigation fallback',()=>{
+ const page=readFileSync(new URL('../tools/iraq-alerts.html',import.meta.url),'utf8');
+ const manifest=JSON.parse(readFileSync(new URL('../manifest.webmanifest',import.meta.url),'utf8'));
+ assert.match(page,/register\('\.\.\/sw\.js',\{scope:'\.\.\/'\}\)/);
+ assert.ok(manifest.shortcuts.some(item=>item.url==='./tools/iraq-alerts.html'));
+ assert.match(sw,/tools\/iraq-alerts\.html/);
+ assert.match(sw,/nabdh-shell-v73/);
+});
