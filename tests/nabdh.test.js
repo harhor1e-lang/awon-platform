@@ -153,7 +153,7 @@ test('Every Ask Nabdh route includes a next step and at least one named source o
   assert.ok(route.id&&route.title&&route.description,route.id);
   assert.ok(Array.isArray(route.steps)&&route.steps.length>0,route.id);
   assert.ok((route.sources?.length||0)+(route.tools?.length||0)>0,route.id);
-  for(const source of route.sources||[])assert.match(source.url,/^https:\\/\\//,route.id);
+  for(const source of route.sources||[])assert.ok(source.url.startsWith("https://"),route.id);
  }
 });
 
