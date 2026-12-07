@@ -85,7 +85,7 @@ test('Release notes page transparently records delivered platform features and l
 test('Release notes page is listed in offline app shell',()=>{assert.match(sw,/nabdh-shell-v77/);assert.ok(sw.includes("'./tools/whats-new.html'"));});
 
 
-test('Hotline screen activation is initialized before the rest of homepage scripts and intercepts anchor clicks',()=>{const hotline=readFileSync(new URL('../assets/js/hotlines.js',import.meta.url),'utf8');assert.match(html,/assets\/js\/hotlines\.js/);assert.match(hotline,/event\.preventDefault\(\);\s*openScreen\(\)/);assert.match(hotline,/close\.addEventListener\("click",closeScreen\)/);assert.match(html,/href="#hotlinesSection"[^>]*>الأرقام السريعة/);});
+test('Hotline screen activation is initialized before the rest of homepage scripts and intercepts anchor clicks',()=>{const hotline=readFileSync(new URL('../assets/js/hotlines.js',import.meta.url),'utf8');assert.match(html,/assets\/js\/hotlines\.js/);assert.match(hotline,/event\.preventDefault\(\);\s*openScreen\(\)/);assert.match(hotline,/close\.addEventListener\(\s*"click"\s*,\s*closeScreen\s*\)/);assert.match(html,/href="#hotlinesSection"[^>]*>الأرقام السريعة/);});
 
 test("Citizen guide filters verified local datasets by selected governorate and labels national versus local sources",()=>{const guide=readFileSync(new URL("../tools/citizen-guide.html",import.meta.url),"utf8");assert.match(guide,/p:\["بغداد"\]/);assert.match(guide,/p:\["ديالى"\]/);assert.match(guide,/x\.p\.includes\(place\)/);assert.match(guide,/مصدر محلي · /);assert.match(guide,/مصدر وطني · /);assert.match(guide,/لم نضف بعد سجلات محلية موثقة لهذه المحافظة/);});
 
@@ -269,7 +269,7 @@ test('Hotline gallery renders in small batches and defers remote images until vi
  assert.match(hotline,/HOTLINE_BATCH_SIZE\s*=\s*18/);
  assert.match(hotline,/function getHotlinePage/);
  assert.match(hotline,/function filterHotlineRecords/);
- assert.match(hotline,/data-src/);
+ assert.match(hotline,/dataset\.src/);
  assert.match(hotline,/new IntersectionObserver/);
  assert.match(hotline,/loadMore/);
 });
