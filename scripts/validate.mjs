@@ -12,5 +12,5 @@ assert.equal(geo.type,'FeatureCollection');assert.equal(geo.features.length,18,'
 assert.ok(geo.features.every(f=>f.geometry&&f.properties.shapeISO),'Each feature needs geometry and an ISO property');
 assert.match(js,/renderGeoMap/);assert.match(js,/fetch\("\.\/data\/iraq-adm1\.geojson"\)/);assert.match(js,/project\(p\[2\],p\[1\]/);
 assert.match(css,/\.province-shape/);assert.match(sw,/nabdh-shell-v\d+/);assert.match(sw,/iraq-adm1\.geojson/);
-assert.match(read('manifest.webmanifest'),/نبض العراق/);assert.match(html,/tools\\/iraq-alerts\\.html/);assert.match(alerts,/id=\"alertDirectory\"/);assert.match(alerts,/نبض العراق/);
+assert.match(read('manifest.webmanifest'),/نبض العراق/);assert.ok(html.includes('./tools/iraq-alerts.html'));assert.ok(alerts.includes('id=\"alertDirectory\"'));assert.ok(alerts.includes('نبض العراق'));
 console.log('Nabdh Iraq: geographic boundaries, 19 governorate labels, and PWA cache validated.');
