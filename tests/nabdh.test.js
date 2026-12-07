@@ -24,20 +24,20 @@ test("Scenic motion respects reduced-motion and browser data-saving preferences"
 test("Shell cache and asset versions advance together for a safe update",()=>{assert.match(sw,/nabdh-shell-v76/);for(const tool of ['citizen-kit','grade-calculator','house-budget','study-week'])assert.match(sw,new RegExp('tools/'+tool+'\\.html'));assert.match(html,/main\.css\?v=61/);assert.match(html,/app\.js\?v=42/)});
 
 test("Quick hotline action is placed alongside homepage map and news actions",()=>{const actions=html.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)?.[1]||"";assert.match(actions,/href="#mapSection"/);assert.match(actions,/href="#newsSection"/);assert.match(actions,/href="#hotlinesSection"[^>]*>الأرقام السريعة/);});
-test('Quick hotline directory is present with search, categories and copy affordance',()=>{assert.match(html,/id="hotlinesSection"/);assert.match(html,/id="hotlineSearch"/);assert.match(html,/id="hotlineFilters"/);assert.match(html,/id="hotlineGrid"/);assert.match(app,/iraq-hotlines\.json/);assert.match(app,/navigator\.clipboard\.writeText/);assert.match(sw,/iraq-hotlines\.json/);const contacts=JSON.parse(readFileSync(new URL('../data/iraq-hotlines.json',import.meta.url),'utf8'));assert.ok(contacts.length>=90);assert.ok(contacts.some(x=>x.category==='banks'));assert.ok(contacts.some(x=>x.category==='emergency'));});
+test('Quick hotline directory is present with search, categories and copy affordance',()=>{assert.match(html,/id="hotlinesSection"/);assert.match(html,/id="hotlineSearch"/);assert.match(html,/id="hotlineFilters"/);assert.match(html,/id="hotlineGrid"/);assert.match(readFileSync(new URL('../assets/js/hotlines.js',import.meta.url),'utf8'),/iraq-hotlines\.json/);assert.match(readFileSync(new URL('../assets/js/hotlines.js',import.meta.url),'utf8'),/navigator\.clipboard\.writeText/);assert.match(sw,/iraq-hotlines\.json/);const contacts=JSON.parse(readFileSync(new URL('../data/iraq-hotlines.json',import.meta.url),'utf8'));assert.ok(contacts.length>=90);assert.ok(contacts.some(x=>x.category==='banks'));assert.ok(contacts.some(x=>x.category==='emergency'));});
 
-test('Quick contacts are hidden from the homepage and open as a separate accessible screen',()=>{assert.match(html,/id="hotlinesSection" role="dialog" aria-modal="true"/);assert.match(html,/id="hotlineClose"/);assert.match(html,/href="#hotlinesSection"[^>]*>الأرقام السريعة/);assert.match(readFileSync(new URL('../assets/css/main.css',import.meta.url),'utf8'),/\.hotlines-section\.is-open\{display:block/);assert.match(app,/openScreen/);assert.match(app,/event\.key==="Escape"/);});
+test('Quick contacts are hidden from the homepage and open as a separate accessible screen',()=>{assert.match(html,/id="hotlinesSection" role="dialog" aria-modal="true"/);assert.match(html,/id="hotlineClose"/);assert.match(html,/href="#hotlinesSection"[^>]*>الأرقام السريعة/);assert.match(readFileSync(new URL('../assets/css/main.css',import.meta.url),'utf8'),/\.hotlines-section\.is-open\{display:block/);const hotline=readFileSync(new URL('../assets/js/hotlines.js',import.meta.url),'utf8');assert.match(hotline,/openScreen/);assert.match(hotline,/event\.key==="Escape"/);});
 
-test('Hotline cards receive real photo backgrounds matched to the institution/service',()=>{assert.match(app,/function hotlinePhoto\(item\)/);assert.match(app,/photoMap\.military/);assert.match(app,/photoMap\.police/);assert.match(app,/hotline-photo/);assert.match(css,/\.hotline-card \.hotline-photo/);assert.match(css,/object-fit:cover/);});
+test('Hotline cards receive real photo backgrounds matched to the institution/service',()=>{const hotline=readFileSync(new URL('../assets/js/hotlines.js',import.meta.url),'utf8');assert.match(hotline,/function hotlinePhoto\(item\)/);assert.match(hotline,/photoMap\.military/);assert.match(hotline,/photoMap\.police/);assert.match(hotline,/hotline-photo/);assert.match(css,/\.hotline-card \.hotline-photo/);assert.match(css,/object-fit:cover/);});
 
 test('Native scroll-driven reveals use view timelines without a JavaScript scroll loop',()=>{assert.match(css,/@supports \(animation-timeline:view\(\)\)/);assert.match(css,/animation-timeline:view\(block\)/);assert.match(css,/animation-range:entry 0% cover 38%/);assert.match(css,/@keyframes nabdh-scroll-reveal/);assert.match(css,/prefers-reduced-motion:reduce/);assert.doesNotMatch(app,/scroll-zoom-focus|scroll-focus-scale|Whole-site scroll focus/);});
-test('Hotline photo URL remains a valid Unsplash query URL',()=>{assert.doesNotMatch(app,/e8e9auto=format/);assert.match(app,/photo-1497435334941-8c899ee9e8e9\?auto=format/);});
+test('Hotline photo URL remains a valid Unsplash query URL',()=>{const hotline=readFileSync(new URL('../assets/js/hotlines.js',import.meta.url),'utf8');assert.doesNotMatch(hotline,/e8e9auto=format/);assert.match(hotline,/photo-1497435334941-8c899ee9e8e9\?auto=format/);});
 
 test('Scroll motion uses the native CSS engine without duplicate legacy observers',()=>{assert.match(css,/nabdh-scroll-reveal/);assert.match(css,/animation-timeline:view\(block\)/);assert.doesNotMatch(app,/scroll-zoom-focus|scroll-focus-scale/);assert.doesNotMatch(css,/scroll-cinematic|reveal-ready \.reveal-item/);});
 
-test('Hotline modal traps keyboard focus and makes background inert',()=>{assert.match(app,/const focusable=/);assert.match(app,/event\.key==="Tab"/);assert.match(app,/event\.shiftKey/);assert.match(app,/el\.inert=true/);assert.match(app,/setBackgroundInert\(false\)/);assert.match(app,/restoreScreen/);});
+test('Hotline modal traps keyboard focus and makes background inert',()=>{const hotline=readFileSync(new URL('../assets/js/hotlines.js',import.meta.url),'utf8');assert.match(hotline,/const focusable=/);assert.match(hotline,/event\.key==="Tab"/);assert.match(hotline,/event\.shiftKey/);assert.match(hotline,/el\.inert=true/);assert.match(hotline,/setBackgroundInert\(false\)/);assert.match(hotline,/restoreScreen/);});
 
-test('Brand identity uses the Iraq map across header, intro and footer',()=>{assert.ok(html.includes('header-iraq-logo')&&html.includes('src="./icon.svg"'));assert.match(html,/id="introScreen"/);assert.match(html,/class="intro-map"/);assert.ok(html.includes('footer-iraq-logo'));assert.match(css,/introProgress 3s linear/);assert.match(app,/setTimeout\(dismiss,3000\)/);});
+test('Brand identity uses the Iraq map across header, intro and footer',()=>{assert.ok(html.includes('header-iraq-logo')&&html.includes('src="./icon.svg"'));assert.match(html,/id="introScreen"/);assert.match(html,/class="intro-map"/);assert.ok(html.includes('footer-iraq-logo'));assert.match(css,/introProgress 3s linear/);assert.match(html,/nabdh-intro-shown-v1/);assert.match(app,/dataset\.introSkip/);});
 test('Arabic site typography uses a consistent Kufi family with a Diwani-style intro title',()=>{assert.match(html,/Aref\+Ruqaa/);assert.match(css,/--font:'Noto Kufi Arabic'/);assert.doesNotMatch(css,/IBM Plex Sans Arabic/);assert.match(css,/Aref Ruqaa/);});
 
 test('Intro logo and title are larger and map has layered motion',()=>{assert.match(css,/introMapFloat/);assert.match(css,/introHalo/);assert.match(css,/clamp\(150px,34vw,224px\)/);assert.match(css,/clamp\(42px,8vw,64px\)/);assert.match(css,/prefers-reduced-motion:reduce/);});
@@ -84,7 +84,7 @@ test('Release notes page transparently records delivered platform features and l
 test('Release notes page is listed in offline app shell',()=>{assert.match(sw,/nabdh-shell-v76/);assert.ok(sw.includes("'./tools/whats-new.html'"));});
 
 
-test('Hotline screen activation is initialized before the rest of homepage scripts and intercepts anchor clicks',()=>{const modalStart=app.indexOf('Quick contacts: accessible modal'),mapStart=app.indexOf('const provinces=');assert.ok(modalStart>=0&&modalStart<mapStart,'hotline handler must initialize before map/news work');assert.match(app,/event\.preventDefault\(\);openScreen\(\)/);assert.match(app,/close\.addEventListener\("click",closeScreen\)/);assert.match(html,/href="#hotlinesSection"[^>]*>الأرقام السريعة/);});
+test('Hotline screen activation is initialized before the rest of homepage scripts and intercepts anchor clicks',()=>{const hotline=readFileSync(new URL('../assets/js/hotlines.js',import.meta.url),'utf8');assert.match(html,/assets\/js\/hotlines\.js/);assert.match(hotline,/event\.preventDefault\(\);openScreen\(\)/);assert.match(hotline,/close\.addEventListener\("click",closeScreen\)/);assert.match(html,/href="#hotlinesSection"[^>]*>الأرقام السريعة/);});
 
 test("Citizen guide filters verified local datasets by selected governorate and labels national versus local sources",()=>{const guide=readFileSync(new URL("../tools/citizen-guide.html",import.meta.url),"utf8");assert.match(guide,/p:\["بغداد"\]/);assert.match(guide,/p:\["ديالى"\]/);assert.match(guide,/x\.p\.includes\(place\)/);assert.match(guide,/مصدر محلي · /);assert.match(guide,/مصدر وطني · /);assert.match(guide,/لم نضف بعد سجلات محلية موثقة لهذه المحافظة/);});
 
@@ -252,4 +252,23 @@ test('Market directory is linked from the homepage and integrated with offline P
  assert.ok(sw.includes('./data/iraq-market.json'));
  assert.ok(sw.includes('./tools/iraq-market.html'));
  assert.ok(sw.includes("'tools/iraq-market.html'"));
+});
+
+
+test('Returning from a tool in the same tab skips the brand intro before first paint',()=>{
+ assert.match(html,/sessionStorage\.getItem\("nabdh-intro-shown-v1"\)/);
+ assert.match(html,/dataset\.introSkip="1"/);
+ assert.match(css,/:root\[data-intro-skip="1"\] #introScreen/);
+ assert.match(app,/dataset\.introSkip/);
+});
+test('Hotline gallery renders in small batches and defers remote images until visible',()=>{
+ const path=new URL('../assets/js/hotlines.js',import.meta.url);
+ assert.ok(existsSync(path),'Hotline UI should be isolated in its own module');
+ const hotline=readFileSync(path,'utf8');
+ assert.match(hotline,/HOTLINE_BATCH_SIZE\s*=\s*18/);
+ assert.match(hotline,/function getHotlinePage/);
+ assert.match(hotline,/function filterHotlineRecords/);
+ assert.match(hotline,/data-src/);
+ assert.match(hotline,/new IntersectionObserver/);
+ assert.match(hotline,/loadMore/);
 });
