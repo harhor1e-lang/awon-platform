@@ -89,8 +89,10 @@ function initHotlines(root = document) {
   const count = root.querySelector("#hotlineResultCount");
   if (!panel || !close || !main || !grid || !search || !filters) return;
 
+  const standalone = document.body.dataset.hotlinesStandalone === "true";
+
   // Keep the overlay outside transformed page sections and the homepage scroll layout.
-  if (panel.parentElement !== document.body) document.body.append(panel);
+  if (!standalone && panel.parentElement !== document.body) document.body.append(panel);
 
   const focusable = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
   const icons = { emergency: "✚", security: "⬡", services: "⌂", banks: "▤", telecom: "⌁" };
@@ -211,7 +213,8 @@ function initHotlines(root = document) {
     }
     if (loadPromise) return loadPromise;
     if (count) count.textContent = "جاري تحميل دليل الأرقام...";
-    loadPromise = fetch("./data/iraq-hotlines.json", { cache: "force-cache" })
+    const dataUrl = standalone ? "../data/iraq-hotlines.json" : "./data/iraq-hotlines.json";
+    loadPromise = fetch(dataUrl, { cache: "force-cache" })
       .then((response) => {
         if (!response.ok) throw new Error("Hotline directory unavailable");
         return response.json();
@@ -323,6 +326,14 @@ function initHotlines(root = document) {
       if (dataLoaded) render();
     });
   });
+
+  if (standalone) {
+    panel.hidden = false;
+    panel.classList.add("is-open");
+    panel.setAttribute("aria-hidden", "false");
+    ensureDataLoaded();
+    return;
+  }
 
   root.querySelectorAll('a[href="#hotlinesSection"]').forEach((link) => {
     link.addEventListener("click", (event) => {

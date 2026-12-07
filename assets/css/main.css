@@ -964,3 +964,14 @@ body[data-theme="dark"] .goal-card small{color:#a1b8ca}
 .hotlines-section .hotline-card .hotline-photo{will-change:auto}
 :root[data-intro-skip="1"] #introScreen{display:none!important}
 @media(prefers-reduced-motion:reduce){.hotline-more{transition:none}}
+
+/* Quick contacts now live in a dedicated document; no fixed modal or homepage section. */
+.hotlines-page-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px clamp(16px,5vw,70px);border-bottom:1px solid var(--line);background:#07131fdc}
+.hotlines-page-header .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px}
+.hotlines-page-header .brand img{width:42px;height:42px;object-fit:contain}
+.hotlines-page-header .button{white-space:nowrap}
+body.hotlines-standalone main{min-height:calc(100vh - 80px)}
+body.hotlines-standalone .hotlines-section{display:block!important;position:relative!important;inset:auto!important;z-index:auto!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;overscroll-behavior:auto!important;margin:0!important;padding:clamp(20px,5vw,64px)!important;background:radial-gradient(ellipse at 85% 0%,#173d51 0%,#091724 48%,#06111d 100%)!important;scrollbar-gutter:auto!important}
+body.hotlines-standalone .hotlines-section.is-open{display:block!important;animation:none!important}
+body.hotlines-standalone .hotline-close{position:relative;top:auto;margin:0 0 14px auto;display:inline-flex}
+@media(max-width:580px){body.hotlines-standalone .hotlines-section{padding:18px 14px!important}.hotlines-page-header{padding:12px 14px}.hotlines-page-header .brand img{width:36px;height:36px}}
