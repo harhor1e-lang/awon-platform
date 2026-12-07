@@ -4,7 +4,7 @@ const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'
 for(const file of ['index.html','assets/css/main.css','assets/js/app.js','assets/js/preferences.js','tools/my-space.html','tools/whats-new.html','manifest.webmanifest','sw.js','icon.svg','data/iraq-adm1.geojson','tools/iraq-navigation.html'])assert.ok(existsSync(new URL(file,root)),'Missing '+file);
 const html=read('index.html'),js=read('assets/js/app.js'),css=read('assets/css/main.css'),geo=JSON.parse(read('data/iraq-adm1.geojson')),sw=read('sw.js'),navigation=read('tools/iraq-navigation.html');
 assert.ok(!navigation.includes('\\nfunction renderRouteChoices'),'Navigation script contains an escaped newline that breaks JavaScript parsing');
-assert.match(navigation,/import\\('https:\\/\\/unpkg\\.com\\/maplibre-gl/);
+assert.ok(navigation.includes("import('https://unpkg.com/maplibre-gl"));
 assert.match(html,/نبض العراق/);assert.match(html,/iraqMap/);assert.match(html,/newsGrid/);assert.match(html,/CC BY 4\.0/);
 const names=['نينوى','دهوك','أربيل','السليمانية','حلبجة','كركوك','الأنبار','صلاح الدين','ديالى','بغداد','بابل','كربلاء','النجف','القادسية','المثنى','ذي قار','ميسان','واسط','البصرة'];
 for(const name of names)assert.ok(js.includes('"'+name+'"'),'Governorate missing '+name);
